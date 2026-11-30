@@ -4,8 +4,7 @@
 // layout reads them on the server (getBrand) and passes them in.
 
 import { createContext, useContext } from "react";
-import { SITE } from "@/config/site";
-import type { Brand } from "@/lib/brand";
+import { SITE_BRAND, type Brand } from "@/lib/brandShared";
 
 const BrandContext = createContext<Brand | null>(null);
 
@@ -23,10 +22,5 @@ export default function BrandProvider({
 
 /** The operator's name and logo. Outside the provider: src/config/site.ts. */
 export function useBrand(): Brand {
-  return (
-    useContext(BrandContext) ?? {
-      name: SITE.name,
-      logoUrl: "",
-    }
-  );
+  return useContext(BrandContext) ?? SITE_BRAND;
 }

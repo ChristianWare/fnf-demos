@@ -2,7 +2,7 @@
 import { auth } from "../../../../auth";
 import { redirect } from "next/navigation";
 import LoginPageIntro from "@/components/loginPage/LoginPageIntro/LoginPageIntro";
-import SiteNav from "@/components/shared/SiteNav/SiteNav";
+import Nav from "@/components/shared/Nav/Nav";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -58,7 +58,7 @@ export default async function LoginPage({
 
   return (
     <main>
-      <SiteNav variant='solid' />
+      <Nav />
       <LoginPageIntro />
     </main>
   );

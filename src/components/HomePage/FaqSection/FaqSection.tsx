@@ -1,112 +1,130 @@
-// Home page: FAQ, written as a short note from the owner and the five
-// questions riders ask most. Numbers come from the booking rules, and the
-// same questions go out as FAQPage schema.
+"use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import LayoutWrapper from "@/components/shared/LayoutWrapper";
-import PulseEyeBrow from "@/components/shared/PulseEyeBrow/PulseEyeBrow";
-import { SITE } from "@/config/site";
-import {
-  AIRPORT_FREE_WAIT_MINUTES,
-  BOOKING_LEAD_HOURS,
-  CANCELLATION_FREE_HOURS,
-} from "@/lib/booking/rules";
-import { BUSINESS_REF } from "@/lib/schema";
-import { getCompanySettings } from "../../../../actions/admin/companySettings";
-import FaqList, { type FaqItem } from "./FaqList";
-import { getMarket } from "@/lib/market";
-import type { Market } from "@/markets";
+import Button from "@/components/shared/Button/Button";
+import { useMarket } from "@/components/Providers/MarketProvider";
+import { useBrand } from "@/components/Providers/BrandProvider";
+import { homeFaqsFor, type FaqQuestion } from "@/lib/homeFaqs";
 import styles from "./FaqSection.module.css";
 
-const faqsFor = (market: Market): FaqItem[] => [
-  {
-    topic: "Booking",
-    question: "How far ahead should I book?",
-    answer: `Book at least ${BOOKING_LEAD_HOURS} hours ahead online. For ${market.copy.bookEarlyFor}, book as early as you can; cars run out first on the biggest weekends.`,
-  },
-  {
-    topic: "Airport pickups",
-    question: "What happens if my flight is delayed?",
-    answer: `We track your flight and adjust your pickup time automatically. You get ${AIRPORT_FREE_WAIT_MINUTES} minutes of free wait after landing.`,
-  },
-  {
-    topic: "Airport pickups",
-    question: "Where do I meet my chauffeur at the airport?",
-    answer:
-      "Inside baggage claim, holding a sign with your name. They'll help with your bags and walk you to the car.",
-  },
-  {
-    topic: "Pricing",
-    question: "Is the price really the price?",
-    answer:
-      "Yes. The booking tool shows your total before you pay. There's no surge pricing. Gratuity is your choice.",
-  },
-  {
-    topic: "Changes",
-    question: "Can I cancel?",
-    answer: `Yes. Cancel up to ${CANCELLATION_FREE_HOURS} hours before pickup for a full refund.`,
-  },
-];
-
-const faqSchemaFor = (faqs: FaqItem[]) => ({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  about: BUSINESS_REF,
-  mainEntity: faqs.map((f) => ({
-    "@type": "Question",
-    name: f.question,
-    acceptedAnswer: { "@type": "Answer", text: f.answer },
-  })),
-});
-
-export default async function FaqSection() {
-  const [s, market] = await Promise.all([getCompanySettings(), getMarket()]);
-  const FAQS = faqsFor(market);
-  const faqSchema = faqSchemaFor(FAQS);
-  const phone = s.dispatchPhone || SITE.phone.display;
-  const phoneTel = s.dispatchPhoneRaw
-    ? `+1${s.dispatchPhoneRaw}`
-    : SITE.phone.tel;
-  const email = s.supportEmail || SITE.email.support;
+/**
+ * Home page FAQ (the market's five questions). Other pages can pass their
+ * own questions and heading, like the vehicle pages do.
+ */
+export default function FaqSection({
+  items,
+  heading = "Questions before you book",
+}: {
+  items?: ReadonlyArray<FaqQuestion>;
+  heading?: string;
+} = {}) {
+  const market = useMarket();
+  const brand = useBrand();
+  const questions = items ?? homeFaqsFor(market);
+  // All closed by default; click a question to open it, again to close.
+  const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section className={styles.section}>
-      <script
-        type='application/ld+json'
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+    <section className={styles.section} aria-labelledby='faq-heading'>
       <LayoutWrapper>
-        <div className={styles.top}>
-          <div className={styles.letter}>
-            <div className={styles.photo}>
-              <Image
-                src='/people/DO.jpg'
-                alt={SITE.owner.name}
-                fill
-                sizes='96px'
-                className={styles.img}
-              />
-            </div>
-            <div className={styles.letterBody}>
-              <p className={styles.letterCopy}>
-                Most riders ask one of these five things before they book, so
-                here they are with my answers. Anything else, call us on{" "}
-                <a href={`tel:${phoneTel}`}>{phone}</a> or write to{" "}
-                <a href={`mailto:${email}`}>{email}</a>.
-              </p>
-              <p className={styles.signOff}>Yours,</p>
-              <p className={styles.signName}>{SITE.owner.name}</p>
-              <p className={styles.signTitle}>{SITE.owner.title}</p>
+        <div className={styles.layout}>
+          {/* ── Left: heading + "talk to dispatch" card ── */}
+          <div className={styles.left}>
+            <span className={styles.tag}>
+              <svg
+                className={styles.tagIcon}
+                viewBox='0 0 16 16'
+                aria-hidden='true'
+              >
+                <path
+                  d='M8 0c.4 4.2 3.8 7.6 8 8-4.2.4-7.6 3.8-8 8-.4-4.2-3.8-7.6-8-8 4.2-.4 7.6-3.8 8-8Z'
+                  fill='currentColor'
+                />
+              </svg>
+              FAQ&apos;s
+            </span>
+
+            <h2 id='faq-heading' className={styles.heading}>
+              {heading}
+            </h2>
+
+            <div className={styles.card}>
+              <div className={styles.cardTop}>
+                <div className={styles.avatar}>
+                  <Image
+                    src='/people/JW.jpg'
+                    alt={`${brand.name} dispatcher`}
+                    fill
+                    sizes='64px'
+                    className={styles.avatarImg}
+                  />
+                </div>
+                <span className={styles.cardMeta}>24/7 dispatch</span>
+              </div>
+
+              <div className={styles.cardText}>
+                <p className={styles.cardTitle}>Talk to a real dispatcher</p>
+                <p className={styles.cardCopy}>
+                  Straight answers on pricing, timing and what happens when your
+                  flight runs late.
+                </p>
+              </div>
+
+              <div className={styles.cardBtn}>
+                <Button
+                  href={`tel:${brand.phone.tel}`}
+                  text={`Call ${brand.phone.display}`}
+                  btnType='yellowBlock'
+                />
+              </div>
             </div>
           </div>
 
-          <div className={styles.headingWrap}>
-            <PulseEyeBrow text='FAQ' />
-            <h2 className={styles.heading}>Before you book</h2>
-          </div>
+          {/* ── Right: questions ── */}
+          <ul className={styles.list}>
+            {questions.map((q, i) => {
+              const isOpen = open === i;
+              const id = `faq-answer-${i}`;
+              return (
+                <li
+                  key={q.id}
+                  className={`${styles.item} ${isOpen ? styles.itemOpen : ""}`}
+                >
+                  <h3 className={styles.question}>
+                    <button
+                      type='button'
+                      className={styles.trigger}
+                      aria-expanded={isOpen}
+                      aria-controls={id}
+                      onClick={() => setOpen(isOpen ? null : i)}
+                    >
+                      <span className={styles.questionText}>{q.question}</span>
+                      <span className={styles.icon} aria-hidden='true'>
+                        <span className={styles.iconBar} />
+                        <span
+                          className={`${styles.iconBar} ${styles.iconBarV}`}
+                        />
+                      </span>
+                    </button>
+                  </h3>
+
+                  <div
+                    className={styles.collapse}
+                    id={id}
+                    role='region'
+                    inert={!isOpen}
+                  >
+                    <div className={styles.collapseInner}>
+                      <p className={styles.answer}>{q.answer}</p>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-
-        <FaqList items={FAQS} />
       </LayoutWrapper>
     </section>
   );

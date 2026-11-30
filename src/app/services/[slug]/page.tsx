@@ -3,9 +3,10 @@ import { notFound } from "next/navigation";
 import { servicesData } from "@/lib/services";
 import { serviceDetailBySlug } from "@/lib/serviceDetails";
 import { getMarket } from "@/lib/market";
-import SiteNav from "@/components/shared/SiteNav/SiteNav";
+import { BUSINESS_REF } from "@/lib/schema";
 import ServiceDetail from "@/components/ServiceDetailPage/ServiceDetail";
-import ClosingCta from "@/components/HomePage/ClosingCta/ClosingCta";
+import FaqSection from "@/components/HomePage/FaqSection/FaqSection";
+import FinalCta from "@/components/HomePage/FinalCta/FinalCta";
 
 type Params = { slug: string };
 
@@ -30,16 +31,39 @@ export async function generateMetadata({
 
 export default async function Page({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  const data = serviceDetailBySlug(slug, await getMarket());
+  const market = await getMarket();
+  const data = serviceDetailBySlug(slug, market);
   if (!data) notFound();
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    about: BUSINESS_REF,
+    mainEntity: data.faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
   return (
-    <>
-      {/* The white bar from the start: no hero to sit over on this page. */}
-      <SiteNav variant='solid' />
-      <main>
-        <ServiceDetail data={data} />
-        <ClosingCta />
-      </main>
-    </>
+    <main>
+      <script
+        type='application/ld+json'
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <ServiceDetail data={data} mark={market.stateCode} />
+      {data.faqs.length > 0 && (
+        <FaqSection
+          heading={`Questions about ${data.title.toLowerCase()}`}
+          items={data.faqs.map((f, i) => ({
+            id: i,
+            question: f.q,
+            answer: f.a,
+          }))}
+        />
+      )}
+      <FinalCta />
+    </main>
   );
 }

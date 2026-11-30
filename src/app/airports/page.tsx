@@ -1,38 +1,68 @@
 import type { Metadata } from "next";
-import { AIRPORT_FREE_WAIT_MINUTES } from "@/lib/booking/rules";
-import { getMarket } from "@/lib/market";
-import { airportFaqs, andList } from "@/markets";
-import SiteNav from "@/components/shared/SiteNav/SiteNav";
 import AirportsHero from "@/components/AirportsPage/AirportsHero/AirportsHero";
+import AirportsIntro from "@/components/AirportsPage/AirportsIntro/AirportsIntro";
 import AirportsServed from "@/components/AirportsPage/AirportsServed/AirportsServed";
-import AirportMapSection from "@/components/HomePage/AirportMap/AirportMapSection";
 import AirportsAviation from "@/components/AirportsPage/AirportsAviation/AirportsAviation";
-import FleetFaq from "@/components/FleetPage/FleetFaq/FleetFaq";
-import ClosingCta from "@/components/HomePage/ClosingCta/ClosingCta";
+import AirportMap from "@/components/AirportsPage/AirportMap/AirportMap";
+import FaqSection from "@/components/HomePage/FaqSection/FaqSection";
+import HeroStage from "@/components/HomePage/HeroStage/HeroStage";
+import FinalCta from "@/components/HomePage/FinalCta/FinalCta";
+import { getMarket } from "@/lib/market";
+import { getBrand, officeCity } from "@/lib/brand";
+import { airportBounds, mapAirportsFor } from "@/lib/airportMap";
+import { AIRPORT_FREE_WAIT_MINUTES } from "@/lib/booking/rules";
+import { airportFaqs, andList, type Market } from "@/markets";
+import { getCompanySettings } from "../../../actions/admin/companySettings";
+import styles from "./page.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const market = await getMarket();
-  const codes = market.airports.map((a) => a.code);
+  const [brand, market] = await Promise.all([getBrand(), getMarket()]);
+  const title = `${market.city} Airport Car Service | ${brand.name}`;
+  const description = `Rides to and from ${andList(
+    market.airports.map((a) => a.shortName),
+  )}. Flight tracking on every booking, and your first ${AIRPORT_FREE_WAIT_MINUTES} minutes after landing are free.`;
   return {
-    title: {
-      absolute: `${market.city} Airport Car Service: ${codes.join(", ")}`,
-    },
-    description: `Black car service to and from ${andList(market.airports.map((a) => `${a.shortName} (${a.code})`))}, with flight tracking, meet & greet and ${AIRPORT_FREE_WAIT_MINUTES} minutes of free wait after landing.`,
+    title: { absolute: title },
+    description,
     alternates: { canonical: "/airports" },
+    openGraph: { title, description, url: "/airports" },
   };
 }
 
+/** "From the terminals at Sky Harbor and Mesa Gateway to the private jet
+ *  ramps at Scottsdale and Deer Valley". */
+function mapCopy(market: Market) {
+  const names = (kind: string) =>
+    andList(
+      market.airports.filter((a) => a.kind === kind).map((a) => a.shortName),
+    );
+  const commercial = names("commercial");
+  const privates = names("private");
+  const route = [
+    commercial ? `From the terminals at ${commercial}` : "",
+    privates
+      ? `${commercial ? " to" : "From"} the private jet ramps at ${privates}`
+      : "",
+  ].join("");
+  return `${route}, your chauffeur is waiting when you land. Select an airport to zoom in.`;
+}
+
 export default async function Page() {
-  const market = await getMarket();
+  const [market, brand, settings] = await Promise.all([
+    getMarket(),
+    getBrand(),
+    getCompanySettings().catch(() => null),
+  ]);
+  const mapAirports = mapAirportsFor(market);
   const faqs = airportFaqs(market, {
     freeWaitMinutes: AIRPORT_FREE_WAIT_MINUTES,
-  });
+  }).map((f, i) => ({ id: i, question: f.question, answer: f.answer }));
 
   const schema = [
     {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      name: `Airports we drive in ${market.city}`,
+      name: `Airports in ${market.city}`,
       numberOfItems: market.airports.length,
       itemListElement: market.airports.map((a, i) => ({
         "@type": "ListItem",
@@ -41,10 +71,7 @@ export default async function Page() {
           "@type": "Airport",
           name: a.name,
           iataCode: a.code,
-          address: {
-            "@type": "PostalAddress",
-            addressRegion: market.stateCode,
-          },
+          address: a.address,
         },
       })),
     },
@@ -60,24 +87,38 @@ export default async function Page() {
   ];
 
   return (
-    <>
+    <main className={styles.main}>
       <script
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      {/* The white bar from the start: no hero to sit over on this page. */}
-      <SiteNav variant='solid' />
-      <main>
-        <AirportsHero />
-        <AirportsServed />
-        <AirportMapSection />
-        <AirportsAviation />
-        <FleetFaq
+
+      {/* The hero stays pinned to the screen... */}
+      <HeroStage className={styles.heroStage}>
+        <AirportsHero
+          market={market}
+          brandName={brand.name}
+          basedIn={officeCity(settings?.officeCity, market)}
+        />
+      </HeroStage>
+
+      {/* ...and the next sections scroll up over it. */}
+      <div className={styles.overHero}>
+        <AirportsIntro market={market} />
+        <AirportsServed market={market} />
+        <AirportsAviation market={market} />
+        <AirportMap
+          airports={mapAirports}
+          bounds={airportBounds(mapAirports)}
+          region={market.region}
+          copy={mapCopy(market)}
+        />
+        <FaqSection
           heading={`Questions about ${market.city} airports`}
           items={faqs}
         />
-        <ClosingCta />
-      </main>
-    </>
+        <FinalCta />
+      </div>
+    </main>
   );
 }

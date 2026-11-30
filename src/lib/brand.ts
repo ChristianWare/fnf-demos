@@ -5,23 +5,43 @@
 
 import { cache } from "react";
 import { SITE } from "@/config/site";
+import { SITE_BRAND, type Brand } from "./brandShared";
 import type { Market } from "@/markets";
 import { getCompanySettings } from "../../actions/admin/companySettings";
 
-export type Brand = {
-  /** "SS Black Car". */
-  name: string;
-  /** An uploaded logo (Company Settings → Branding), or "" for none. */
-  logoUrl: string;
-};
+export type { Brand, SocialKey } from "./brandShared";
+export { SITE_BRAND } from "./brandShared";
 
 export const getBrand = cache(async (): Promise<Brand> => {
   // If the database can't be reached, the site still renders with the
-  // name from src/config/site.ts.
+  // details from src/config/site.ts.
   const s = await getCompanySettings().catch(() => null);
+  if (!s) return SITE_BRAND;
+  const social: Brand["social"] = (
+    [
+      ["instagram", "Instagram", s.instagramUrl],
+      ["facebook", "Facebook", s.facebookUrl],
+      ["linkedin", "LinkedIn", s.linkedinUrl],
+      ["twitter", "X (Twitter)", s.twitterUrl],
+      ["tiktok", "TikTok", s.tiktokUrl],
+      ["youtube", "YouTube", s.youtubeUrl],
+      ["yelp", "Yelp", s.yelpUrl],
+      ["google", "Google", s.googleBusinessUrl],
+    ] as const
+  )
+    .filter(([, , href]) => href?.trim())
+    .map(([key, label, href]) => ({ key, label, href: href.trim() }));
   return {
-    name: s?.companyName?.trim() || SITE.name,
-    logoUrl: s?.logoUrl?.trim() || "",
+    name: s.companyName?.trim() || SITE.name,
+    logoUrl: s.logoUrl?.trim() || "",
+    phone: {
+      display: s.dispatchPhone?.trim() || SITE.phone.display,
+      tel: s.dispatchPhoneRaw?.trim()
+        ? `+1${s.dispatchPhoneRaw.trim()}`
+        : SITE.phone.tel,
+    },
+    email: s.supportEmail?.trim() || SITE.email.support,
+    social,
   };
 });
 

@@ -1,193 +1,463 @@
+/* ================================
+   Section
+   ================================ */
 .section {
-  background-color: var(--white);
+  background-color: #f5f5f5;
+  /* clip, not hidden: hidden would stop the stage from sticking */
+  overflow-x: clip;
 }
 
-.grid {
+/* JS sets the height: stage height + the scroll it takes to play */
+.outer {
+  position: relative;
+}
+
+/* JS sets top so the whole stage stays in view while pinned */
+.stage {
+  position: sticky;
+  top: 0;
+  padding-top: 10rem;
+}
+
+.layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 6rem;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 300fr) minmax(0, 990fr);
 }
 
-/* ── Copy, card and button ── */
+.labelCol {
+  padding-top: 0.6rem;
+}
 
-.content {
+.tag {
+  display: inline-block;
+  padding: 6px 8px;
+  border-radius: 3px;
+  background-color: #e6e6e6;
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+/* ================================
+   Heading row
+   ================================ */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4rem;
+}
+
+.heading {
+  max-width: 560px;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: var(--black);
+}
+
+.headerRight {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 2.4rem;
-  padding: 2rem 0;
-}
-
-.head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2rem;
-}
-
-.head > :first-child {
-  margin-left: -1.5rem;
+  align-items: flex-end;
+  max-width: 300px;
+  text-align: right;
 }
 
 .intro {
-  font-size: 1.7rem;
-  line-height: 1.6em;
-  color: var(--slate);
-  opacity: 0.8;
-  max-width: 560px;
-  hyphens: none;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--black400);
+}
+
+.headerBtn {
+  margin-top: 3rem;
+}
+
+/* #6 airports · #Flight tracking · #60 min free wait */
+.labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 6rem;
+  padding-bottom: 2rem;
+}
+
+.label {
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black400);
+}
+
+/* ================================
+   Card row — full bleed, grey box the cards drop into
+   ================================ */
+.row {
+  overflow: hidden;
+  background-color: #e6e6e6;
+}
+
+.track {
+  --cols: 4;
+  --gap: 1px;
+  /* photo height before JS measures it (keeps the first paint right) */
+  --drop: calc((100vw - (var(--cols) - 1) * var(--gap)) / var(--cols) * 1.2377);
+  list-style: none;
+  display: flex;
+  column-gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  will-change: transform;
 }
 
 .card {
-  width: 100%;
-  background-color: var(--ivory);
-  border: 1px solid var(--champagne);
-  border-radius: 5px;
-  padding: 1.6rem 1.8rem 0.4rem;
+  flex: none;
+  width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  will-change: transform;
 }
 
-.cardLabel {
-  font-family: var(--SofiaSansBold);
-  font-size: 11px;
-  line-height: 1;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--slate);
-  padding-bottom: 1.2rem;
-  border-bottom: 1px solid var(--champagne);
+/* Every card after the first starts tucked up, only its name bar showing */
+.card:not(:first-child) {
+  transform: translate3d(0, calc(var(--drop) * -1), 0);
 }
 
-.list {
-  margin: 0;
+.cardLink,
+.cardLink:link,
+.cardLink:visited {
+  display: flex;
+  flex-direction: column;
+  color: var(--black);
 }
 
-.item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto 9rem;
-  align-items: center;
-  gap: 2rem;
-  padding: 1.2rem 0;
-  border-bottom: 1px solid var(--champagne);
+.cardLink:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: -2px;
 }
 
-.item:last-child {
-  border-bottom: none;
-}
-
-.itemLabel {
-  font-family: var(--SofiaSansBold);
-  font-size: 15px;
-  line-height: 1.3;
-  color: var(--midnight);
-}
-
-.itemMeta {
-  margin: 0;
-  font-family: var(--SofiaSansRegular);
-  font-size: 12px;
-  line-height: 1.3;
-  color: var(--steel);
-  text-align: right;
-}
-
-.itemValue {
-  margin: 0;
-  font-family: var(--SofiaSansExtraCondensedBold);
-  font-size: 2.6rem;
-  line-height: 1;
-  text-transform: uppercase;
-  color: var(--midnight);
-  text-align: right;
-  white-space: nowrap;
-}
-
-/* ── Photo ── */
-
-.media {
+.photo {
   position: relative;
-  min-height: 560px;
-  border-radius: 5px;
+  display: block;
+  aspect-ratio: 345 / 427;
   overflow: hidden;
-  background-color: var(--navy);
+  border-radius: 4px 4px 0 0;
+  background-color: #1a1a1a;
 }
 
-.img {
+.image {
   object-fit: cover;
-  object-position: 62% 50%;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  object-position: top;
 }
 
-.caption {
+/* Short note over a soft shade at the bottom of the photo */
+.photo::after {
+  content: "";
   position: absolute;
-  left: 1.6rem;
-  bottom: 1.6rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  padding: 0.7rem 1rem;
+  inset: 45% 0 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.75));
+  pointer-events: none;
+}
+
+.code {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 6px 8px;
   border-radius: 3px;
-  background-color: var(--ivory);
-  font-family: var(--SofiaSansBold);
+  background-color: var(--white);
+  font-family: var(--IBMPlex);
   font-size: 12px;
   line-height: 1;
-  color: var(--midnight);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
 }
 
-.captionDot {
-  width: 6px;
-  height: 6px;
+.blurb {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--white);
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 12px 14px;
+  background-color: var(--white);
+}
+
+.infoText {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.name {
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: 0px;
+  color: var(--black);
+}
+
+.sub {
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: normal;
+  color: var(--black400);
+}
+
+.round {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background-color: var(--gold);
+  background-color: #efefef;
+  color: var(--black);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
-/* ── Tablet and phone: photo on top ── */
+.roundIcon {
+  width: 14px;
+  height: 14px;
+  color: inherit;
+}
 
-@media screen and (max-width: 1068px) {
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 4rem;
+@media (hover: hover) and (pointer: fine) {
+  .cardLink:hover .image {
+    transform: scale(1.04);
   }
 
-  .media {
-    order: -1;
-    min-height: 0;
+  .cardLink:hover .round {
+    background-color: var(--black);
+    color: var(--white);
+  }
+}
+
+/* ================================
+   1268px
+   ================================ */
+@media screen and (max-width: 1268px) {
+  .layout {
+    grid-template-columns: minmax(0, 200fr) minmax(0, 990fr);
+  }
+
+  .heading {
+    font-size: 48px;
+    max-width: 480px;
+  }
+
+  .blurb {
+    font-size: 14px;
+  }
+}
+
+/* ================================
+   968px — three cards across
+   ================================ */
+@media screen and (max-width: 968px) {
+  .stage {
+    padding-top: 8rem;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2rem;
+  }
+
+  .labelCol {
+    padding-top: 0;
+  }
+
+  .heading {
+    font-size: 40px;
+    letter-spacing: -1.4px;
+  }
+
+  .labels {
+    margin-top: 4rem;
+  }
+
+  .track {
+    --cols: 3;
+  }
+}
+
+/* ================================
+   768px — no pinning, a plain two-column grid
+   ================================ */
+@media screen and (max-width: 768px) {
+  .section {
+    padding-bottom: 8rem;
+  }
+
+  .stage {
+    position: relative;
+    top: auto !important;
+  }
+
+  .layout {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.6rem;
+  }
+
+  .heading {
+    max-width: 440px;
+    font-size: 36px;
+  }
+
+  .headerRight {
+    align-items: center;
+    max-width: 420px;
+    text-align: center;
+  }
+
+  .headerBtn {
+    display: none;
+  }
+
+  .labels {
+    margin-top: 3.2rem;
+  }
+
+  /* same side padding as the heading above */
+  .row {
+    overflow: visible;
+    background-color: transparent;
+    margin: 0 calc(10px + 2rem);
+  }
+
+  .track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    transform: none !important;
+  }
+
+  .card {
+    width: auto;
+  }
+
+  .card,
+  .card:not(:first-child) {
+    transform: none !important;
+  }
+
+  .photo {
+    border-radius: 6px 6px 0 0;
+  }
+
+  .info {
+    border-radius: 0 0 6px 6px;
+  }
+}
+
+/* ================================
+   568px / 480px
+   ================================ */
+@media screen and (max-width: 568px) {
+  .row {
+    margin: 0 calc(7px + 1rem);
+  }
+
+  .heading {
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
+
+  .labels {
+    gap: 1rem;
+  }
+
+  .label {
+    font-size: 10px;
+  }
+
+  .blurb {
+    font-size: 13px;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .name {
+    font-size: 15px;
+  }
+
+  .sub {
+    font-size: 12px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .track {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .photo {
     aspect-ratio: 4 / 3;
   }
-
-  .content {
-    padding: 0;
-  }
-
-  .intro {
-    max-width: 640px;
-  }
 }
 
-@media screen and (max-width: 568px) {
+/* ================================
+   Reduced motion: no pinning, every card showing in a grid
+   ================================ */
+@media (prefers-reduced-motion: reduce) and (min-width: 769px) {
+  .stage {
+    position: relative;
+    top: auto !important;
+    padding-bottom: 10rem;
+  }
+
+  .row {
+    overflow: visible;
+    background-color: transparent;
+    margin: 0 calc(30px + 3rem);
+  }
+
+  .track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    transform: none !important;
+  }
+
   .card {
-    padding: 1.4rem 1.4rem 0.2rem;
+    width: auto;
   }
 
-  /* Label over the meta line, value on the right. */
-  .item {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "label value"
-      "meta value";
-    row-gap: 0.4rem;
-    column-gap: 1.6rem;
-  }
-
-  .itemLabel {
-    grid-area: label;
-  }
-
-  .itemMeta {
-    grid-area: meta;
-    text-align: left;
-  }
-
-  .itemValue {
-    grid-area: value;
+  .card,
+  .card:not(:first-child) {
+    transform: none !important;
   }
 }

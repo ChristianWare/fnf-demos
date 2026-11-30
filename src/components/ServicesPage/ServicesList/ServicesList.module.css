@@ -1,201 +1,215 @@
+/* ================================
+   One row per service: name | text + tags | photo
+   Each piece is placed with grid areas so the layout can change
+   at every breakpoint without changing the markup.
+   ================================ */
 .section {
   background-color: var(--white);
-  /* width: 80%; */
-  margin-left: auto;
-  margin-right: auto;
-  padding: 10rem 0rem;
+  padding-bottom: 12rem;
 }
 
-/* Two to a row, a line above the list. */
 .list {
   list-style: none;
   margin: 0;
-  padding: 4rem 0 0;
-  border-top: 1px solid var(--stroke);
+  padding: 0;
+}
+
+/* Desktop: title/description at the top, link/tags at the bottom */
+.row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 6rem;
-  row-gap: 6rem;
+  grid-template-columns: minmax(0, 450fr) minmax(0, 495fr) minmax(0, 345fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "title desc  image"
+    ".     .     image"
+    "link  tags  image";
+  column-gap: 3rem;
+  row-gap: 2rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-/* Photo beside the text. */
-.item {
-  display: grid;
-  grid-template-columns: 16rem minmax(0, 1fr);
-  gap: 2.4rem;
-  align-items: start;
-}
-
-.photo {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  border-radius: 7px;
-  overflow: hidden;
-  background-color: var(--navy);
-}
-
-.img {
-  object-fit: cover;
-}
-
-.body {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
-}
-
-/* Global .h4 sets the size; the font and case come with the element. */
 .title {
-  margin: 0;
-  color: var(--midnight);
-  font-size: 4.2rem;
-}
-
-.sub {
-  margin-top: 0.8rem;
-  font-family: var(--SofiaSansBold);
-  font-size: 1.7rem;
-  line-height: 1.3;
-  color: var(--bronze);
-}
-
-.copy {
-  margin-top: 1.4rem;
-  font-size: 1.6rem;
-  line-height: 1.4;
-  color: var(--slate);
-  hyphens: none;
-}
-
-.foot {
-  width: 100%;
-  margin-top: 1.6rem;
+  grid-area: title;
   padding-top: 1.4rem;
-  border-top: 1px solid var(--stroke);
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 2rem;
-}
-
-.footItem {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  min-width: 0;
-}
-
-.footRight {
-  align-items: flex-end;
-  flex-shrink: 0;
-  text-align: right;
-}
-
-.label {
-  font-family: var(--SofiaSansRegular);
-  font-size: 11px;
-  line-height: 1;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--steel);
-}
-
-.footText {
-  font-family: var(--SofiaSansRegular);
-  font-size: 15px;
-  line-height: 1.4;
-  color: var(--midnight);
-  hyphens: none;
-}
-
-.footValue {
-  font-family: var(--SofiaSansExtraCondensedBold);
-  font-size: 2.6rem;
-  line-height: 1;
-  text-transform: uppercase;
-  color: var(--midnight);
-  white-space: nowrap;
+  color: var(--black);
 }
 
 .link {
+  grid-area: link;
+  align-self: end;
+  justify-self: start;
   margin-top: 2rem;
-  font-family: var(--SofiaSansBold);
-  font-size: 15px;
+  display: grid;
+  width: 100%;
+}
+
+.description {
+  grid-area: desc;
+  max-width: 330px;
+  padding-top: 1.6rem;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 16px;
+  line-height: 1.3;
+  color: #7f7f7f;
+}
+
+.tags {
+  grid-area: tags;
+  align-self: end;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 340px;
+  margin: 0;
+  padding: 0 0 1rem;
+}
+
+.tagChip {
+  padding: 8px 10px;
+  border-radius: 2px;
+  background-color: #ebebeb;
+  font-family: var(--IBMPlex);
+  font-size: 12px;
   line-height: 1;
-  color: var(--midnight);
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--midnight);
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
 }
 
-.link:hover {
-  color: var(--bronze);
-  border-bottom-color: var(--bronze);
-}
-
-/* For screen readers only. */
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
+.imageWrap {
+  grid-area: image;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 345 / 225;
   overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+  border-radius: 4px;
+  background-color: #efefef;
 }
 
+.image {
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row:hover .image {
+    transform: scale(1.04);
+  }
+}
+
+/* ================================
+   1468px — tags sit right under the description, photo 300px
+   ================================ */
+@media screen and (max-width: 1468px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 300px);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "title desc  image"
+      ".     tags  image"
+      "link  .     image";
+    row-gap: 1.6rem;
+  }
+
+  .tags {
+    align-self: start;
+    padding-bottom: 0;
+  }
+
+  .imageWrap {
+    max-width: 300px;
+    justify-self: end;
+  }
+}
+
+/* ================================
+   1268px — photo 250px
+   ================================ */
 @media screen and (max-width: 1268px) {
-  .section {
-    width: 100%;
-    padding: 7rem 0rem;
+  .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 250px);
+  }
+
+  .imageWrap {
+    max-width: 250px;
   }
 }
 
-@media screen and (max-width: 1068px) {
+/* ================================
+   968px — name + link left; text, tags and photo right
+   ================================ */
+@media screen and (max-width: 968px) {
   .section {
-    width: 100%;
-    padding: 6rem 0rem;
-  }
-  .list {
-    grid-template-columns: 1fr;
-    row-gap: 4rem;
+    padding-bottom: 8rem;
   }
 
-  .title {
-    font-size: 3.45rem;
+  .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "title desc"
+      "link  tags"
+      ".     image";
+    column-gap: 3rem;
+    row-gap: 1.6rem;
+    padding: 2.4rem 0;
   }
 
-  .item {
-    grid-template-columns: 18rem minmax(0, 1fr);
+  .title,
+  .description {
+    padding-top: 0.8rem;
   }
 
-  .copy {
-    max-width: 560px;
+  .link {
+    align-self: start;
+    padding-bottom: 0;
+  }
+
+  .description {
+    max-width: none;
+  }
+
+  .tags {
+    max-width: none;
+  }
+
+  .imageWrap {
+    max-width: none;
+    justify-self: stretch;
+    margin-top: 1.6rem;
   }
 }
 
-/* ── 568px: photo on top ── */
-
-@media screen and (max-width: 568px) {
-  .section {
-    width: 100%;
-    padding: 5rem 0rem;
+/* ================================
+   768px — photo on top, then name + link, text and tags
+   ================================ */
+@media screen and (max-width: 768px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "image image"
+      "title link"
+      "desc  desc"
+      "tags  tags";
+    column-gap: 2rem;
+    row-gap: 1.2rem;
   }
 
-  .item {
-    grid-template-columns: 1fr;
-    gap: 1.6rem;
+  .imageWrap {
+    margin-top: 0;
+    margin-bottom: 0.4rem;
   }
 
-  .photo {
-    aspect-ratio: 16 / 10;
+  .title,
+  .description {
+    padding-top: 0;
   }
 
-  .copy {
-    font-size: 16px;
-    line-height: 1.3;
-    opacity: 0.8;
+  .link {
+    align-self: center;
+    justify-self: end;
   }
 }

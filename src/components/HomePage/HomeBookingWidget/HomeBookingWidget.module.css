@@ -1,0 +1,371 @@
+/* HomeBookingWidget.module.css
+   Visual contract: match BookingWizard exactly.
+   - All gap/padding values: whole-number rem only
+   - No font-size below 14px
+   - No new font-weight values
+*/
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--paragraph);
+  border-radius: 14px;
+  min-width: 450px;
+  width: 450px;
+  /* No overflow:hidden — keeps Google Places pac-container unclipped */
+}
+
+/* In-article use (blog RideBox): take the column's width, never overflow it */
+.fluid {
+  min-width: 0;
+  width: 100%;
+}
+
+/* ── Map layout: form left (2fr), route map right (1fr) ───────────── */
+.withMap {
+  min-width: 0;
+  width: 100%;
+  /* Stack by the widget's own width, not the screen's: in a blog column
+     the widget is far narrower than the viewport. */
+  container-type: inline-size;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr;
+  align-items: stretch; /* map column matches the form's height */
+}
+
+.split > .cardBody {
+  min-width: 0;
+}
+
+.mapCol {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 2rem;
+  border-left: 1px solid var(--stroke);
+}
+
+/* ── Header ────────────────────────────────────────────────────────── */
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* title left, links right */
+  gap: 1rem;
+  padding: 2rem;
+  border-bottom: 1px solid var(--stroke);
+  background: var(--cream);
+  border-radius: 14px 14px 0 0;
+}
+
+/* "Book your Ride" — left side of header */
+.headerTitle {
+  font-family: var(--interTight);
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: var(--black);
+  white-space: nowrap;
+}
+
+/* Auth links — grouped on the right */
+.headerLinks {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Airport type suffix appended to the Service label */
+.airportLabel {
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+/* ── Body — 4-column grid on desktop ──────────────────────────────── */
+.cardBody {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 2rem;
+  padding: 2rem;
+  border-radius: 0 0 14px 14px;
+  align-items: start; /* prevents tall cells from stretching neighbours */
+}
+
+/* ── Individual field wrapper ──────────────────────────────────────── */
+.field {
+  display: grid;
+  gap: 1rem;
+}
+
+/* ── Two-column grid (service+airport, hour/minute, passengers/luggage) ── */
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* ── Three-column grid (Year / Month / Day) ────────────────────────── */
+.threeCol {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 1rem;
+}
+
+/* ── Flight info section — always spans full width ─────────────────── */
+.flightSection {
+  display: grid;
+  gap: 1rem;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  padding: 2rem;
+  grid-column: 1 / -1;
+}
+
+.optionalTag {
+  font-weight: 400;
+  opacity: 0.5;
+}
+
+/* ── Button wrapper — sits at natural height, aligned to bottom ─────── */
+.buttonWrap {
+  display: flex;
+  align-items: flex-end;
+  align-self: end;
+}
+
+.buttonWrap > * {
+  width: 100%;
+}
+
+@container (max-width: 620px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .mapCol {
+    padding: 0 2rem 2rem;
+    border-left: none;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .card {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+/* =====================================================================
+   Site fonts on the booking styles.
+   Headings, labels and dates: Creato Display Medium.
+   Anything the rider types or picks: Creato Display Regular.
+   Heading sizes match Nier's so the layout is unchanged.
+   ===================================================================== */
+.card {
+  font-family: var(--CreatoDisplayMedium);
+}
+
+.card
+  :global(
+    :is(
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      .h1,
+      .h2,
+      .h3,
+      .h4,
+      .h5,
+      .h6,
+      label,
+      p,
+      span,
+      div,
+      strong,
+      li,
+      th,
+      td,
+      a
+      /* button */
+    )
+  ) {
+  font-family: var(--CreatoDisplayMedium);
+}
+
+.card :global(:is(input, select, textarea, option)),
+.card :global(:is(.input, .selectBorder, .inputBorder, .select)) {
+  font-family: var(--CreatoDisplayRegular);
+  letter-spacing: normal;
+}
+
+.card :global(:is(h2, .h2)) {
+  font-size: 4rem;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+
+.card :global(:is(h3, .h3)) {
+  font-size: 3rem;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+
+.card :global(:is(h4, .h4)) {
+  font-size: 2.4rem;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+
+.card :global(:is(h5, .h5)) {
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+
+.card :global(:is(h6, .h6)) {
+  font-size: 1.8rem;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+
+.card :global(p) {
+  font-size: 16px;
+}
+
+/* =====================================================================
+   Glass variant: frosted card with white text over the hero video.
+   NOTE: only the unprefixed backdrop-filter. Next's CSS compiler drops
+   it if -webkit-backdrop-filter is written next to it, and adds the
+   prefix itself where it's needed.
+   ===================================================================== */
+.glass {
+  width: 100%;
+  min-width: 0;
+  max-width: 480px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(24px) saturate(160%);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: var(--white);
+}
+
+.glass .cardHeader {
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.glass .headerTitle {
+  font-weight: 400;
+  font-size: 2.5rem;
+  color: var(--yellow);
+}
+
+/* Labels: soft white bars instead of the cream ones */
+.glass :global(.cardTitle) {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--yellow);
+}
+
+.glass :global(.cardTitle span),
+.glass .airportLabel,
+.glass .optionalTag {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.glass :global(.miniNote) {
+  color: rgba(255, 255, 255, 0.75);
+  opacity: 1;
+}
+
+/* Dropdowns and text fields: darker see-through wells */
+.glass :global(.selectBorder),
+.glass :global(.input) {
+  background-color: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 7px;
+  color: var(--white);
+  opacity: 1;
+}
+
+.glass :global(.selectBorder) {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3e%3cpath d='M6 9l6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.glass :global(.input) {
+  padding: 0.75rem 1rem;
+}
+
+.glass :global(.input::placeholder) {
+  color: rgba(255, 255, 255, 0.65);
+  opacity: 1;
+}
+
+.glass :global(:is(.selectBorder, .input):focus) {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+/* The open dropdown list is drawn by the browser on white */
+.glass :global(option) {
+  color: #000;
+  background-color: var(--white);
+}
+
+.glass :global(.redBorder) {
+  border-color: #ff8a80 !important;
+}
+
+.glass .flightSection {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+@media screen and (max-width: 568px) {
+  .glass {
+    max-width: none;
+  }
+}
+
+/* Buttons keep the font from their own variant (navWhite, blackBlock…) */
+.card .buttonWrap :global(button),
+.card .buttonWrap :global(button span) {
+  font-family: inherit;
+}
+
+.card .buttonWrap > :global(button) {
+  font-family: unset;
+}
+
+/* =====================================================================
+   Booking flow: headings use normal letter spacing (not tightened)
+   ===================================================================== */
+.card
+  :global(
+    :is(
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      .h1,
+      .h2,
+      .h3,
+      .h4,
+      .h5,
+      .h6,
+      .cardTitle,
+      .emptyTitle,
+      .emptyTitleSmall
+    )
+  ) {
+  letter-spacing: normal;
+}

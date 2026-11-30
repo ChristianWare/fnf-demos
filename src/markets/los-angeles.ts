@@ -14,6 +14,9 @@ export const LOS_ANGELES: Market = {
   region: "greater Los Angeles",
   center: "Downtown",
 
+  video:
+    "https://res.cloudinary.com/dkxlrhwjd/video/upload/v1795993576/scenic-carlsbad-boulevard-showcasing-oceanfront-ho-2026-10-03-13-10-06-utc_1_go6mhm.mp4",
+
   images: {
     hero: {
       src: "/markets/los-angeles/hero.jpg",

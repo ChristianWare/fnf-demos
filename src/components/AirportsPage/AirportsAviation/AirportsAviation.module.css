@@ -1,37 +1,41 @@
+/* ================================
+   Section — dark panel on white
+   ================================ */
 .section {
   background-color: var(--white);
+  padding-bottom: 12rem;
 }
 
 .panel {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 5rem;
-  align-items: center;
-  padding: 1.2rem 4rem 1.2rem 1.2rem;
-  border-radius: 10px;
-  background-color: var(--navy);
-  color: var(--ivory);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6rem;
+  padding: 8px;
+  border-radius: 6px;
+  background-color: var(--black);
 }
 
 .photo {
   position: relative;
-  align-self: stretch;
-  min-height: 440px;
-  border-radius: 6px;
+  min-height: 560px;
   overflow: hidden;
-  background-color: var(--slate);
+  border-radius: 4px;
+  background-color: #2d3852;
 }
 
 .img {
   object-fit: cover;
+  object-position: 50% 30%;
 }
 
 .content {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: flex-start;
-  gap: 2.4rem;
-  padding: 3.2rem 0;
+  gap: 3.2rem;
+  padding: 6rem 6rem 6rem 0;
+  min-width: 0;
 }
 
 .head {
@@ -41,70 +45,104 @@
   gap: 2rem;
 }
 
-.head > :first-child {
-  margin-left: -1.5rem;
+.tag {
+  display: inline-block;
+  padding: 6px 8px;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.12);
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--white);
 }
 
+/* Two lines, set by the break */
 .heading {
   color: var(--white);
   white-space: nowrap;
 }
 
-@media screen and (max-width: 568px) {
-  .heading {
-    white-space: normal;
-  }
-}
-
 .copy {
-  font-size: 1.7rem;
-  line-height: 1.6em;
-  color: var(--ivory);
-  opacity: 0.8;
   max-width: 520px;
-  hyphens: none;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 18px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .facts {
-  width: 100%;
-  margin: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.8rem;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
 }
 
 .fact {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-  padding: 1.2rem 1.2rem 1.4rem;
-  border: 1px solid var(--slate);
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.6rem;
   border-radius: 4px;
-  background-color: rgba(247, 245, 240, 0.06);
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .factLabel {
-  font-family: var(--SofiaSansRegular);
-  font-size: 11px;
+  font-family: var(--IBMPlex);
+  font-size: 12px;
   line-height: 1;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--steel);
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .factValue {
   margin: 0;
-  font-family: var(--SofiaSansBold);
-  font-size: 15px;
-  line-height: 1.3;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 18px;
+  line-height: 1.25;
   color: var(--white);
 }
 
-@media screen and (max-width: 1068px) {
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.4rem;
+}
+
+/* ================================
+   1268px
+   ================================ */
+@media screen and (max-width: 1268px) {
   .panel {
-    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+
+  .content {
+    padding: 4rem 4rem 4rem 0;
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ================================
+   968px — photo on top
+   ================================ */
+@media screen and (max-width: 968px) {
+  .section {
+    padding-bottom: 8rem;
+  }
+
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
-    padding: 1.2rem 1.2rem 2.4rem;
   }
 
   .photo {
@@ -113,16 +151,44 @@
   }
 
   .content {
-    padding: 3.2rem 1.2rem 0;
+    padding: 4rem 2.4rem 3.2rem;
+  }
+
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
+/* ================================
+   568px
+   ================================ */
 @media screen and (max-width: 568px) {
-  .facts {
-    grid-template-columns: 1fr;
+  .section {
+    padding-bottom: 5rem;
+  }
+
+  .photo {
+    aspect-ratio: 4 / 3;
   }
 
   .content {
-    padding: 2.4rem 0.4rem 0;
+    padding: 3.2rem 1.6rem 2.4rem;
+    gap: 2.4rem;
+  }
+
+  .heading {
+    white-space: normal;
+  }
+
+  .copy {
+    font-size: 16px;
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .actions {
+    gap: 1.6rem;
   }
 }

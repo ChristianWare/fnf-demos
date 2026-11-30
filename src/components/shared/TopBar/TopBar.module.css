@@ -1,0 +1,101 @@
+.bar {
+  position: relative;
+  z-index: 60;
+  width: 100%;
+  overflow: hidden;
+  padding: 8px 0;
+  background-color: var(--yellow);
+  color: var(--black);
+}
+
+/* One message: the chip + the sentence */
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  padding-right: 48px;
+  white-space: nowrap;
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.tag {
+  padding: 3px 7px;
+  border-radius: 4px;
+  background-color: var(--black);
+  font-family: var(--IBMPlex);
+  color: var(--white);
+}
+
+.copy {
+  font-family: var(--IBMPlex);
+  color: var(--black);
+}
+
+/* ================================
+   Marquee, at every screen size
+   ================================ */
+.marquee {
+  width: 100%;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: bannerMarquee 70s linear infinite;
+}
+
+.group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* Pause on hover so a message can be read */
+.bar:hover .track {
+  animation-play-state: paused;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media screen and (max-width: 568px) {
+  .item {
+    font-size: 11px;
+    gap: 10px;
+  }
+
+  .track {
+    animation-duration: 55s;
+  }
+}
+
+@keyframes bannerMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* "Reduce motion": no scrolling, just the first messages */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

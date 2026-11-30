@@ -1,31 +1,22 @@
 :root {
-  --midnight: #0b0f1a;
-  --navy: #1c2333;
-  --gold: #FF9F00;
-  --champagne: #e8d9b0;
-  --ivory: #f7f5f0;
-  --slate: #3a4560;
-  --steel: #8a93a6;
-  --bronze: #FF9F00;
-  --oxblood: #6b2633;
-
-  --black: var(--midnight);
-  --black400: var(--slate);
-  --black300: var(--steel);
+  /* Booking components (from Nier) ask for --interTight */
+  --interTight: var(--CreatoDisplayMedium);
+  --black: #1C2333;
+  --black400: #7f7f7f;
+  --black300: #b2b2b2;
   --white: #ffffff;
-  --cream: var(--ivory);
-  --paragraph: var(--slate);
-  --accent: var(--gold);
-  --accent600: var(--bronze);
-  --accent100: var(--champagne);
-  --onAccent: var(--midnight);
-  --lightGray: #ecebe6;
-  --lightGrayii: #e4e2db;
-  --stroke: #dedbd2;
-  --strokeii: var(--steel);
-
-  --danger: #b42318;
+  --cream: #eae9e6;
+  --paragraph: #676767;
+  --accent: #d0311e;
+  --accent600: #b21a15;
+  --accent100: #f9d8d5;
+  --lightGray: #e0e0e0;
+  --lightGrayii: #eae7e7;
+  --stroke: #d8d6d2;
+  --strokeii: #a7a6a2;
   --blue: #2563eb;
+  --darkBlue: #1C2333;
+  --darkBlueii: #2d3852;
   --lighterBlue: linear-gradient(135deg, #3b82f614 0%, #2563eb1f 100%);
   --lightBlue: #2563eb33;
   --green: rgb(22, 163, 74);
@@ -35,13 +26,14 @@
   --darkGreen: #0b7547;
   --darkPurple: #6b0080;
   --red: #dc2626;
-  --darkRed: var(--oxblood);
+  --darkRed: #8b1a1a;
   --yellow: #ffca44;
   --warning: #f59e0b;
+  --gold: #C9A24A;
+  --goldLight: #E8D9B0;
   --warning300: #ffedd5;
   --lightYellow: #fff8d9;
   --darkYellow: #745000;
-
   --stickyTop: 20vh;
   --cardGap: 1rem;
   --cardMinH: clamp(300px, 20vh, 480px);
@@ -62,16 +54,8 @@
   */
   /* scroll-margin-top: 440px; */
   -webkit-tap-highlight-color: transparent;
-  /* font-family: var(--inter); */
+  /* font-family: var(--CreatoDisplayRegular); */
   /* overscroll-behavior: none; */
-}
-
-/* The admin, dashboards, booking tool and checkout scroll plainly: no
-   gliding on page changes, keyboard scrolling or in-page jumps. Set by
-   SmoothScroll. */
-html[data-native-scroll],
-html[data-native-scroll] * {
-  scroll-behavior: auto !important;
 }
 
 html {
@@ -87,9 +71,6 @@ html {
 
 body {
   font-size: 1.6rem;
-  /* Anything without its own font gets the site's, never the browser's. */
-  font-family: var(--SofiaSansRegular), Arial, Helvetica, sans-serif;
-  color: var(--midnight);
 }
 
 a {
@@ -102,65 +83,71 @@ h2,
 h3,
 h4,
 h5,
-h6 {
+h6,
+span {
   color: var(--black);
-  font-family: var(--SofiaSansExtraCondensedExtraBold);
-  text-transform: uppercase;
   /* hyphens: auto; */
 }
 
+/* ================================
+   Headings
+   Sizes in px so they stay exact even though html font-size
+   changes at 968px and 568px.
+   ================================ */
 h1,
 .h1 {
-  font-size: 114px;
-  letter-spacing: -0.6px;
-  line-height: 0.84em;
+  font-size: 80px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -3px;
+  font-family: var(--CreatoDisplayBold);
 }
 
 h2,
 .h2 {
-  font-size: 100px;
-  letter-spacing: -0.5px;
-  line-height: 0.86em;
+  font-size: 70px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -2.1px;
+  font-family: var(--CreatoDisplayMedium);
 }
 
 h3,
-.h3 {
-  font-size: 48px;
-  line-height: 0.9em;
-}
-
-h4,
-.h4 {
-  font-size: 3.2rem;
-  line-height: 0.95em;
-}
-
-h4,
-.h4 {
-  font-size: 2.5rem;
-  line-height: 0.95em;
-}
-
-/* h4,
-.h4 {
-  font-size: 2.4rem;
+.h3,
+.h2h4 {
+  font-size: 52px;
   font-weight: 500;
-  line-height: 1.2em;
+  line-height: 1.1;
+  letter-spacing: -1.04px;
+  font-family: var(--CreatoDisplayMedium);
+}
+
+h4,
+.h4 {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -1.08px;
+  font-family: var(--CreatoDisplayMedium);
 }
 
 h5,
 .h5 {
-  font-size: 2rem;
+  font-size: 28px;
   font-weight: 500;
   line-height: 1.2;
+  letter-spacing: -0.28px;
+  font-family: var(--CreatoDisplayMedium);
 }
 
 h6,
 .h6 {
-  font-size: 1.8rem;
+  font-size: 24px;
   font-weight: 500;
   line-height: 1.2;
-} */
+  letter-spacing: 0px;
+  font-family: var(--CreatoDisplayMedium);
+}
 
 button {
   border: none;
@@ -173,12 +160,26 @@ ul,
 input,
 textarea {
   hyphens: auto;
-  font-size: 1.7rem;
-  line-height: 1.7em;
-  /* letter-spacing: -0.8px; */
+  font-size: 1.6rem;
+  line-height: 1.5em;
+  font-weight: 500;
+  letter-spacing: -0.8px;
   hyphens: auto;
   color: var(--black);
-  font-family: var(--SofiaSansRegular);
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: 0px;
+  font-family: var(--CreatoDisplayRegular);
+}
+
+.mediumParagrapgh {
+  font-size: 1.8rem;
+  line-height: 1.3;
+  letter-spacing: 0px;
+  font-family: var(--CreatoDisplayMedium);
 }
 
 textarea {
@@ -191,78 +192,36 @@ select:focus {
   outline: none;
 }
 
-.stat {
-  font-size: 8rem;
-  font-weight: 900;
-  letter-spacing: -3px;
-}
-
-::selection {
-  background: var(--champagne);
-  color: var(--midnight);
-}
-
-/* ::-webkit-scrollbar-thumb {
-  border-radius: 20px;
-  background: var(--secondary);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--secondary);
-}
-
-::selection {
-  background: var(--secondary);
-}
-::-moz-selection {
-  background: var(--secondary);
-} */
-
-/* ::selection {
-  background: var(--orange);
-  color: var(--black);
-}
-::-moz-selection {
-  background: var(--orange);
-  color: var(--black);
-} */
-
+/* ================================
+   Typography breakpoints
+   ================================ */
 @media screen and (max-width: 1468px) {
   h1,
   .h1 {
-    font-size: 103.7px;
+    font-size: 65px;
+    letter-spacing: -2px;
   }
 
-  h2,
-  .h2 {
-    font-size: 91.5px;
-  }
-
-  h3,
-  .h3 {
-    font-size: 46.4px;
+  .h2h4 {
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -1.08px;
+    font-family: var(--CreatoDisplayMedium);
   }
 }
 
 @media screen and (max-width: 1268px) {
-  .h1,
-  h1 {
-    font-size: 95.1px;
+  h1,
+  .h1 {
+    font-size: 62px;
+    letter-spacing: -1.4px;
   }
 
   h2,
   .h2 {
-    font-size: 84.5px;
-  }
-
-  h3,
-  .h3 {
-    font-size: 43.8px;
-  }
-
-  h4,
-  .h4 {
-    font-size: 2.16rem;
+    font-size: 62px;
+    letter-spacing: -2.1px;
   }
 }
 
@@ -271,32 +230,80 @@ select:focus {
     font-size: 55%;
   }
 
-  .h1,
-  h1 {
-    font-size: 72.7px;
+  h1,
+  .h1 {
+    font-size: 52px;
+    letter-spacing: -1.4px;
   }
 
   h2,
   .h2 {
-    font-size: 66.1px;
+    font-size: 52px;
+    letter-spacing: -1.4px;
   }
 
   h3,
   .h3 {
-    font-size: 37px;
+    font-size: 42px;
+    letter-spacing: -1px;
   }
 
-  p {
-    font-size: 113.7%;
+  h4,
+  .h4, .h2h4 {
+    font-size: 32px;
+    letter-spacing: -1.08px;
+  }
+
+  h5,
+  .h5 {
+    font-size: 26px;
+    letter-spacing: -0.28px;
+  }
+
+  h6,
+  .h6 {
+    font-size: 24px;
+    letter-spacing: 0px;
   }
 }
 
-/* @media screen and (max-width: 768px) {
+@media screen and (max-width: 768px) {
+  h1,
+  .h1 {
+    font-size: 48px;
+    letter-spacing: -1.4px;
+  }
+
   h2,
   .h2 {
-    font-size: 3.4rem;
+    font-size: 40px;
+    letter-spacing: -1.2px;
   }
-} */
+
+  h3,
+  .h3 {
+    font-size: 32px;
+    letter-spacing: -0.8px;
+  }
+
+  h4,
+  .h4, .h2h4 {
+    font-size: 30px;
+    letter-spacing: -1.08px;
+  }
+
+  h5,
+  .h5 {
+    font-size: 26px;
+    letter-spacing: -0.2px;
+  }
+
+  h6,
+  .h6 {
+    font-size: 20px;
+    letter-spacing: 0px;
+  }
+}
 
 @media screen and (max-width: 568px) {
   html {
@@ -305,25 +312,44 @@ select:focus {
 
   h1,
   .h1 {
-    font-size: 52.8px;
+    font-size: 42px;
+    letter-spacing: -1px;
   }
 
   h2,
   .h2 {
-    font-size: 46.4px;
+    font-size: 32px;
+    letter-spacing: -0.8px;
   }
 
   h3,
   .h3 {
-    font-size: 32px;
+    font-size: 28px;
+    letter-spacing: -0.6px;
+    line-height: 1.4;
   }
 
-  p {
-    font-size: 16px;
+  h4,
+  .h4, .h2h4 {
+    font-size: 26px;
+    letter-spacing: -0.8px;
+  }
+
+  h5,
+  .h5 {
+    font-size: 24px;
+    letter-spacing: -0.3px;
+  }
+
+  h6,
+  .h6 {
+    font-size: 20px;
+    letter-spacing: 0px;
   }
 
   .stat {
     font-size: 7.5rem;
+    letter-spacing: -2px;
   }
 
   .badge {
@@ -345,12 +371,6 @@ select:focus {
   gap: 2rem;
   flex-wrap: wrap;
   width: 100%;
-}
-
-.heading {
-  border-bottom: 2px solid var(--stroke);
-  width: 100%;
-  padding-bottom: 1rem;
 }
 
 .tabs {
@@ -487,6 +507,8 @@ th {
   letter-spacing: normal;
 }
 
+/* Buttons and badges */
+
 .pill {
   font-size: 1.4rem;
   padding: 0.7rem 1.5rem;
@@ -497,6 +519,7 @@ th {
   font-weight: 700;
   text-transform: uppercase;
   width: fit-content;
+  letter-spacing: normal;
 }
 
 .pillGood {
@@ -510,8 +533,8 @@ th {
 }
 
 .pillBad {
-  background: rgba(180, 35, 24, 0.12);
-  color: var(--danger);
+  background: rgba(255, 9, 9, 0.25);
+  color: var(--accent);
 }
 
 .badge {
@@ -529,6 +552,7 @@ th {
   display: flex;
   align-items: center;
   justify-content: center;
+  letter-spacing: normal;
 }
 
 .badge_neutral {
@@ -640,7 +664,7 @@ th {
 }
 
 .dangerBtn:hover {
-  background: var(--danger);
+  background: var(--accent600);
 }
 
 .goodBtn {
@@ -673,7 +697,7 @@ th {
 }
 
 .redBorder {
-  border: 1px solid var(--danger);
+  border: 1px solid var(--accent);
 }
 
 .yellowBorder {
@@ -683,6 +707,7 @@ th {
 .underline {
   border-bottom: 2px solid var(--stroke);
   padding-bottom: 1rem;
+  letter-spacing: -1px !important;
 }
 
 .countPill {
@@ -796,7 +821,7 @@ th {
 }
 
 .colorRed {
-  color: var(--danger);
+  color: var(--accent600);
 }
 
 .fw700 {
@@ -939,4 +964,30 @@ th {
 
 html[data-nav-loading="1"] [data-refresh-area] {
   opacity: 0.6;
+}
+
+/* =====================================================================
+   Platform colours (admin, dashboards, booking tool)
+   Those screens were built with these names. They now point at the
+   site's palette above, so every screen matches the public pages.
+   ===================================================================== */
+:root {
+  --midnight: var(--black);
+  --navy: var(--black);
+  --slate: var(--paragraph);
+  --steel: var(--black400);
+  --ivory: var(--cream);
+  --champagne: var(--accent100);
+  --bronze: var(--accent600);
+  --oxblood: var(--darkRed);
+  --onAccent: var(--white);
+  --danger: #b42318;
+}
+
+/* No smooth CSS scrolling while the native scroll is in charge: no
+   gliding on page changes, keyboard scrolling or in-page jumps. Set by
+   SmoothScroll. */
+html[data-native-scroll],
+html[data-native-scroll] * {
+  scroll-behavior: auto !important;
 }

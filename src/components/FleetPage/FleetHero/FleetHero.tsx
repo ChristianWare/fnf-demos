@@ -1,79 +1,105 @@
-// /fleet: the hero. Heading on the left; eyebrow, intro and buttons on the
-// right; a wide photo underneath with every vehicle along a capacity track
-// (the same track as the home page's fleet section).
-
 import Image from "next/image";
-import Link from "next/link";
+import Nav from "@/components/shared/Nav/Nav";
 import LayoutWrapper from "@/components/shared/LayoutWrapper";
-import PulseEyeBrow from "@/components/shared/PulseEyeBrow/PulseEyeBrow";
-import ArrowButton from "@/components/shared/ArrowButton/ArrowButton";
-import { fleetFor } from "@/lib/fleetDetails";
-import { getMarket } from "@/lib/market";
+import Button from "@/components/shared/Button/Button";
 import styles from "./FleetHero.module.css";
 
-export default async function FleetHero() {
-  const market = await getMarket();
-  const FLEET = fleetFor(market);
-  const STOPS = [...FLEET].sort((a, b) => a.passengers - b.passengers);
-  return (
-    <section className={styles.section}>
-      <LayoutWrapper>
-        <div className={styles.top}>
-          {/* Two lines, set by the break; they never wrap. */}
-          <h1 className={styles.heading}>
-            Our {market.city} <br /> fleet →
-          </h1>
+type Shot = { src: string; size: "small" | "large" };
 
-          <div className={styles.side}>
-            <PulseEyeBrow text='The fleet' />
-            <p className={styles.copy}>
-              {FLEET.length} classes of vehicle, each late-model, spotless and
-              cooled for {market.copy.fleet.climate}. Pick by group size and
-              luggage, and the booking tool shows the price for each.
-            </p>
-            <div className={styles.actions}>
-              <ArrowButton
+// Alternating narrow and wide photos in the moving strip.
+const SHOTS: Shot[] = [
+  { src: "/vehicles/sub.jpg", size: "small" },
+  { src: "/vehicles/yukon.jpg", size: "large" },
+  { src: "/vehicles/cadi.webp", size: "small" },
+  { src: "/vehicles/sprinterii.png", size: "large" },
+  { src: "/vehicles/limo.jpg", size: "small" },
+  { src: "/vehicles/partyBus.jpg", size: "large" },
+  { src: "/vehicles/sprinteriii.jpg", size: "small" },
+  { src: "/vehicles/coach.jpeg", size: "large" },
+];
+
+/** Every vehicle in the fleet (fleetData names), for the strip under the
+ *  photos. */
+export default function FleetHero({ vehicles }: { vehicles: string[] }) {
+  const STRIP = vehicles;
+  return (
+    <section className={styles.section} aria-labelledby='fleet-hero-heading'>
+      <div className={styles.dark}>
+        {/* Transparent nav, white text */}
+        <Nav variant='overlay' />
+
+        <LayoutWrapper paddingNone='paddingNone'>
+          <div className={styles.content}>
+            <span className={styles.tag}>Our fleet</span>
+            <h1 id='fleet-hero-heading' className={styles.heading}>
+              Late-model, spotless and quiet. Every single ride.
+            </h1>
+            <div className={styles.btn}>
+              <Button
                 href='/book'
-                text='See prices in the booking tool'
-                variant='midnight'
+                text='Book a ride'
+                btnType='whiteMain'
+                arrow
               />
-              <Link href='#compare' className={styles.textLink}>
-                Compare vehicles
-              </Link>
             </div>
           </div>
+        </LayoutWrapper>
+      </div>
+
+      {/* ── Moving photo strip, framed by two curves ── */}
+      <div className={styles.ticker} aria-hidden='true'>
+        <div className={styles.track}>
+          {[0, 1].map((copy) => (
+            <div className={styles.set} key={copy}>
+              {SHOTS.map((s) => (
+                <div key={s.src} className={`${styles.shot} ${styles[s.size]}`}>
+                  <Image
+                    src={s.src}
+                    alt=''
+                    fill
+                    sizes='(max-width: 968px) 60vw, 40vw'
+                    className={styles.image}
+                  />
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
 
-        <div className={styles.media}>
-          <Image
-            src='/vehicles/heroiii.jpg'
-            alt='Black SUV parked on an airport apron'
-            fill
-            priority
-            sizes='(max-width: 1344px) 100vw, 1344px'
-            className={styles.img}
-          />
-          <div className={styles.shade} aria-hidden='true' />
+        {/* Dark curve over the top edge, white curve over the bottom */}
+        <svg
+          className={`${styles.curve} ${styles.curveTop}`}
+          viewBox='0 0 1000 100'
+          preserveAspectRatio='none'
+        >
+          <path d='M0 0H1000V8Q500 120 0 8Z' />
+        </svg>
+        <svg
+          className={`${styles.curve} ${styles.curveBottom}`}
+          viewBox='0 0 1000 100'
+          preserveAspectRatio='none'
+        >
+          <path d='M0 100H1000V92Q500 -20 0 92Z' />
+        </svg>
+      </div>
 
-          {/* Every vehicle by passengers; each stop links to its page. */}
-          <nav className={styles.track} aria-label='Vehicles by size'>
-            <span className={styles.line} aria-hidden='true' />
-            {STOPS.map((v) => (
-              <Link
-                key={v.slug}
-                href={`/fleet/${v.slug}`}
-                className={styles.stop}
-              >
-                <span className={styles.stopTag}>
-                  {v.passengers}
-                  <span className={styles.stopName}> · {v.short}</span>
-                </span>
-                <span className={styles.stopDot} aria-hidden='true' />
-              </Link>
+      {/* ── Vehicle strip ── */}
+      <div className={styles.strip}>
+        <span className={styles.stripTag}>Choose your ride</span>
+        <div className={styles.marquee} aria-hidden='true'>
+          <div className={styles.marqueeTrack}>
+            {[0, 1].map((copy) => (
+              <div className={styles.marqueeGroup} key={copy}>
+                {STRIP.map((v, i) => (
+                  <span key={`${v}-${i}`} className={styles.vehicle}>
+                    {v}
+                  </span>
+                ))}
+              </div>
             ))}
-          </nav>
+          </div>
         </div>
-      </LayoutWrapper>
+      </div>
     </section>
   );
 }

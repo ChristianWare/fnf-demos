@@ -1,8 +1,8 @@
-/* /book/success. Clears the fixed 72px nav, like the booking page. The
+/* /book/success, under the site nav. The
    FAQ under it brings its own top padding. */
 .section {
   background-color: var(--white);
-  padding: 72px 0 2rem;
+  padding: 4rem 0 2rem;
 }
 
 /* Global p hyphenates; not here. */

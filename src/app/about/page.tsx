@@ -1,39 +1,63 @@
 import type { Metadata } from "next";
-import { SITE } from "@/config/site";
-import SiteNav from "@/components/shared/SiteNav/SiteNav";
-import AboutHero from "@/components/AboutPage/AboutHero/AboutHero";
-import AboutMission from "@/components/AboutPage/AboutMission/AboutMission";
-import AboutBeliefs from "@/components/AboutPage/AboutBeliefs/AboutBeliefs";
-import AboutLicensed from "@/components/AboutPage/AboutLicensed/AboutLicensed";
-import VideoSection from "@/components/HomePage/VideoSection/VideoSection";
-import ReviewsSection from "@/components/HomePage/ReviewsSection/ReviewsSection";
-import ClosingCta from "@/components/HomePage/ClosingCta/ClosingCta";
-import FaqSection from "@/components/HomePage/FaqSection/FaqSection";
+import AboutUsHero from "@/components/AboutPage/AboutUsHero/AboutUsHero";
+import OurStory from "@/components/AboutPage/OurStory/OurStory";
+import OurStandards from "@/components/AboutPage/OurStandards/OurStandards";
+import AreasWeServe from "@/components/AboutPage/AreasWeServe/AreasWeServe";
+import Chauffeurs from "@/components/AboutPage/Chauffeurs/Chauffeurs";
+import PreRideCheck from "@/components/AboutPage/PreRideCheck/PreRideCheck";
+import WhoWeDrive from "@/components/AboutPage/WhoWeDrive/WhoWeDrive";
+import FinalCta from "@/components/HomePage/FinalCta/FinalCta";
+import HeroStage from "@/components/HomePage/HeroStage/HeroStage";
+import { getMarket, getPhotos } from "@/lib/market";
+import { getBrand, officeCity } from "@/lib/brand";
+import { getCompanySettings } from "../../../actions/admin/companySettings";
+import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: `About ${SITE.name}: who we are, our chauffeurs, our fleet, and our standards.`,
-};
+// The operator's name and the market's city, so a demo's tab reads as the
+// prospect's own About page.
+export async function generateMetadata(): Promise<Metadata> {
+  const [brand, market] = await Promise.all([getBrand(), getMarket()]);
+  const title = `About ${brand.name} | Black Car Service in ${market.city}`;
+  const description = `${brand.name} is a locally owned chauffeured car service in ${market.city}. We drive ${market.copy.aboutDrive}.`;
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: "/about" },
+    openGraph: { title, description, url: "/about" },
+  };
+}
 
-// A demo's About page says only what's true of any licensed operator: no
-// founding year, founder story or team, since those would be invented.
-// The prospect's own story goes in once they're a client.
+export default async function Page() {
+  const [market, brand, photos, settings] = await Promise.all([
+    getMarket(),
+    getBrand(),
+    getPhotos(),
+    getCompanySettings().catch(() => null),
+  ]);
+  const basedIn = officeCity(settings?.officeCity, market);
 
-export default function Page() {
   return (
-    <>
-      {/* The white bar from the start: no hero to sit over on this page. */}
-      <SiteNav variant='solid' />
-      <main>
-        <AboutHero />
-        <AboutMission />
-        <AboutBeliefs />
-        <AboutLicensed />
-        <VideoSection />
-        <ReviewsSection />
-        <FaqSection />
-        <ClosingCta />
-      </main>
-    </>
+    <main className={styles.main}>
+      {/* The hero stays pinned to the screen... */}
+      <HeroStage className={styles.heroStage}>
+        <AboutUsHero market={market} brandName={brand.name} basedIn={basedIn} />
+      </HeroStage>
+
+      {/* ...and the next sections scroll up over it. */}
+      <div className={styles.overHero}>
+        <OurStory
+          market={market}
+          brandName={brand.name}
+          basedIn={basedIn}
+          photo={photos.story}
+        />
+        <AreasWeServe market={market} />
+        <OurStandards phoneTel={brand.phone.tel} />
+        <WhoWeDrive />
+        <PreRideCheck market={market} />
+        <Chauffeurs brandName={brand.name} />
+        <FinalCta />
+      </div>
+    </main>
   );
 }

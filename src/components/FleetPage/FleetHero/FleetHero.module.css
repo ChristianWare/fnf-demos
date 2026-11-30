@@ -1,201 +1,233 @@
-/* Clears the fixed 72px nav. */
+/* ================================
+   Fleet hero — dark top, curved photo strip, white bottom
+   ================================ */
 .section {
+  --dark: var(--black);
+  --tickerH: 560px;
+  position: relative;
   background-color: var(--white);
-  padding-top: 72px;
-}
-
-.top {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 8rem;
-  align-items: center;
-  padding: 4rem 0 5rem;
-}
-
-/* Two lines, set by the break; they never wrap. */
-.heading {
-  white-space: nowrap;
-}
-
-.side {
-  max-width: 560px;
-  justify-self: end;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2rem;
-}
-
-.side > :first-child {
-  margin-left: -1.5rem;
-}
-
-.copy {
-  font-size: 2rem;
-  line-height: 1.5em;
-  color: var(--slate);
-  opacity: 0.8;
-  hyphens: none;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2.4rem;
-  margin-top: 0.4rem;
-}
-
-.textLink {
-  font-family: var(--SofiaSansBold);
-  font-size: 15px;
-  line-height: 1;
-  color: var(--midnight);
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--midnight);
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.textLink:hover {
-  color: var(--bronze);
-  border-bottom-color: var(--bronze);
-}
-
-/* ── Photo ── */
-
-.media {
-  position: relative;
-  aspect-ratio: 2.45;
-  border-radius: 10px;
   overflow: hidden;
-  background-color: var(--navy);
 }
 
-.img {
-  object-fit: cover;
-  object-position: 50% 60%;
-}
-
-.shade {
-  position: absolute;
-  inset: 0;
-  background-color: rgba(11, 15, 26, 0.2);
-}
-
-/* ── Capacity track ── */
-
-.track {
-  position: absolute;
-  left: 2rem;
-  right: 2rem;
-  bottom: 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-}
-
-.line {
-  position: absolute;
-  left: 5px;
-  right: 5px;
-  bottom: 5px;
-  height: 1px;
-  background-color: var(--ivory);
-}
-
-.stop {
+.dark {
   position: relative;
+  background-color: var(--dark);
+}
+
+.content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  padding: 18rem 0 4rem;
+  text-align: center;
 }
 
-.stop:first-of-type {
-  align-items: flex-start;
-}
-
-.stop:last-of-type {
-  align-items: flex-end;
-}
-
-.stopTag {
-  font-family: var(--SofiaSansBold);
+.tag {
+  display: inline-block;
+  padding: 6px 8px;
+  border-radius: 3px;
+  background-color: var(--yellow);
+  font-family: var(--IBMPlex);
   font-size: 12px;
   line-height: 1;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  padding: 0.6rem 0.8rem;
-  border-radius: 3px;
-  border: 1px solid var(--gold);
-  background-color: var(--white);
-  color: var(--midnight);
+  color: var(--black);
+}
+
+.heading {
+  max-width: 850px;
+  margin-top: 2.4rem;
+  color: var(--white);
+}
+
+.btn {
+  margin-top: 3.2rem;
+}
+
+/* ================================
+   Photo strip
+   ================================ */
+.ticker {
+  position: relative;
+  height: var(--tickerH);
+  overflow: hidden;
+  background-color: var(--dark);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: tickerScroll 60s linear infinite;
+}
+
+.set {
+  display: flex;
+  flex-shrink: 0;
+  gap: 10px;
+  padding-right: 10px;
+  height: 100%;
+}
+
+.shot {
+  position: relative;
+  flex-shrink: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.small {
+  width: calc(var(--tickerH) * 0.5);
+}
+
+.large {
+  width: calc(var(--tickerH) * 0.82);
+}
+
+.image {
+  object-fit: cover;
+}
+
+@keyframes tickerScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Curves sit over the strip's top and bottom edges */
+.curve {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 22%;
+  pointer-events: none;
+}
+
+.curveTop {
+  top: -1px;
+  fill: var(--dark);
+}
+
+.curveBottom {
+  bottom: -1px;
+  fill: var(--white);
+}
+
+/* ================================
+   Vehicle strip
+   ================================ */
+.strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.4rem 0 6rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.stripTag {
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.marquee {
+  width: 100%;
+  margin-top: 3.2rem;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 40s linear infinite;
+}
+
+.marqueeGroup {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.vehicle {
+  padding: 0 3.2rem;
+  font-family: var(--CreatoDisplayBold);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: -0.6px;
   white-space: nowrap;
-  transition: background-color 0.2s ease;
+  color: #b2b2b2;
 }
 
-.stop:hover .stopTag,
-.stop:focus-visible .stopTag {
-  background-color: var(--gold);
-}
-
-.stop:focus-visible {
-  outline: none;
-}
-
-.stopDot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background-color: var(--ivory);
-  border: 2px solid var(--gold);
-}
-
-/* ── 1068px: stacked ── */
-
-@media screen and (max-width: 1068px) {
-  .top {
-    grid-template-columns: 1fr;
-    gap: 2.4rem;
-    padding: 3rem 0 4rem;
-  }
-
-  .side {
-    justify-self: start;
-  }
-
-  .copy {
-    font-size: 1.8rem;
-  }
-
-  .media {
-    aspect-ratio: 16 / 10;
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .marqueeTrack {
+    animation: none;
   }
 }
 
-@media screen and (max-width: 568px) {
+/* ================================
+   1268px
+   ================================ */
+@media screen and (max-width: 1268px) {
+  .section {
+    --tickerH: 480px;
+  }
+}
+
+/* ================================
+   968px
+   ================================ */
+@media screen and (max-width: 968px) {
+  .section {
+    --tickerH: 400px;
+  }
+
+  .content {
+    padding: 14rem 0 3.2rem;
+  }
+
   .heading {
-    white-space: normal;
+    max-width: 560px;
   }
 
-  .top {
-    padding: 2rem 0 3rem;
+  .vehicle {
+    padding: 0 2.4rem;
+    font-size: 22px;
+  }
+}
+
+/* ================================
+   568px
+   ================================ */
+@media screen and (max-width: 568px) {
+  .section {
+    --tickerH: 300px;
   }
 
-  .media {
-    aspect-ratio: 4 / 3;
+  .content {
+    padding: 12rem 0 2.4rem;
   }
 
-  .track {
-    left: 1.2rem;
-    right: 1.2rem;
-    bottom: 1.4rem;
+  .curve {
+    height: 16%;
   }
 
-  /* Numbers only on the track. */
-  .stopName {
-    display: none;
+  .vehicle {
+    padding: 0 1.8rem;
+    font-size: 18px;
   }
 }

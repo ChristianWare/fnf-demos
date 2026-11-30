@@ -14,6 +14,19 @@ export const PHOENIX: Market = {
   region: "the Valley of the Sun",
   center: "Downtown",
 
+  video:
+    "https://res.cloudinary.com/dkxlrhwjd/video/upload/v1795992922/101_jlewp1.mp4",
+  areaPhotos: [
+    "/markets/phoenix/areas/mesaii.jpg",
+    "/markets/phoenix/areas/gilbert.jpg",
+    "/markets/phoenix/areas/phoenix.jpg",
+    "/markets/phoenix/areas/prescott.jpg",
+    "/markets/phoenix/areas/scottsdale.jpg",
+    "/markets/phoenix/areas/sedona.jpg",
+    "/markets/phoenix/areas/tempe.jpg",
+    "/markets/phoenix/areas/tucson.jpg",
+  ],
+
   images: {
     hero: {
       src: "/markets/phoenix/hero.jpg",
@@ -38,6 +51,10 @@ export const PHOENIX: Market = {
   airports: [
     {
       code: "PHX",
+      photo: {
+        src: "/markets/phoenix/airports/phx.jpg",
+        alt: "Sky Harbor's control tower",
+      },
       name: "Phoenix Sky Harbor International Airport",
       shortName: "Sky Harbor",
       kind: "commercial",
@@ -49,6 +66,10 @@ export const PHOENIX: Market = {
     },
     {
       code: "AZA",
+      photo: {
+        src: "/markets/phoenix/airports/aza.jpg",
+        alt: "Phoenix–Mesa Gateway Airport's entrance",
+      },
       name: "Phoenix–Mesa Gateway Airport",
       shortName: "Mesa Gateway",
       kind: "commercial",
@@ -60,6 +81,10 @@ export const PHOENIX: Market = {
     },
     {
       code: "SDL",
+      photo: {
+        src: "/markets/phoenix/airports/sdl.jpg",
+        alt: "A hangar at Scottsdale Airport",
+      },
       name: "Scottsdale Airport",
       shortName: "Scottsdale",
       kind: "private",

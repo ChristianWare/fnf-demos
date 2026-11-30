@@ -1,14 +1,18 @@
+/* ================================
+   Section
+   ================================ */
 .section {
   background-color: var(--white);
-  padding: 10rem 0rem;
+  padding: 4rem 0 12rem;
 }
 
+/* Tag + heading left, intro right */
 .top {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 4rem;
-  padding-bottom: 5rem;
+  padding-bottom: 6rem;
 }
 
 .topLeft {
@@ -16,157 +20,176 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 2rem;
+  min-width: 0;
 }
 
-.topLeft > :first-child {
-  margin-left: -1.5rem;
+.tag {
+  display: inline-block;
+  padding: 6px 8px;
+  border-radius: 3px;
+  background-color: #efefef;
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
 }
 
 .heading {
-  white-space: nowrap;
+  color: var(--black);
 }
 
 .intro {
-  font-size: 2rem;
-  line-height: 1.5em;
-  color: var(--slate);
-  opacity: 0.8;
   max-width: 420px;
-  hyphens: none;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--black400);
 }
 
-/* Four across, two at 1068px, one at 568px. */
+/* ================================
+   Cards
+   ================================ */
 .grid {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.6rem;
+  gap: 8px;
 }
 
+/* Grey frame, white face, button on the grey */
 .card {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  padding: 2rem 2rem 2.4rem;
-  border: 1px solid var(--champagne);
-  border-radius: 10px;
-  background-color: var(--ivory);
+  padding: 4px;
+  border-radius: 6px;
+  background-color: #efefef;
+}
+
+.cardInner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  padding: 2rem;
+  border-radius: 4px;
+  background-color: var(--white);
 }
 
 .cardTop {
-  width: 100%;
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.6rem;
-  padding-bottom: 2.4rem;
-}
-
-.logo {
-  position: relative;
-  width: 7.2rem;
-  height: 7.2rem;
-  flex-shrink: 0;
-  border-radius: 6px;
-  overflow: hidden;
-  background-color: var(--white);
-  border: 1px solid var(--champagne);
-}
-
-.logoImg {
-  object-fit: contain;
-  padding: 0.8rem;
-}
-
-/* Until a real logo is added. */
-.logoTile {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  background-color: var(--navy);
-  color: var(--ivory);
-  font-family: var(--SofiaSansExtraCondensedBold);
-  font-size: 2rem;
-  line-height: 1;
+  justify-content: space-between;
 }
 
-.logoIcon {
-  width: 2rem;
-  height: 2rem;
-  color: var(--gold);
+.tile {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  background-color: var(--black);
+}
+
+.tileIcon {
+  width: 24px;
+  height: 24px;
+  color: var(--yellow);
 }
 
 .code {
-  padding: 0.5rem 0.7rem;
+  padding: 6px 8px;
   border-radius: 3px;
-  background-color: var(--gold);
-  font-family: var(--SofiaSansBold);
-  font-size: 12px;
+  background-color: var(--yellow);
+  font-family: var(--IBMPlex);
+  font-size: 14px;
   line-height: 1;
-  letter-spacing: 0.06em;
-  color: var(--midnight);
+  letter-spacing: 0.04em;
+  color: var(--black);
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
 }
 
 .name {
-  margin: 0;
-  color: var(--midnight);
+  color: var(--black);
+}
+
+.nameLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.nameLink:hover {
+  text-decoration-color: currentColor;
 }
 
 .full {
-  margin-top: 0.6rem;
-  font-family: var(--SofiaSansBold);
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--bronze);
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black400);
 }
 
 .meta {
   list-style: none;
-  width: 100%;
-  margin: 1.6rem 0 0;
+  margin: 0;
   padding: 0;
-  border-top: 1px solid var(--champagne);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .metaItem {
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--champagne);
-  font-size: 15px;
-  line-height: 1.3;
-  color: var(--midnight);
+  padding: 6px 8px;
+  border-radius: 3px;
+  background-color: #efefef;
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
 }
 
 .copy {
-  flex: 1 0 auto;
-  margin-top: 1.6rem;
-  margin-bottom: 2.4rem;
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--slate);
-  hyphens: none;
-}
-
-/* Full width, at the bottom of the card (the copy above grows to fill). */
-.card .btn {
-  width: 100%;
   margin-top: auto;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--black400);
 }
 
+.cardFoot {
+  padding: 1.6rem 2rem 1.4rem;
+}
+
+/* ================================
+   1268px — two by two
+   ================================ */
 @media screen and (max-width: 1268px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media screen and (max-width: 1068px) {
+/* ================================
+   968px — heading above the intro
+   ================================ */
+@media screen and (max-width: 968px) {
   .section {
-    padding: 7rem 0rem;
+    padding-bottom: 8rem;
   }
 
   .top {
@@ -175,29 +198,29 @@
     gap: 2rem;
     padding-bottom: 4rem;
   }
-
-  .intro {
-    font-size: 1.8rem;
-    max-width: 560px;
-  }
 }
 
-@media screen and (max-width: 768px) {
-  .section {
-    padding: 6rem 0rem;
-  }
-}
-
+/* ================================
+   568px — one column
+   ================================ */
 @media screen and (max-width: 568px) {
   .section {
-    padding: 5rem 0rem;
-  }
-
-  .heading {
-    white-space: normal;
+    padding-bottom: 5rem;
   }
 
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro {
+    font-size: 16px;
+  }
+
+  .cardInner {
+    padding: 1.6rem;
+  }
+
+  .cardFoot {
+    padding: 1.4rem 1.6rem 1.2rem;
   }
 }

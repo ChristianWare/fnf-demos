@@ -3,13 +3,13 @@ import { notFound } from "next/navigation";
 import { SITE } from "@/config/site";
 import { BUSINESS_REF } from "@/lib/schema";
 import { fleetData } from "@/lib/data";
-import { fleetVehicleBySlug } from "@/lib/fleetDetails";
+import { fleetFor, fleetVehicleBySlug } from "@/lib/fleetDetails";
 import { getMarket } from "@/lib/market";
-import { getFleetRates } from "@/lib/booking/publicRates";
-import SiteNav from "@/components/shared/SiteNav/SiteNav";
-import FleetDetail from "@/components/FleetPage/FleetDetail/FleetDetail";
-import FleetFaq from "@/components/FleetPage/FleetFaq/FleetFaq";
-import ClosingCta from "@/components/HomePage/ClosingCta/ClosingCta";
+import { getBrand } from "@/lib/brand";
+import { getFleetRates, getFleetRatesBySlug } from "@/lib/booking/publicRates";
+import FleetDetail from "@/components/FleetDetailPage/FleetDetail";
+import FaqSection from "@/components/HomePage/FaqSection/FaqSection";
+import FinalCta from "@/components/HomePage/FinalCta/FinalCta";
 
 // Prices come from Admin → Vehicle Categories. Saving a category refreshes
 // these pages right away; this is the fallback refresh.
@@ -38,9 +38,13 @@ export async function generateMetadata({
 
 export default async function Page({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  const v = fleetVehicleBySlug(slug, await getMarket());
+  const [market, brand] = await Promise.all([getMarket(), getBrand()]);
+  const v = fleetVehicleBySlug(slug, market);
   if (!v) notFound();
-  const rates = await getFleetRates(v.slug);
+  const [rates, allRates] = await Promise.all([
+    getFleetRates(v.slug),
+    getFleetRatesBySlug(),
+  ]);
   const hourly =
     rates && !rates.callForPricing && rates.hourlyRateCents
       ? rates.hourlyRateCents / 100
@@ -90,24 +94,23 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   ];
 
   return (
-    <>
+    <main>
       <script
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <SiteNav variant='solid' />
-      <main>
-        <FleetDetail vehicle={v} rates={rates} />
-        <FleetFaq
-          heading={`Questions about the ${v.short}`}
-          items={v.faqs.map((f) => ({
-            topic: v.name,
-            question: f.q,
-            answer: f.a,
-          }))}
-        />
-        <ClosingCta />
-      </main>
-    </>
+      <FleetDetail
+        vehicle={v}
+        fleet={fleetFor(market)}
+        rates={rates}
+        allRates={allRates}
+        phone={brand.phone}
+      />
+      <FaqSection
+        heading={`Questions about the ${v.short}`}
+        items={v.faqs.map((f, i) => ({ id: i, question: f.q, answer: f.a }))}
+      />
+      <FinalCta />
+    </main>
   );
 }

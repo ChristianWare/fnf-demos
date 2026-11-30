@@ -5,7 +5,7 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import SiteNav from "@/components/shared/SiteNav/SiteNav";
+import Nav from "@/components/shared/Nav/Nav";
 import LayoutWrapper from "@/components/shared/LayoutWrapper";
 import PulseEyeBrow from "@/components/shared/PulseEyeBrow/PulseEyeBrow";
 import ArrowButton from "@/components/shared/ArrowButton/ArrowButton";
@@ -46,7 +46,7 @@ export default async function BookSuccessPage(props: {
 
   return (
     <main>
-      <SiteNav variant='solid' />
+      <Nav />
       <SuccessClient />
 
       <section className={styles.section}>

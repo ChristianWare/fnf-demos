@@ -8,7 +8,7 @@ import { db } from "@/lib/db";
 import { auth } from "../../../auth";
 import BookingWizard from "@/components/BookingPage/BookWizard/BookWizard";
 import BookingPageIntro from "@/components/BookingPage/BookingPageIntro/BookingPageIntro";
-import SiteNav from "@/components/shared/SiteNav/SiteNav";
+import Nav from "@/components/shared/Nav/Nav";
 import { getCompanySettings } from "../../../actions/admin/companySettings";
 import DirtyFormProvider from "@/components/shared/DirtyFormProvider/DirtyFormProvider";
 import type { Metadata } from "next";
@@ -170,7 +170,7 @@ export default async function BookPage({
   return (
     <DirtyFormProvider>
       <main>
-        <SiteNav variant='solid' />
+        <Nav variant='dark' />
         <BookingPageIntro
           phone={companySettings.dispatchPhone || SITE.phone.display}
           phoneTel={

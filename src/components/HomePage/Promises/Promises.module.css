@@ -1,0 +1,350 @@
+/* ================================
+   Section — four promise cards on black.
+   Desktop: pins to the screen. The big title's top line slides off to
+   the left and its bottom line off to the right, then the cards slide
+   in from the right. The section's extra height is the scroll it stays
+   pinned for.
+   ================================ */
+.section {
+  --text: 0; /* 0 → 1, title lines leaving (set from scroll) */
+  --cards: 0; /* 0 → 1, cards arriving (set from scroll) */
+  --outTop: 100vw; /* how far each line travels, measured in JS */
+  --outBottom: 100vw;
+  position: relative;
+  height: 340vh;
+  background-color: var(--black);
+}
+
+/* The pinned screen: title, cards and bottom row share one cell */
+.stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template: "stage" 100vh / minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.titleLayer,
+.cardsLayer,
+.bottomLayer {
+  grid-area: stage;
+  min-width: 0;
+}
+
+.titleLayer,
+.cardsLayer {
+  align-self: center;
+}
+
+.bottomLayer {
+  align-self: end;
+  padding-bottom: 4rem;
+}
+
+/* ── Big title ── */
+.bigTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 200px;
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+/* Each line's wrapper stays still (it's what JS measures); the inner
+   span is what moves. */
+.line {
+  position: relative;
+  display: block;
+  white-space: nowrap;
+}
+
+/* The site's global CSS makes every span black; these sit on the dark
+   section, so they take the title's white. */
+.line,
+.lineInner,
+.count {
+  color: var(--white);
+}
+
+/* Staggered like the reference: top line nudged right, bottom left */
+.lineTop {
+  left: 0.55em;
+}
+
+.lineBottom {
+  left: -0.55em;
+}
+
+.lineInner {
+  display: inline-block;
+  will-change: transform;
+}
+
+.innerTop {
+  transform: translateX(calc(var(--text) * var(--outTop) * -1));
+}
+
+.innerBottom {
+  transform: translateX(calc(var(--text) * var(--outBottom)));
+}
+
+/* The small "(04)" at the top-left of the top line */
+.count {
+  position: absolute;
+  top: 0.06em;
+  right: 100%;
+  margin-right: 10px;
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  transform: translateX(calc(var(--text) * var(--outTop) * -1));
+}
+
+/* ── Cards ── */
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  transform: translateX(calc((1 - var(--cards)) * 100vw));
+  will-change: transform;
+}
+
+/* White frame, grey panel inside */
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 0 4px 4px;
+  border-radius: 6px;
+  background-color: var(--white);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 14px 8px;
+}
+
+.mono {
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0 16px 20px;
+  border-radius: 4px;
+  background-color: #f5f5f5;
+}
+
+.badgeArea {
+  display: grid;
+  place-items: center;
+  height: 200px;
+}
+
+.badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+
+.ribbon {
+  width: 40px;
+  height: 80px;
+  display: block;
+}
+
+.rosette {
+  width: 60px;
+  height: 60px;
+  display: block;
+}
+
+.badgeText {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--CreatoDisplayBold);
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: normal;
+  color: var(--white);
+}
+
+/* Sit the label in the square part of the ribbon, above the notch */
+.badgeTextRibbon {
+  padding-bottom: 8px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.title {
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: capitalize;
+  color: var(--black);
+}
+
+.chip {
+  padding: 4px 6px;
+  border-radius: 4px;
+  background-color: var(--black);
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.body {
+  margin-top: 1.2rem;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 1.6rem;
+  color: var(--black400);
+}
+
+/* ================================
+   Bottom row
+   ================================ */
+.bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4rem;
+}
+
+.note {
+  max-width: 300px;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 16px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ================================
+   1268px
+   ================================ */
+@media screen and (max-width: 1268px) {
+  .bigTitle {
+    font-size: 152px;
+  }
+}
+
+/* ================================
+   No pin: 968px and below, and for "reduce motion". The title sits on
+   its two lines, then the cards and the bottom row, in normal flow.
+   ================================ */
+@media screen and (max-width: 968px), (prefers-reduced-motion: reduce) {
+  .section {
+    height: auto;
+    padding: 8rem 0 6rem;
+  }
+
+  .stage {
+    position: relative;
+    display: block;
+    overflow: visible;
+  }
+
+  .bottomLayer {
+    padding-bottom: 0;
+  }
+
+  .innerTop,
+  .innerBottom,
+  .count,
+  .grid {
+    transform: none;
+    will-change: auto;
+  }
+
+  .grid {
+    margin-top: 4rem;
+  }
+
+  .bottom {
+    margin-top: 6rem;
+  }
+}
+
+/* ================================
+   968px — two by two
+   ================================ */
+@media screen and (max-width: 968px) {
+  .bigTitle {
+    font-size: 98px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .badgeArea {
+    height: 160px;
+  }
+}
+
+/* ================================
+   768px
+   ================================ */
+@media screen and (max-width: 768px) {
+  .bigTitle {
+    font-size: 68px;
+  }
+}
+
+/* ================================
+   568px — one column
+   ================================ */
+@media screen and (max-width: 568px) {
+  .bigTitle {
+    font-size: 42px;
+  }
+
+  .count {
+    font-size: 10px;
+    margin-right: 6px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .badgeArea {
+    height: 140px;
+  }
+
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.4rem;
+  }
+}

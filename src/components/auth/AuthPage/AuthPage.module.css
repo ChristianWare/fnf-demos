@@ -1,7 +1,7 @@
-/* /login and /register. Clears the fixed 72px nav, like the booking page. */
+/* /login and /register, under the site nav. */
 .section {
   background-color: var(--white);
-  padding: 72px 0 10rem;
+  padding: 4rem 0 10rem;
   font-family: var(--SofiaSansRegular);
   color: var(--midnight);
 }

@@ -1,161 +1,178 @@
 import Link from "next/link";
-import { SITE } from "@/config/site";
-import MountainIcon from "@/components/shared/icons/MountainIcon/MountainIcon";
 import { getCompanySettings } from "../../../../actions/admin/companySettings";
-import { getMarket } from "@/lib/market";
 import { getBrand, officeCity, officeStreet } from "@/lib/brand";
+import { getMarket } from "@/lib/market";
+import Moon from "../icons/Moon/Moon";
+import Instagram from "../icons/Instagram/Instagram";
+import Facebook from "../icons/Facebook/Facebook";
+import LinkedIn from "../icons/LinkedIn/LinkedIn";
+import Twitter from "../icons/Twitter/Twitter";
+import TikTok from "../icons/TikTok/TikTok";
+import YouTube from "../icons/YouTube/YouTube";
+import Yelp from "../icons/Yelp/Yelp";
 import styles from "./Footer.module.css";
 
-const RIDE = [
-  { text: "Book a ride", href: "/book" },
-  { text: "Services", href: "/services" },
-  { text: "Fleet", href: "/fleet" },
-  { text: "Airports", href: "/airports" },
-  { text: "Routes", href: "/routes" },
-];
-const COMPANY = [
-  { text: "About", href: "/about" },
-  { text: "Corporate accounts", href: "/corporate-accounts" },
-  { text: "Blog", href: "/blog" },
-  { text: "Contact", href: "/contact" },
-  { text: "Log in", href: "/login" },
-];
-const LEGAL = [
-  { text: "Privacy", href: "/privacy" },
-  { text: "Terms", href: "/terms" },
+const COLUMNS = [
+  {
+    title: "Main pages",
+    links: [
+      { text: "Home", href: "/" },
+      { text: "Services", href: "/services" },
+      { text: "Fleet", href: "/fleet" },
+      { text: "Airports", href: "/airports" },
+      { text: "About", href: "/about" },
+      { text: "Blog", href: "/blog" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { text: "Locations", href: "/locations" },
+      { text: "Routes", href: "/routes" },
+      { text: "Corporate accounts", href: "/corporate-accounts" },
+      { text: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    title: "Account",
+    links: [
+      { text: "Book a ride", href: "/book" },
+      { text: "Log in", href: "/login" },
+      { text: "Create account", href: "/register" },
+    ],
+  },
 ];
 
+const ICONS = {
+  instagram: Instagram,
+  facebook: Facebook,
+  linkedin: LinkedIn,
+  twitter: Twitter,
+  tiktok: TikTok,
+  youtube: YouTube,
+  yelp: Yelp,
+} as const;
+
 /**
- * The site footer: a midnight panel inside the same 10px frame as the hero,
- * with the wordmark across the bottom. Contact details come from Admin →
- * Company Settings (which fall back to src/config/site.ts until the
- * operator fills them in).
+ * Site footer. The operator's name, contact details and social links come
+ * from Admin → Company Settings (falling back to src/config/site.ts); a
+ * placeholder office address shows the market's city instead. Social icons
+ * only show for the links that are filled in.
  */
 export default async function Footer() {
-  const [s, market, brand] = await Promise.all([
-    getCompanySettings(),
-    getMarket(),
+  const [s, brand, market] = await Promise.all([
+    getCompanySettings().catch(() => null),
     getBrand(),
+    getMarket(),
   ]);
-  // "SS Black Car" fills the panel at 0.224 of its width. Other names scale
-  // by their length (a space is narrower than a letter), with a little room
-  // to spare for longer ones.
-  const width = (t: string) =>
-    [...t].reduce((w, c) => w + (c === " " ? 0.35 : 1), 0);
-  const ratio = width("SS Black Car") / width(brand.name);
-  const wordmarkScale = Math.min(0.3, 0.224 * ratio * (ratio < 1 ? 0.95 : 1));
   const year = new Date().getFullYear();
-  const phone = s.dispatchPhone || SITE.phone.display;
-  const phoneTel = s.dispatchPhoneRaw
-    ? `+1${s.dispatchPhoneRaw}`
-    : SITE.phone.tel;
-  const email = s.supportEmail || SITE.email.support;
+
+  const phone = brand.phone.display;
+  const phoneTel = brand.phone.tel;
+  const email = brand.email;
+  const street = officeStreet(s?.officeAddress);
+  const city = officeCity(s?.officeCity, market);
+
+  const socials = brand.social.flatMap((x) =>
+    x.key in ICONS ? [{ ...x, Icon: ICONS[x.key as keyof typeof ICONS] }] : [],
+  );
 
   return (
     <footer className={styles.footer}>
-      <div className={styles.panel}>
-        <div className={styles.inner}>
-          <div className={styles.grid}>
-            <div className={styles.brandCol}>
-              <Link
-                href='/'
-                className={styles.logo}
-                aria-label={`${brand.name} home`}
-              >
-                {brand.logoUrl ? (
-                  <span className={styles.logoTile}>
-                    {/* Uploaded logos can live on any host. */}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={brand.logoUrl}
-                      alt=''
-                      className={styles.logoImg}
-                    />
-                  </span>
-                ) : (
-                  <>
-                    <MountainIcon className={styles.logoIcon} />
-                    <span className={styles.logoText}>
-                      <span className={styles.logoName}>{brand.name}</span>
-                      <span className={styles.logoSub}>{market.label}</span>
-                    </span>
-                  </>
-                )}
-              </Link>
-              <p className={styles.address}>
-                {officeStreet(s.officeAddress) && (
-                  <>
-                    {officeStreet(s.officeAddress)}
-                    <br />
-                  </>
-                )}
-                {officeCity(s.officeCity, market)}
-              </p>
-              <div className={styles.contact}>
-                <a href={`tel:${phoneTel}`}>{phone}</a>
-                <a href={`mailto:${email}`}>{email}</a>
-              </div>
-            </div>
+      <div className={styles.inner}>
+        <div className={styles.top}>
+          {/* ── Brand ── */}
+          <div className={styles.brandCol}>
+            <Link href='/' className={`${styles.brand} h6`}>
+              <Moon className={styles.moon} />
+              {brand.name}
+            </Link>
+            <p className={styles.tagline}>Black car service in {market.city}</p>
 
-            <nav className={styles.linkCol} aria-label='Ride'>
-              <p className={styles.label}>Ride</p>
-              <ul className={styles.list}>
-                {RIDE.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href}>{l.text}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <nav className={styles.linkCol} aria-label='Company'>
-              <p className={styles.label}>Company</p>
-              <ul className={styles.list}>
-                {COMPANY.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href}>{l.text}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div className={styles.dispatch}>
-              <p className={styles.dispatchLabel}>Dispatch</p>
-              <a href={`tel:${phoneTel}`} className={styles.dispatchPhone}>
-                {phone}
-              </a>
-              <p className={styles.dispatchCopy}>
-                Flight delayed or plans changed? Call dispatch and we&apos;ll
-                sort it.
-              </p>
-            </div>
+            <span className={styles.label}>Dispatch, 24/7</span>
+            <a href={`tel:${phoneTel}`} className={styles.link}>
+              {phone}
+            </a>
           </div>
 
-          <div className={styles.bottom}>
-            <p className={styles.copyright}>
-              © {year} {brand.name}
-            </p>
-            <ul className={styles.legal}>
-              {LEGAL.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href}>{l.text}</Link>
+          {/* ── Link columns ── */}
+          <div className={styles.cols}>
+            {COLUMNS.map((col) => (
+              <nav key={col.title} aria-label={col.title}>
+                <span className={styles.label}>{col.title}</span>
+                <ul className={styles.list}>
+                  {col.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className={styles.link}>
+                        {l.text}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+
+            <div>
+              <span className={styles.label}>Get in touch</span>
+              <ul className={styles.list}>
+                <li>
+                  <a href={`mailto:${email}`} className={styles.link}>
+                    {email}
+                  </a>
                 </li>
-              ))}
-              <li>
-                <a href='#top'>Back to top</a>
-              </li>
-            </ul>
+                <li>
+                  <a href={`tel:${phoneTel}`} className={styles.link}>
+                    {phone}
+                  </a>
+                </li>
+                <li className={styles.address}>
+                  {street && (
+                    <>
+                      {street}
+                      <br />
+                    </>
+                  )}
+                  {city}
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        {/* Sized to the name's length so it always spans the panel. */}
-        <p
-          className={styles.wordmark}
-          aria-hidden='true'
-          style={{ "--wordmark-scale": wordmarkScale } as React.CSSProperties}
-        >
-          {brand.name}
-        </p>
+        {/* ── Bottom bar ── */}
+        <div className={styles.bottom}>
+          {socials.length > 0 ? (
+            <ul className={styles.socials}>
+              {socials.map(({ label, href, Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    aria-label={label}
+                    className={styles.social}
+                  >
+                    <Icon className={styles.socialIcon} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <span />
+          )}
+
+          <p className={styles.legal}>
+            © {year} {brand.name}
+            <span className={styles.sep} aria-hidden='true'>
+              |
+            </span>
+            <Link href='/privacy'>Privacy</Link>
+            <span className={styles.sep} aria-hidden='true'>
+              |
+            </span>
+            <Link href='/terms'>Terms</Link>
+          </p>
+        </div>
       </div>
     </footer>
   );

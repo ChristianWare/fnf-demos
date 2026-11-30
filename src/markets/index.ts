@@ -1,13 +1,13 @@
 // Every market a demo can be set in. Add a city: copy a market file, fill
-// it in, add it here, and put its hero photo in /public/markets/<id>/.
+// it in (its hero video is a Cloudinary upload), add it here, and put its
+// city photo in /public/markets/<id>/. Then add it to the Previews form in
+// the Fonts & Footers admin (src/lib/demos/options.ts).
 
-import type { Market } from "./types";
+import type { Market, Photo } from "./types";
 import { LAS_VEGAS } from "./las-vegas";
 import { PHOENIX } from "./phoenix";
 import { LOS_ANGELES } from "./los-angeles";
 import { ATLANTA } from "./atlanta";
-import { WASHINGTON_DC } from "./washington-dc";
-import { FLORIDA } from "./florida";
 
 export type {
   Market,
@@ -18,26 +18,55 @@ export type {
 } from "./types";
 
 export const MARKETS: Record<string, Market> = {
-  [LAS_VEGAS.id]: LAS_VEGAS,
   [PHOENIX.id]: PHOENIX,
-  [LOS_ANGELES.id]: LOS_ANGELES,
   [ATLANTA.id]: ATLANTA,
-  [WASHINGTON_DC.id]: WASHINGTON_DC,
-  [FLORIDA.id]: FLORIDA,
+  [LAS_VEGAS.id]: LAS_VEGAS,
+  [LOS_ANGELES.id]: LOS_ANGELES,
 };
 
-export const DEFAULT_MARKET_ID = LAS_VEGAS.id;
+export const DEFAULT_MARKET_ID = PHOENIX.id;
 
-/** The market with this id, or Las Vegas for anything unknown. */
+/** The market with this id, or Phoenix for anything unknown. */
 export function marketById(id: string | null | undefined): Market {
   return (id && MARKETS[id.trim()]) || MARKETS[DEFAULT_MARKET_ID];
 }
 
-/** The photo shared by every market at the top of the About page. */
-export const ABOUT_HERO = {
-  src: "/markets/about-hero.jpg",
-  alt: "Chauffeur driving a rider in the back of a black SUV",
+/** The photo in the home page's about intro, for every market. A demo
+ *  can swap in the prospect's own (getPhotos()). */
+export const HOME_PHOTO = {
+  src: "/img5.jpg",
+  alt: "Chauffeur waiting beside the car",
 };
+
+/** The photo beside the numbers on the About page, for every market. A
+ *  demo can swap in the prospect's own (getPhotos()). */
+export const STORY_PHOTO = {
+  src: "/images/img12.jpg",
+  alt: "Man in a suit stepping into a car",
+};
+
+/** Chauffeur photos for airports without a photo of their own. */
+const AIRPORT_STAND_INS: Photo[] = [
+  { src: "/img7.jpg", alt: "Rider stepping out of a black SUV at a terminal" },
+  {
+    src: "/img6.jpg",
+    alt: "Chauffeur waiting beside a black car on the tarmac",
+  },
+  { src: "/img9.jpg", alt: "Chauffeur's hand on the steering wheel" },
+];
+
+/** The airport's own photo, or a stand-in picked by where the photo sits
+ *  on the page (`slot`, else its place in the list), so neighbours differ. */
+export function airportPhoto(
+  market: Market,
+  index: number,
+  slot = index,
+): Photo {
+  return (
+    market.airports[index]?.photo ??
+    AIRPORT_STAND_INS[slot % AIRPORT_STAND_INS.length]
+  );
+}
 
 /** Where an airport's "Book a pickup" goes. Air-tour fields aren't in the
  *  booking tool's airport list, so those open the plain booking tool. */

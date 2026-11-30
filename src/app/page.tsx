@@ -1,46 +1,105 @@
 import type { Metadata } from "next";
-import SiteNav from "@/components/shared/SiteNav/SiteNav";
+import Script from "next/script";
+import { googleMapsSrc } from "@/lib/googleMaps";
+import { getBookingWidgetData } from "@/lib/booking/widgetData";
+import { getMarket, getPhotos } from "@/lib/market";
+import { getBrand, officeCity } from "@/lib/brand";
+import { fleetFor } from "@/lib/fleetDetails";
+import { homeFaqsFor } from "@/lib/homeFaqs";
+import { BUSINESS_REF } from "@/lib/schema";
+import { getCompanySettings } from "../../actions/admin/companySettings";
 import Hero from "@/components/HomePage/Hero/Hero";
-import AboutSection from "@/components/HomePage/AboutSection/AboutSection";
-import WhySection from "@/components/HomePage/WhySection/WhySection";
+import HeroStage from "@/components/HomePage/HeroStage/HeroStage";
+import AboutIntro from "@/components/HomePage/AboutIntro/AboutIntro";
 import ServicesSection from "@/components/HomePage/ServicesSection/ServicesSection";
 import HowItWorks from "@/components/HomePage/HowItWorks/HowItWorks";
-import FleetSection from "@/components/HomePage/FleetSection/FleetSection";
+import FleetTeaser from "@/components/HomePage/FleetTeaser/FleetTeaser";
 import AirportsSection from "@/components/HomePage/AirportsSection/AirportsSection";
-import VideoSection from "@/components/HomePage/VideoSection/VideoSection";
-import ServiceAreasSection from "@/components/HomePage/ServiceAreasSection/ServiceAreasSection";
-import AirportMapSection from "@/components/HomePage/AirportMap/AirportMapSection";
-import ReviewsSection from "@/components/HomePage/ReviewsSection/ReviewsSection";
+import WhyChooseUs from "@/components/HomePage/WhyChooseUs/WhyChooseUs";
+import Testimonials from "@/components/HomePage/Testimonials/Testimonials";
+import Promises from "@/components/HomePage/Promises/Promises";
 import FaqSection from "@/components/HomePage/FaqSection/FaqSection";
-import ClosingCta from "@/components/HomePage/ClosingCta/ClosingCta";
-import AboutBeliefs from "@/components/AboutPage/AboutBeliefs/AboutBeliefs";
-import AirportsServed from "@/components/AirportsPage/AirportsServed/AirportsServed";
+import BlogSection from "@/components/HomePage/BlogSection/BlogSection";
+import FinalCta from "@/components/HomePage/FinalCta/FinalCta";
+import AreasWeServe from "@/components/AboutPage/AreasWeServe/AreasWeServe";
+import styles from "./page.module.css";
 
 // The title and description are the layout's: the operator's name, and
 // the market's city and hero line.
 export const metadata: Metadata = {};
 
-export default function Page() {
+export default async function Page() {
+  const [widget, market, brand, photos, settings] = await Promise.all([
+    // Services, vehicles and fees for the instant-quote widget
+    getBookingWidgetData(),
+    getMarket(),
+    getBrand(),
+    getPhotos(),
+    getCompanySettings().catch(() => null),
+  ]);
+
+  // The four vehicles that slide together in "Our fleet".
+  const teaser = fleetFor(market)
+    .slice(0, 4)
+    .map((v) => ({
+      name: v.name,
+      seats: v.passengers,
+      bags: v.luggage,
+      blurb: v.intro,
+      image: v.image.src,
+      href: `/fleet/${v.slug}`,
+    }));
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    about: BUSINESS_REF,
+    mainEntity: homeFaqsFor(market).map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+
   return (
-    <>
-      <SiteNav variant='overlay' heroId='hero' />
-      <main>
-        <Hero />
-        <AboutSection />
-        <WhySection />
-        <ServicesSection />
-        <AboutBeliefs />
-        <AirportsServed />
+    <main className={styles.main}>
+      <script
+        type='application/ld+json'
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      {/* Google Maps for address search in the quote widget */}
+      <Script
+        id='google-maps'
+        src={googleMapsSrc()}
+        data-google-maps='1'
+        strategy='lazyOnload'
+      />
+
+      {/* The hero stays pinned to the screen... */}
+      <HeroStage className={styles.heroStage}>
+        <Hero
+          widget={widget}
+          market={market}
+          brandName={brand.name}
+          basedIn={officeCity(settings?.officeCity, market)}
+        />
+      </HeroStage>
+
+      {/* ...and everything after it scrolls up over the top. */}
+      <div className={styles.overHero}>
+        <AboutIntro photo={photos.home} />
+        <ServicesSection market={market} brandName={brand.name} />
         <HowItWorks />
-        <FleetSection />
+        <AreasWeServe market={market} />
+        <FleetTeaser vehicles={teaser} />
         <AirportsSection />
-        <VideoSection />
-        <AirportMapSection />
-        <ServiceAreasSection />
-        <ReviewsSection />
+        <WhyChooseUs />
+        <Testimonials />
+        <Promises />
         <FaqSection />
-        <ClosingCta />
-      </main>
-    </>
+        <BlogSection />
+        <FinalCta />
+      </div>
+    </main>
   );
 }

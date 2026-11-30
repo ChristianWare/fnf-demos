@@ -1,301 +1,227 @@
-/* Sits in the same 10px frame as the hero. */
+/* ================================
+   Footer — black, runs on from the final CTA
+   ================================ */
 .footer {
-  padding: 0 10px 10px;
-  background-color: var(--white);
+  background-color: var(--black);
+  color: var(--white);
 }
 
-.panel {
-  position: relative;
-  overflow: hidden;
-  border-radius: 5px;
-  background-color: var(--midnight);
-  color: var(--ivory);
-}
-
+/* Same side padding as LayoutWrapper + ContentPadding */
 .inner {
-  max-width: 1344px;
+  max-width: 1900px;
   margin: 0 auto;
-  padding: 7rem 4rem 0;
+  padding: 8rem calc(30px + 3rem) 3.2rem;
 }
 
-.grid {
+.top {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(
-      0,
-      1.5fr
-    );
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
   gap: 4rem;
-  align-items: start;
 }
 
-/* ── Brand + contact ── */
-
+/* ── Brand column ── */
 .brandCol {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2rem;
 }
 
-.logo {
+.brand,
+.brand:link,
+.brand:visited {
   display: inline-flex;
   align-items: center;
-  gap: 0.8rem;
-  color: var(--ivory);
+  gap: 1.2rem;
+  color: var(--white);
 }
 
-.logoIcon {
-  width: 3.4rem;
-  height: 3.4rem;
-  flex-shrink: 0;
-  color: var(--gold);
+.moon {
+  width: 3rem;
+  height: 3rem;
+  color: inherit;
 }
 
-/* An uploaded logo, on a light tile so a dark logo shows on the panel. */
-.logoTile {
-  display: inline-flex;
-  align-items: center;
-  height: 4.4rem;
-  padding: 0.6rem 1rem;
-  border-radius: 6px;
-  background-color: var(--ivory);
-}
-
-.logoImg {
-  display: block;
-  height: 100%;
-  width: auto;
-  max-width: 18rem;
-  object-fit: contain;
-}
-
-.logoText {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.logoName {
-  font-family: var(--SofiaSansExtraCondensedBold);
-  font-size: 2.5rem;
-  line-height: 0.9;
-  text-transform: uppercase;
-}
-
-.logoSub {
-  font-family: var(--SofiaSansRegular);
-  font-size: 10.56px;
-  line-height: 1;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.85;
-}
-
-.address {
-  font-size: 14px;
-  line-height: 1.6em;
-  color: var(--steel);
-}
-
-.contact {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.contact a {
-  font-family: var(--SofiaSansRegular);
+.tagline {
+  max-width: 320px;
+  margin-top: 1.6rem;
+  font-family: var(--CreatoDisplayMedium);
   font-size: 16px;
-  line-height: 1.2;
-  color: var(--ivory);
-  width: fit-content;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s ease;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.6);
 }
 
-.contact a:hover {
-  border-bottom-color: var(--gold);
+.brandCol .label {
+  margin-top: 4.8rem;
 }
 
-/* ── Link columns ── */
+/* ── Columns ── */
+.cols {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 4rem;
+}
 
 .label {
-  font-family: var(--SofiaSansRegular);
-  font-size: 11px;
+  display: block;
+  margin-bottom: 2.4rem;
+  font-family: var(--IBMPlex);
+  font-size: 12px;
   line-height: 1;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--steel);
-  margin-bottom: 2rem;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .list {
   list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
 }
 
-.list a {
-  font-family: var(--SofiaSansRegular);
-  font-size: 15px;
-  line-height: 1.2;
-  color: var(--ivory);
-  transition: color 0.2s ease;
+.link,
+.link:link,
+.link:visited {
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 2rem;
+  line-height: 1.3;
+  color: var(--white);
+  overflow-wrap: anywhere; /* long email addresses on phones */
+  transition: opacity 0.2s ease;
 }
 
-.list a:hover {
-  color: var(--gold);
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    opacity: 0.6;
+  }
 }
 
-/* ── Dispatch box ── */
-
-.dispatch {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 2rem;
-  border: 1px solid var(--slate);
-  border-radius: 5px;
-  background-color: var(--navy);
+.link:focus-visible,
+.social:focus-visible,
+.legal a:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-.dispatchLabel {
-  font-family: var(--SofiaSansBold);
-  font-size: 11px;
-  line-height: 1;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ivory);
-}
-
-.dispatchPhone {
-  font-family: var(--SofiaSansExtraCondensedBold);
-  font-size: 3.2rem;
-  line-height: 1;
-  color: var(--gold);
-  transition: color 0.2s ease;
-}
-
-.dispatchPhone:hover {
-  color: var(--champagne);
-}
-
-.dispatchCopy {
-  font-size: 12px;
-  line-height: 1.5em;
-  color: var(--steel);
-  hyphens: none;
+.address {
+  margin-top: 0.6rem;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 16px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 /* ── Bottom bar ── */
-
 .bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  margin-top: 6rem;
-  padding: 2rem 0;
-  border-top: 1px solid var(--slate);
+  margin-top: 10rem;
+  padding-top: 3.2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.copyright {
-  font-size: 12px;
-  line-height: 1;
-  color: var(--steel);
+.socials {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.social {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: var(--white);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.socialIcon {
+  width: 14px;
+  height: 14px;
+  color: inherit;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .social:hover {
+    background-color: var(--white);
+    color: var(--black);
+  }
 }
 
 .legal {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  gap: 2.4rem;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 14px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .legal a {
-  font-family: var(--SofiaSansRegular);
-  font-size: 12px;
-  line-height: 1;
-  color: var(--steel);
-  transition: color 0.2s ease;
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
-.legal a:hover {
-  color: var(--ivory);
+.sep {
+  margin: 0 0.8rem;
+  color: rgba(255, 255, 255, 0.3);
 }
 
-/* ── Wordmark: full width, bottom edge cut off by the panel ── */
-
-.wordmark {
-  font-family: var(--SofiaSansExtraCondensedExtraBold);
-  /* Sized so the name spans the panel (viewport minus the 10px frame and
-     the side padding); --wordmark-scale is set from the name's length. */
-  font-size: calc((100vw - 20px - 6rem) * var(--wordmark-scale, 0.224));
-  line-height: 0.78;
-  text-transform: uppercase;
-  white-space: nowrap;
-  text-align: center;
-  color: var(--gold);
-  margin: 0 3rem -0.1em;
-  hyphens: none;
-  user-select: none;
-}
-
-/* ── Tablet ── */
-
-@media screen and (max-width: 1068px) {
+/* ================================
+   1268px
+   ================================ */
+@media screen and (max-width: 1268px) {
   .inner {
-    padding: 5rem 2.4rem 0;
+    padding-left: calc(10px + 2rem);
+    padding-right: calc(10px + 2rem);
   }
 
-  .grid {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6rem;
+  }
+}
+
+/* ================================
+   968px — two columns of links
+   ================================ */
+@media screen and (max-width: 968px) {
+  .inner {
+    padding-top: 6rem;
+  }
+
+  .cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 4rem;
-  }
-
-  .brandCol,
-  .dispatch {
-    grid-column: 1 / -1;
+    row-gap: 4.8rem;
   }
 
   .bottom {
-    margin-top: 4rem;
-  }
-
-  .wordmark {
-    margin: 0 2.4rem -0.1em;
-    font-size: calc((100vw - 20px - 4.8rem) * var(--wordmark-scale, 0.224));
+    margin-top: 6rem;
   }
 }
 
-/* ── Phone ── */
-
+/* ================================
+   568px
+   ================================ */
 @media screen and (max-width: 568px) {
-  .footer {
-    padding: 0 8px 8px;
-  }
-
   .inner {
-    padding: 4rem 1.6rem 0;
+    padding-left: calc(7px + 1rem);
+    padding-right: calc(7px + 1rem);
   }
 
   .bottom {
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.6rem;
-  }
-
-  .legal {
-    gap: 2rem;
-  }
-
-  .wordmark {
-    margin: 0 1.6rem -0.1em;
-    font-size: calc((100vw - 16px - 3.2rem) * var(--wordmark-scale, 0.224));
   }
 }

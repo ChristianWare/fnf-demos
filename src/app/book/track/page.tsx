@@ -7,7 +7,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BookingStatus } from "@prisma/client";
-import SiteNav from "@/components/shared/SiteNav/SiteNav";
+import Nav from "@/components/shared/Nav/Nav";
 import LayoutWrapper from "@/components/shared/LayoutWrapper";
 import PulseEyeBrow from "@/components/shared/PulseEyeBrow/PulseEyeBrow";
 import ArrowButton from "@/components/shared/ArrowButton/ArrowButton";
@@ -263,7 +263,7 @@ export default async function TrackPage({
   if (!booking) {
     return (
       <main>
-        <SiteNav variant='solid' />
+        <Nav />
         <section className={styles.section}>
           <LayoutWrapper>
             <div className={styles.grid}>
@@ -386,7 +386,7 @@ export default async function TrackPage({
 
   return (
     <main>
-      <SiteNav variant='solid' />
+      <Nav />
       <section className={styles.section}>
         <LayoutWrapper>
           <div className={styles.grid}>

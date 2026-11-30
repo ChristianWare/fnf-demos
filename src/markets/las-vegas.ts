@@ -14,6 +14,9 @@ export const LAS_VEGAS: Market = {
   region: "the Las Vegas Valley",
   center: "the Strip",
 
+  video:
+    "https://res.cloudinary.com/dkxlrhwjd/video/upload/v1795992844/las-vegas-strip-at-las-vegas-in-nevada-united-stat-2026-10-03-14-32-59-utc_1_bzb3ii.mp4",
+
   images: {
     hero: {
       src: "/markets/las-vegas/hero.jpg",

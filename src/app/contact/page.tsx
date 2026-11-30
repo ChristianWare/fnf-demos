@@ -1,32 +1,35 @@
 import type { Metadata } from "next";
-import { getBrand } from "@/lib/brand";
+import Nav from "@/components/shared/Nav/Nav";
+import ContactSection from "@/components/ContactPage/ContactSection/ContactSection";
+import ContactMarquee from "@/components/ContactPage/ContactMarquee/ContactMarquee";
+import WhyChooseUs from "@/components/HomePage/WhyChooseUs/WhyChooseUs";
+import Testimonials from "@/components/HomePage/Testimonials/Testimonials";
+import FaqSection from "@/components/HomePage/FaqSection/FaqSection";
+import FinalCta from "@/components/HomePage/FinalCta/FinalCta";
 import { getMarket } from "@/lib/market";
-import SiteNav from "@/components/shared/SiteNav/SiteNav";
-import ContactHero from "@/components/ContactPage/ContactHero/ContactHero";
-import ContactDesks from "@/components/ContactPage/ContactDesks/ContactDesks";
-import ContactWhere from "@/components/ContactPage/ContactWhere/ContactWhere";
-import ContactWrite from "@/components/ContactPage/ContactWrite/ContactWrite";
+import { getBrand } from "@/lib/brand";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [brand, market] = await Promise.all([getBrand(), getMarket()]);
   return {
     title: "Contact",
-    description: `Contact ${brand.name}: dispatch answers any time, plus reservations, corporate accounts and weddings. Phone, email and how pickups work at ${market.airports[0].shortName}.`,
+    description: `Contact ${brand.name} in ${market.city}: call dispatch, or send a message about bookings, corporate accounts and group trips.`,
     alternates: { canonical: "/contact" },
   };
 }
 
-export default function Page() {
+export default async function Page() {
+  const market = await getMarket();
   return (
-    <>
-      {/* The white bar from the start: no hero to sit over on this page. */}
-      <SiteNav variant='solid' />
-      <main>
-        <ContactHero />
-        <ContactDesks />
-        <ContactWhere />
-        <ContactWrite />
-      </main>
-    </>
+    <main>
+      {/* White page, so the nav uses dark text */}
+      <Nav variant='dark' />
+      <ContactSection />
+      <ContactMarquee market={market} />
+      <WhyChooseUs />
+      <Testimonials />
+      <FaqSection />
+      <FinalCta />
+    </main>
   );
 }

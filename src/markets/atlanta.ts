@@ -14,6 +14,9 @@ export const ATLANTA: Market = {
   region: "metro Atlanta",
   center: "Downtown",
 
+  video:
+    "https://res.cloudinary.com/dkxlrhwjd/video/upload/v1795992324/atlanta-cityscape-georgia-2026-10-03-14-56-22-utc_1_iyu8az.mp4",
+
   images: {
     hero: {
       src: "/markets/atlanta/hero.jpg",

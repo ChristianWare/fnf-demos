@@ -1,65 +1,49 @@
-/* The shared button, in the site's style: square 4px corners, Sofia Sans,
-   and the arrow in a small square box (the ArrowButton look).
-
-   Variants, by what they're used for:
-   - Main action, midnight:   black, blackAdmin, blackReg, blackRegSmall,
-                              primary
-   - Booking calls, accent:    red, accent  (New booking, Book a ride)
-   - Save / approve, green:    green, greenReg, greenii
-   - Second action, outline:  gray, grayReg, cream, lightRed, blackOutline,
-                              blue, blueReg
-   - Destructive, red outline: redReg  (Decline, Delete, Remove…)
-   - On dark backgrounds:      white, transparent, underlinedWhite
-   The "Reg" variants are the compact ones used in forms and tables. */
+/* ================================
+   Base
+   Squared-off button, mono uppercase label. With `arrow`, the arrow
+   sits in its own small square at the right edge.
+   ================================ */
 .btn {
   position: relative;
   overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 1.6rem;
-  min-height: 52px;
-  padding: 6px 6px 6px 20px;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  font-family: var(--SofiaSansRegular);
-  font-size: 16px;
-  font-weight: normal;
-  letter-spacing: normal;
-  line-height: 1;
+  gap: 10px;
   text-align: center;
+  text-decoration: none;
+  text-transform: capitalize;
   white-space: nowrap;
+  line-height: 1;
   cursor: pointer;
   user-select: none;
+  border: 1px solid transparent;
   transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
+    background-color 0.2s ease-in-out,
+    color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out;
 }
 
-/* Without an icon, the text sits evenly in the button. */
-.btn:not(:has(.arrowContainer, .plusContainer, .optionalIcon)) {
-  padding: 0 20px;
+/* globals.css sets every <span> to black. Inside a button, text and icons
+   always follow the button's own color instead. */
+.btn span,
+.btn svg {
+  color: inherit;
+  font-family: inherit;
 }
 
-.btn:disabled,
-.btn[aria-disabled="true"] {
+.btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
-
-.btn:link,
-.btn:visited {
-  color: inherit;
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
 /* ================================
-   Text Flip Animation Styles
+   Text flip animation
    ================================ */
 .textContainer {
   position: relative;
@@ -103,21 +87,35 @@
 }
 
 /* ================================
-   Arrow Slide Animation Styles
+   Arrow square
+   Each variant sets --arrowBg / --arrowFg; platform buttons don't,
+   so their arrow stays plain.
    ================================ */
-/* The square icon box: accent with a midnight icon unless a variant says
-   otherwise. */
 .arrowContainer,
 .plusContainer {
-  display: flex;
+  position: relative;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 3px;
-  background-color: var(--gold);
   overflow: hidden;
+  padding: 0;
+  border-radius: 4px;
+  background-color: var(--arrowBg, transparent);
+  color: var(--arrowFg, currentColor);
+  transition:
+    background-color 0.2s ease-in-out,
+    color 0.2s ease-in-out;
+}
+
+.btn span.arrowContainer,
+.btn span.arrowContainer svg {
+  color: var(--arrowFg, currentColor);
+}
+
+.withArrow .arrowContainer {
+  width: 3.4rem;
+  height: 3.4rem;
 }
 
 .arrowWrapper {
@@ -125,9 +123,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 1em;
-  height: 1em;
+  width: 1.6rem;
+  height: 1.6rem;
   overflow: hidden;
+  color: inherit;
 }
 
 .arrowPrimary,
@@ -140,338 +139,266 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  color: inherit;
 }
 
+/* The shared Arrow icon points up; turn it to point right */
 .arrow {
-  width: 15px;
-  height: 15px;
-  color: var(--midnight);
+  color: currentColor;
+  width: 1.4rem;
+  height: 1.4rem;
   transform: rotate(90deg);
 }
 
 .optionalIcon {
-  position: relative;
-  width: 1.8rem;
-  height: 1.8rem;
-  color: var(--midnight);
-}
-
-.plusContainer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  position: relative;
+  color: currentColor;
+  width: 1.6rem;
+  height: 1.6rem;
 }
 
 /* ================================
-   Button Variants
+   Shared look for every marketing variant
    ================================ */
+.mainBlack,
+.whiteMain,
+.goldMain,
+.blackMain,
+.navWhite,
+.whiteBlock,
+.blackBlock,
+.yellowBlock,
+.footerSubWhite,
+.underlinedBlack,
+.underlinedWhite {
+  border-radius: 6px;
+  font-family: var(--IBMPlex);
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
 
-/* ── On dark backgrounds ── */
+/* Label gets underlined on hover */
+/* @media (hover: hover) and (pointer: fine) {
+  :is(
+      .mainBlack,
+      .whiteMain,
+      .goldMain,
+      .blackMain,
+      .navWhite,
+      .whiteBlock,
+      .blackBlock,
+      .yellowBlock
+    ):hover
+    :is(.textPrimary, .textSecondary) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+} */
+
+/* With an arrow: tight padding on the right so the square sits near the edge */
+.btn.withArrow {
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding: 5px 5px 5px 20px;
+}
+
+/* Plus / download / close icons stay plain (no square) */
+.btn span.plusContainer,
+.btn span.plusContainer svg {
+  background-color: transparent;
+  color: inherit;
+}
+
+/* Small platform button (blackRegSmall) with an arrow */
+.btn.small.withArrow {
+  gap: 1rem;
+  padding: 3px 3px 3px 14px;
+}
+
+.btn.small.withArrow .arrowContainer {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+/* ================================
+   Main buttons
+   ================================ */
+.mainBlack,
+.mainBlack:link,
+.mainBlack:visited,
+.blackMain,
+.blackMain:link,
+.blackMain:visited {
+  --arrowBg: var(--yellow);
+  --arrowFg: var(--black);
+  background-color: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+  padding: 5px 5px 5px 24px;
+}
+
+.whiteMain,
+.whiteMain:link,
+.whiteMain:visited {
+  --arrowBg: var(--black);
+  --arrowFg: var(--white);
+  background-color: var(--white);
+  color: var(--black);
+  border-color: var(--white);
+  padding: 5px 5px 5px 24px;
+}
+
+.goldMain,
+.goldMain:link,
+.goldMain:visited {
+  --arrowBg: var(--white);
+  --arrowFg: var(--black);
+  background-color: var(--gold);
+  color: var(--black);
+  border-color: var(--gold);
+  padding: 5px 5px 5px 24px;
+}
+
+/* Smaller one for the nav (and the hero booking widget) */
+.navWhite,
+.navWhite:link,
+.navWhite:visited {
+  --arrowBg: var(--white);
+  --arrowFg: var(--black);
+  background-color: var(--yellow);
+  color: var(--black);
+  border-color: var(--yellow);
+  padding: 10px 16px;
+  font-family: var(--IBMPlex) !important;
+}
+
+.navWhite.withArrow {
+  padding: 4px 4px 4px 16px;
+}
+
+.navWhite.withArrow .arrowContainer {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* ================================
+   Block buttons: full-width calls to action
+   ================================ */
+.whiteBlock,
+.whiteBlock:link,
+.whiteBlock:visited {
+  --arrowBg: var(--black);
+  --arrowFg: var(--white);
+  background-color: var(--white);
+  color: var(--black);
+  border-color: var(--white);
+  padding: 17px 24px;
+}
+
+.blackBlock,
+.blackBlock:link,
+.blackBlock:visited {
+  --arrowBg: var(--yellow);
+  --arrowFg: var(--black);
+  background-color: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+  padding: 17px 24px;
+}
+
+.yellowBlock,
+.yellowBlock:link,
+.yellowBlock:visited {
+  --arrowBg: var(--white);
+  --arrowFg: var(--black);
+  background-color: var(--yellow);
+  color: var(--black);
+  border-color: var(--yellow);
+  padding: 17px 24px;
+}
+
+.btn.withArrow:is(.whiteBlock, .blackBlock, .yellowBlock) {
+  padding: 6px 6px 6px 24px;
+}
+
+/* ================================
+   Footer subscribe
+   ================================ */
+.footerSubWhite,
+.footerSubWhite:link,
+.footerSubWhite:visited {
+  background-color: #f1f1f1;
+  color: var(--black);
+  border-color: #f1f1f1;
+  height: 40px;
+  padding: 0 20px;
+}
+
+/* ================================
+   Underlined links: underlined label + arrow square
+   ================================ */
+.underlinedBlack,
+.underlinedBlack:link,
+.underlinedBlack:visited,
 .underlinedWhite,
 .underlinedWhite:link,
 .underlinedWhite:visited {
-  min-height: 0;
-  padding: 5px 0;
-  border-radius: 0;
   background-color: transparent;
-  color: var(--white);
-  font-size: 2rem;
-  justify-content: space-between;
+  border: none;
+  border-radius: 0;
+  padding: 0;
 }
 
 .underlinedBlack,
 .underlinedBlack:link,
 .underlinedBlack:visited {
-  min-height: 0;
-  padding: 5px 0;
-  border-radius: 0;
-  background-color: transparent;
-  color: var(--midnight);
-  font-size: 2rem;
-  justify-content: space-between;
+  --arrowBg: var(--black);
+  --arrowFg: var(--white);
+  color: var(--black);
 }
 
-.underlinedBlackii,
-.underlinedBlackii:link,
-.underlinedBlackii:visited {
-  min-height: 0;
-  padding: 5px 0 10px;
-  border-radius: 0;
-  border-bottom: 1px solid var(--midnight);
-  background-color: transparent;
-  color: var(--midnight);
-  font-size: 2rem;
-  justify-content: space-between;
-}
-
-.underlinedBlackii .arrowContainer {
-  background-color: var(--midnight);
-}
-
-.underlinedBlackii .arrowContainer .arrow {
-  color: var(--gold);
-}
-
-.white,
-.white:link,
-.white:visited {
-  display: flex;
-  justify-content: space-between;
-  border-color: var(--white);
-  background-color: var(--white);
-  color: var(--midnight);
-}
-
-.white .arrowContainer {
-  background-color: var(--navy);
-}
-
-.white .arrowContainer .arrow {
-  color: var(--gold);
-}
-
-.transparent,
-.transparent:link,
-.transparent:visited {
-  display: flex;
-  justify-content: space-between;
-  background-color: rgba(255, 255, 255, 0.1);
-  color: var(--white) !important;
-}
-
-/* ── Main action: midnight ── */
-.black,
-.black:link,
-.black:visited,
-.blackAdmin,
-.blackAdmin:link,
-.blackAdmin:visited,
-.primary,
-.primary:link,
-.primary:visited {
-  display: flex;
-  justify-content: space-between;
-  border-color: var(--midnight);
-  background-color: var(--midnight);
-  color: var(--ivory);
-}
-
-/* ── Booking calls: accent, midnight box with an accent arrow ── */
-.red,
-.red:link,
-.red:visited,
-.accent,
-.accent:link,
-.accent:visited {
-  display: flex;
-  justify-content: space-between;
-  border-color: var(--gold);
-  background-color: var(--gold);
-  color: var(--midnight);
-}
-
-.red .arrowContainer,
-.red .plusContainer,
-.accent .arrowContainer,
-.accent .plusContainer {
-  background-color: var(--midnight);
-}
-
-.red .arrow,
-.red .optionalIcon,
-.accent .arrow,
-.accent .optionalIcon {
-  color: var(--gold);
-}
-
-/* ── Save / approve: green ── */
-.green,
-.green:link,
-.green:visited,
-.greenii,
-.greenii:link,
-.greenii:visited {
-  display: flex;
-  justify-content: space-between;
-  border-color: var(--darkGreen);
-  background-color: var(--darkGreen);
+.underlinedWhite,
+.underlinedWhite:link,
+.underlinedWhite:visited {
+  --arrowBg: var(--white);
+  --arrowFg: var(--black);
   color: var(--white);
 }
 
-.green .arrowContainer,
-.green .plusContainer,
-.greenii .arrowContainer,
-.greenii .plusContainer {
-  background-color: var(--white);
+.underlinedBlack :is(.textPrimary, .textSecondary),
+.underlinedWhite :is(.textPrimary, .textSecondary) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
-.green .arrow,
-.green .optionalIcon,
-.greenii .arrow,
-.greenii .optionalIcon {
-  color: var(--darkGreen);
+.btn.withArrow:is(.underlinedBlack, .underlinedWhite) {
+  gap: 1.2rem;
+  padding: 0;
 }
 
-/* ── Second action: white with an outline ── */
-.gray,
-.gray:link,
-.gray:visited,
-.cream,
-.cream:link,
-.cream:visited,
-.lightRed,
-.lightRed:link,
-.lightRed:visited,
-.blackOutline,
-.blackOutline:link,
-.blackOutline:visited,
-.blue,
-.blue:link,
-.blue:visited {
-  display: flex;
-  justify-content: space-between;
-  border-color: var(--midnight);
-  background-color: var(--white);
-  color: var(--midnight);
+.btn.withArrow:is(.underlinedBlack, .underlinedWhite) .arrowContainer {
+  width: 3rem;
+  height: 3rem;
 }
 
-/* ── Compact form and table buttons ── */
-.blackReg,
-.blackRegSmall,
-.greenReg,
-.redReg,
-.grayReg,
-.blueReg {
-  display: flex;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 1.8rem;
-  font-size: 15px;
-}
-
-/* An icon in a compact button gets a smaller box. */
-.blackReg:has(.arrowContainer, .plusContainer),
-.greenReg:has(.arrowContainer, .plusContainer),
-.redReg:has(.arrowContainer, .plusContainer),
-.grayReg:has(.arrowContainer, .plusContainer),
-.blueReg:has(.arrowContainer, .plusContainer) {
-  justify-content: space-between;
-  padding: 4px 4px 4px 1.6rem;
-}
-
-.blackReg .arrowContainer,
-.blackReg .plusContainer,
-.greenReg .arrowContainer,
-.greenReg .plusContainer,
-.redReg .arrowContainer,
-.redReg .plusContainer,
-.grayReg .arrowContainer,
-.grayReg .plusContainer,
-.blueReg .arrowContainer,
-.blueReg .plusContainer {
-  width: 34px;
-  height: 34px;
-}
-
-.blackRegSmall {
-  min-height: 34px;
-  padding: 0 1.2rem;
-  font-size: 1.4rem;
-}
-
-.blackReg,
-.blackRegSmall {
-  border-color: var(--midnight);
-  background-color: var(--midnight);
-  color: var(--ivory) !important;
-}
-
-.greenReg {
-  border-color: var(--darkGreen);
-  background-color: var(--darkGreen);
-  color: var(--white) !important;
-}
-
-.greenReg .arrowContainer,
-.greenReg .plusContainer {
-  background-color: var(--white);
-}
-
-.greenReg .arrow,
-.greenReg .optionalIcon {
-  color: var(--darkGreen);
-}
-
-/* Destructive: red outline, filled on hover. */
-.redReg {
-  border-color: var(--danger);
-  background-color: var(--white);
-  color: var(--danger) !important;
-}
-
-.redReg .arrowContainer,
-.redReg .plusContainer {
-  background-color: var(--danger);
-}
-
-.redReg .arrow,
-.redReg .optionalIcon {
-  color: var(--white);
-}
-
-.grayReg,
-.blueReg {
-  border-color: var(--stroke);
-  background-color: var(--white);
-  color: var(--midnight) !important;
+@media (hover: hover) and (pointer: fine) {
+  .underlinedBlack:hover,
+  .underlinedWhite:hover {
+    --arrowBg: var(--yellow);
+    --arrowFg: var(--black);
+  }
 }
 
 /* ================================
-   HOVER STATES - Desktop only
+   Compact size (any variant): for buttons inside forms
    ================================ */
-@media (hover: hover) and (pointer: fine) {
-  .black:hover:not(:disabled),
-  .blackAdmin:hover:not(:disabled),
-  .primary:hover:not(:disabled),
-  .blackReg:hover:not(:disabled),
-  .blackRegSmall:hover:not(:disabled) {
-    border-color: var(--navy);
-    background-color: var(--navy);
-  }
+.btn.compact:not(.withArrow) {
+  padding: 5px 5px 5px 24px;
+}
 
-  .red:hover:not(:disabled),
-  .accent:hover:not(:disabled) {
-    border-color: var(--midnight);
-  }
-
-  .green:hover:not(:disabled),
-  .greenii:hover:not(:disabled),
-  .greenReg:hover:not(:disabled) {
-    border-color: #075f39;
-    background-color: #075f39;
-  }
-
-  .gray:hover:not(:disabled),
-  .cream:hover:not(:disabled),
-  .lightRed:hover:not(:disabled),
-  .blackOutline:hover:not(:disabled),
-  .blue:hover:not(:disabled) {
-    background-color: var(--ivory);
-  }
-
-  .grayReg:hover:not(:disabled),
-  .blueReg:hover:not(:disabled) {
-    border-color: var(--midnight);
-  }
-
-  .redReg:hover:not(:disabled) {
-    background-color: var(--danger);
-    color: var(--white) !important;
-  }
-
-  .white:hover:not(:disabled) {
-    background-color: var(--ivory);
-  }
+.btn.compact.withArrow {
+  padding: 5px 5px 5px 20px;
 }

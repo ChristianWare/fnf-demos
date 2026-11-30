@@ -1,8 +1,8 @@
-/* /book/track. The same layout as /book/success. Clears the fixed 72px nav,
+/* /book/track. The same layout as /book/success, under the site nav,
    like the booking page. */
 .section {
   background-color: var(--white);
-  padding: 72px 0 10rem;
+  padding: 4rem 0 10rem;
 }
 
 /* Global p hyphenates; not here. */

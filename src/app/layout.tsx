@@ -8,7 +8,7 @@ import ToastsProvider from "@/components/Providers/ToastsProvider";
 import MarketProvider from "@/components/Providers/MarketProvider";
 import SmoothScroll from "@/components/shared/SmoothScroll/SmoothScroll";
 import ScrollToTop from "@/components/shared/ScrollToTop/ScrollToTop";
-import ScrollProgress from "@/components/shared/ScrollProgress/ScrollProgress";
+import TopBar from "@/components/shared/TopBar/TopBar";
 import PlausibleProvider from "next-plausible";
 import { SITE } from "@/config/site";
 import { buildBusinessSchema } from "@/lib/schema";
@@ -20,6 +20,39 @@ import DemoEnded from "@/components/Platform/DemoEnded/DemoEnded";
 import DemoBadge from "@/components/Platform/DemoBadge/DemoBadge";
 import BrandProvider from "@/components/Providers/BrandProvider";
 
+// The site's fonts (the Mesa Midnight design): Creato Display for
+// everything, IBM Plex Mono for small labels.
+const CreatoDisplayExtraBold = localFont({
+  src: "../../public/fonts/CreatoDisplay-ExtraBold.otf",
+  variable: "--CreatoDisplayExtraBold",
+  display: "swap",
+});
+
+const CreatoDisplayBold = localFont({
+  src: "../../public/fonts/CreatoDisplay-Bold.otf",
+  variable: "--CreatoDisplayBold",
+  display: "swap",
+});
+
+const CreatoDisplayMedium = localFont({
+  src: "../../public/fonts/CreatoDisplay-Medium.otf",
+  variable: "--CreatoDisplayMedium",
+  display: "swap",
+});
+
+const CreatoDisplayRegular = localFont({
+  src: "../../public/fonts/CreatoDisplay-Regular.otf",
+  variable: "--CreatoDisplayRegular",
+  display: "swap",
+});
+
+const IBMPlex = localFont({
+  src: "../../public/fonts/IBMPlexMono-Medium.ttf",
+  variable: "--IBMPlex",
+  display: "swap",
+});
+
+// Sofia Sans: still used by the admin, dashboards and booking tool.
 const SofiaSansExtraCondensedBold = localFont({
   src: "../../public/fonts/SofiaSansExtraCondensed-Bold.ttf",
   variable: "--SofiaSansExtraCondensedBold",
@@ -135,7 +168,7 @@ export default async function RootLayout({
         {/* Icons: src/app/favicon.ico, icon.svg and apple-icon.png. */}
       </head>
       <body
-        className={`${SofiaSansExtraCondensedBold.variable} ${SofiaSansRegular.variable} ${SofiaSansLight.variable} ${SofiaSansBold.variable} ${SofiaSansExtraCondensedExtraBold.variable}`}
+        className={`${CreatoDisplayExtraBold.variable} ${CreatoDisplayBold.variable} ${CreatoDisplayMedium.variable} ${CreatoDisplayRegular.variable} ${IBMPlex.variable} ${SofiaSansExtraCondensedBold.variable} ${SofiaSansRegular.variable} ${SofiaSansLight.variable} ${SofiaSansBold.variable} ${SofiaSansExtraCondensedExtraBold.variable}`}
       >
         <script
           type='application/ld+json'
@@ -159,10 +192,9 @@ export default async function RootLayout({
                   <ToastsProvider />
                   <SmoothScroll>
                     <ScrollToTop />
+                    <TopBar />
                     {children}
                     <Footer />
-                    {/* How far down the page you are, bottom right (public pages). */}
-                    <ScrollProgress />
                   </SmoothScroll>
                   {liveDemo && <DemoBadge business={liveDemo.business} />}
                 </BrandProvider>

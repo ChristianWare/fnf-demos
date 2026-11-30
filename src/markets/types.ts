@@ -16,6 +16,9 @@ export type MarketAirport = {
   kind: "commercial" | "private" | "tours";
   /** Optional logo in /public. Until then a code tile shows. */
   logo?: string;
+  /** A photo of the airport itself, in /public. Without one, a chauffeur
+   *  photo stands in (airportPhoto()). */
+  photo?: Photo;
   /** Two short facts under the name. */
   meta: [string, string];
   copy: string;
@@ -62,8 +65,14 @@ export type Market = {
    *  Reads after "From": "From the Strip", "From Downtown". */
   center: string;
 
+  /** The home page hero's background video (Cloudinary upload link). */
+  video: string;
+  /** Eight photos of the area for "Areas we serve", in /public. Without
+   *  them, the city photo and car photos fill in. */
+  areaPhotos?: string[];
+
   images: {
-    /** Home page hero. A demo can swap in its own (see getPhotos()). */
+    /** A photo of the city, for link previews and the areas we serve. */
     hero: Photo;
     /** A photo of the city ("Why choose us", "What we believe"). */
     city: Photo;
