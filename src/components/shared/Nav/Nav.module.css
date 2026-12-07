@@ -75,10 +75,22 @@
   white-space: nowrap;
 }
 
+/* The wheel beside the name. It turns slowly about its own centre, all
+   the time, like a car rolling along. */
 .icon {
+  flex-shrink: 0;
   width: 3rem;
   height: 3rem;
   color: inherit;
+  transform-origin: 50% 50%;
+  animation: roll 9s linear infinite;
+  will-change: transform;
+}
+
+@keyframes roll {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* The operator's name: follows the bar's text colour (global spans are
@@ -584,6 +596,11 @@
   .subPanel,
   .chevron {
     transition: none;
+  }
+
+  /* The wheel stays still for anyone who has asked for less motion. */
+  .icon {
+    animation: none;
   }
 }
 

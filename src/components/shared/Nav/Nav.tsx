@@ -11,7 +11,7 @@ import Arrow from "@/components/shared/icons/Arrow/Arrow";
 import { SITE } from "@/config/site";
 import { useBrand } from "@/components/Providers/BrandProvider";
 import styles from "./Nav.module.css";
-import Moon from "../icons/Moon/Moon";
+import Tire from "../icons/Tire/Tire";
 import Users from "../icons/Users/Users";
 import Driver from "../icons/Driver/Driver";
 import Business from "../icons/Business/Business";
@@ -250,7 +250,7 @@ export default function Nav({ variant = "solid" }: NavProps) {
               <img src={brand.logoUrl} alt='' className={styles.logoImg} />
             </span>
           ) : (
-            <Moon className={styles.icon} />
+            <Tire className={styles.icon} />
           )}
           <span className={styles.brandName}>{brand.name}</span>
         </Link>
