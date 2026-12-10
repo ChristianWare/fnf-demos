@@ -8,6 +8,11 @@ import { LAS_VEGAS } from "./las-vegas";
 import { PHOENIX } from "./phoenix";
 import { LOS_ANGELES } from "./los-angeles";
 import { ATLANTA } from "./atlanta";
+import { NEW_YORK } from "./new-york";
+import { CHICAGO } from "./chicago";
+import { MIAMI } from "./miami";
+import { HOUSTON } from "./houston";
+import { DETROIT } from "./detroit";
 
 export type {
   Market,
@@ -22,6 +27,11 @@ export const MARKETS: Record<string, Market> = {
   [ATLANTA.id]: ATLANTA,
   [LAS_VEGAS.id]: LAS_VEGAS,
   [LOS_ANGELES.id]: LOS_ANGELES,
+  [NEW_YORK.id]: NEW_YORK,
+  [CHICAGO.id]: CHICAGO,
+  [MIAMI.id]: MIAMI,
+  [HOUSTON.id]: HOUSTON,
+  [DETROIT.id]: DETROIT,
 };
 
 export const DEFAULT_MARKET_ID = PHOENIX.id;

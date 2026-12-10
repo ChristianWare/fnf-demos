@@ -25,6 +25,11 @@ export const video = (url: string): CloudVideo => ({
   poster: cloudinaryPoster(url),
 });
 
+/** The closing video every market shares. It stands in as the home
+ *  hero for a market that doesn't have its own city video yet. */
+export const STAND_IN_HERO_VIDEO =
+  "https://res.cloudinary.com/dkxlrhwjd/video/upload/v1795993642/heroiv_blbv6v.mp4";
+
 /** Shared by every market. Each market's home hero video is in its own
  *  file (src/markets/<id>.ts, `video`). */
 export const VIDEOS = {
@@ -34,9 +39,7 @@ export const VIDEOS = {
   about: video(
     "https://res.cloudinary.com/dkxlrhwjd/video/upload/v1795993190/mesa_mffax6.mp4",
   ),
-  finalCta: video(
-    "https://res.cloudinary.com/dkxlrhwjd/video/upload/v1795993642/heroiv_blbv6v.mp4",
-  ),
+  finalCta: video(STAND_IN_HERO_VIDEO),
   whyChooseUs: video(
     "https://res.cloudinary.com/dkxlrhwjd/video/upload/v1795993379/mesaii_hvdu6s.mp4",
   ),
