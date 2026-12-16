@@ -52,14 +52,15 @@ const COLLAGE_START = 0.4; // video keeps shrinking, photos come in…
 const COLLAGE_END = 0.88; // …and everything is in place
 const EDGE = 20; // the video's margin at the start, in px
 const GAP = 0.013; // between the video and the photos, as part of the width
+const SLIDE_START_VH = 1.05668; // the photos start once the video is this many vh wide
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 const part = (p: number, from: number, to: number) =>
   clamp((p - from) / (to - from));
 const ease = (t: number) => 1 - Math.pow(1 - t, 3);
-// Gentle at both ends, for the photos' slide.
-const smooth = (t: number) =>
-  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+// Gentle at both ends, for the photos' slide: they start moving as soon
+// as their moment comes, and settle softly.
+const smooth = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /**
@@ -131,12 +132,16 @@ export default function RoseHero({
       content.style.transform = `translateY(${-48 * fade}px)`;
       content.style.visibility = fade >= 1 ? "hidden" : "";
 
-      // The photos wait off screen until the video has stopped at
-      // 86vw × 70vh. Then, as it shrinks again, they glide in from the
-      // left and right edges and come to rest where the stylesheet puts
-      // them (.lt, .lb, .rt, .rb) as the video stops. They never come
-      // closer to the video than the gap, so it never covers them.
-      const slide = smooth(part(p, COLLAGE_START, COLLAGE_END));
+      // The photos wait off screen until the video, shrinking again after
+      // its 86vw × 70vh stop, is down to about 105.67vh wide. Then they
+      // glide in from the left and right edges and come to rest where the
+      // stylesheet puts them (.lt, .lb, .rt, .rb) as the video stops.
+      // They never come closer to the video than the gap, so it never
+      // covers them.
+      const startW = Math.min(H * SLIDE_START_VH, W * 0.86);
+      const endW = W * 0.32;
+      const slide =
+        p < COLLAGE_START ? 0 : smooth(clamp((startW - w) / (startW - endW)));
       const gap = W * GAP;
       const cardLeft = (W - w) / 2;
       const cardRight = cardLeft + w;
@@ -145,10 +150,10 @@ export default function RoseHero({
         const width = el.offsetWidth;
         let x: number;
         if (i < 2) {
-          const from = -width - EDGE; // just past the left edge
+          const from = -width; // touching the left edge, out of sight
           x = Math.min(lerp(from, home, slide), cardLeft - gap - width);
         } else {
-          const from = W + EDGE; // just past the right edge
+          const from = W; // touching the right edge, out of sight
           x = Math.max(lerp(from, home, slide), cardRight + gap);
         }
         el.style.transform = `translate3d(${x - home}px, 0, 0)`;
