@@ -36,6 +36,19 @@
   background-color: var(--rose-cream);
 }
 
+/* ── Body text ──
+   globals.css gives p, lists and form fields Creato Display; Rosé uses
+   Plus Jakarta Sans for all of them. */
+:where([data-design="rose"]) p,
+:where([data-design="rose"]) ul,
+:where([data-design="rose"]) ol,
+:where([data-design="rose"]) input,
+:where([data-design="rose"]) select,
+:where([data-design="rose"]) textarea,
+:where([data-design="rose"]) button {
+  font-family: var(--rose-sans);
+}
+
 /* ── Headings ──
    Sizes in px, like globals.css, so they stay exact while the html font
    size changes at 968px and 568px. */

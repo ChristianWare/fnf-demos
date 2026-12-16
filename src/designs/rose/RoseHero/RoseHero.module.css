@@ -79,7 +79,6 @@
   letter-spacing: 1.6px;
   text-transform: uppercase;
   color: var(--rose-white);
-  font-family: var(--PlusJakarta);
 }
 
 .dot {
@@ -104,17 +103,22 @@
   display: block;
 }
 
-.underlined {
+/* The first line carries the wave: 306 × 11 at an 88px headline, so
+   3.48em wide, starting under its first letter. */
+.firstLine {
   position: relative;
   display: inline-block;
 }
 
-.squiggle {
+.wave {
   position: absolute;
   left: 0;
-  bottom: -0.04em;
-  width: 100%;
-  height: 0.12em;
+  bottom: -0.1em;
+  width: 3.48em;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 306 / 11;
+  overflow: visible;
   color: var(--rose-white);
 }
 

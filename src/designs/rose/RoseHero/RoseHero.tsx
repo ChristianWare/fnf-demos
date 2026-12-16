@@ -40,6 +40,10 @@ const SIDES = [
 
 const TEAM = ["/people/EV.jpg", "/people/TB.jpg", "/people/DO.jpg"];
 
+/** The hand-drawn wave under the headline's first line. */
+const WAVE =
+  "M1.7 5.2C4.67 5.2 4.11 1.7 7.09 1.7S9.5 5.2 12.48 5.2 14.9 8.7 17.87 8.7 20.29 5.2 23.27 5.2 25.68 1.7 28.66 1.7 31.07 5.2 34.05 5.2 36.47 8.7 39.45 8.7 41.86 5.2 44.84 5.2 47.25 1.7 50.23 1.7 52.65 5.2 55.62 5.2 58.04 8.7 61.02 8.7 63.43 5.2 66.41 5.2 68.82 1.7 71.8 1.7 74.22 5.2 77.2 5.2 79.61 8.7 82.59 8.7 85 5.2 87.98 5.2 90.4 1.7 93.37 1.7 95.79 5.2 98.77 5.2 101.18 8.7 104.16 8.7 106.58 5.2 109.55 5.2 111.97 1.7 114.95 1.7 117.36 5.2 120.34 5.2 122.75 8.7 125.73 8.7 128.15 5.2 131.13 5.2 133.54 1.7 136.52 1.7 138.93 5.2 141.91 5.2 144.33 8.7 147.3 8.7 149.72 5.2 152.7 5.2 155.11 1.7 158.09 1.7 160.5 5.2 163.48 5.2 165.9 8.7 168.88 8.7 171.29 5.2 174.27 5.2 176.68 1.7 179.66 1.7 182.08 5.2 185.05 5.2 187.47 8.7 190.45 8.7 192.86 5.2 195.84 5.2 198.25 1.7 201.23 1.7 203.65 5.2 206.63 5.2 209.04 8.7 212.02 8.7 214.43 5.2 217.41 5.2 219.83 1.7 222.8 1.7 225.22 5.2 228.2 5.2 230.61 8.7 233.59 8.7 236 5.2 238.98 5.2 241.4 1.7 244.38 1.7 246.79 5.2 249.77 5.2 252.18 8.7 255.16 8.7 257.58 5.2 260.55 5.2 262.97 1.7 265.95 1.7 268.36 5.2 271.34 5.2 273.75 8.7 276.73 8.7 279.15 5.2 282.13 5.2 284.54 1.7 287.52 1.7 289.93 5.2 292.91 5.2 295.33 8.7 298.3 8.7 300.72 5.2 303.7 5.2";
+
 // ── Scroll timing, as parts of the pinned scroll (0 to 1) ──
 const FADE_END = 0.14; // headline and booking bar gone
 const OVERLAY_END = 0.3; // dark tint gone
@@ -147,10 +151,6 @@ export default function RoseHero({
   }, []);
 
   const [first = "", second = ""] = market.copy.hero.heading;
-  // The wavy underline sits under the first two words.
-  const words = first.split(" ");
-  const underlined = words.slice(0, 2).join(" ");
-  const rest = words.slice(2).join(" ");
 
   return (
     <section
@@ -182,25 +182,24 @@ export default function RoseHero({
             </p>
 
             <h1 id='hero-heading' className={styles.heading}>
-              <span className={styles.line}>
-                <span className={styles.underlined}>
-                  {underlined}
-                  <svg
-                    className={styles.squiggle}
-                    viewBox='0 0 240 12'
-                    preserveAspectRatio='none'
-                    aria-hidden='true'
-                  >
-                    <path
-                      d='M2 6c6-5 12-5 18 0s12 5 18 0 12-5 18 0 12 5 18 0 12-5 18 0 12 5 18 0 12-5 18 0 12 5 18 0 12-5 18 0 12 5 18 0 12-5 18 0 12 5 18 0 12-5 18 0'
-                      fill='none'
-                      stroke='currentColor'
-                      strokeWidth='2'
-                      strokeLinecap='round'
-                    />
-                  </svg>
-                </span>
-                {rest && ` ${rest}`}
+              <span className={`${styles.line} ${styles.firstLine}`}>
+                {first}
+                {/* The wave under the first line (the same drawing at
+                    every size: it scales with the headline). */}
+                <svg
+                  className={styles.wave}
+                  viewBox='0 0 306 11'
+                  fill='none'
+                  aria-hidden='true'
+                >
+                  <path
+                    d={WAVE}
+                    stroke='currentColor'
+                    strokeWidth='3.39'
+                    strokeLinecap='round'
+                    strokeLinejoin='round'
+                  />
+                </svg>
               </span>{" "}
               <span className={styles.line}>{second}</span>
             </h1>
