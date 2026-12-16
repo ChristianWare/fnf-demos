@@ -279,15 +279,16 @@
 }
 
 /* ── The four photos beside the video at the end ──
-   Their resting places; RoseHero.tsx fades them in from the sides. */
+   Their resting places; RoseHero.tsx slides them in alongside the video
+   and shows them once it has room. */
 .side {
   position: absolute;
   z-index: 1;
   border-radius: var(--rose-radius-sm);
   overflow: hidden;
-  opacity: 0;
+  visibility: hidden;
   background-color: var(--rose-cream-deep);
-  will-change: opacity, transform;
+  will-change: transform;
 }
 
 .sideImg {
@@ -370,7 +371,7 @@
     width: auto;
     height: auto;
     aspect-ratio: 4 / 3;
-    opacity: 1;
+    visibility: visible;
     transform: none;
     will-change: auto;
   }

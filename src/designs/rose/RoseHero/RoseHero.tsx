@@ -51,6 +51,7 @@ const SHRINK_END = 0.32; // video down to 86vw × 70vh
 const COLLAGE_START = 0.4; // video keeps shrinking, photos come in…
 const COLLAGE_END = 0.88; // …and everything is in place
 const EDGE = 20; // the video's margin at the start, in px
+const GAP = 0.013; // between the video and the photos, as part of the width
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 const part = (p: number, from: number, to: number) =>
@@ -62,7 +63,8 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
  * The Rosé home hero. The market's video fills the screen with the
  * headline and the booking bar over it. Scrolling down (on screens wider
  * than 768px) pins it while the words and the tint fade, the video shrinks
- * to 86vw × 70vh, then shrinks again as four photos slide in beside it;
+ * to 86vw × 70vh, then shrinks again as four photos slide in beside it
+ * from the edges of the screen;
  * then the page carries on. On phones (and with reduced motion) it's a
  * still layout: the video card, then the photos two by two.
  */
@@ -126,11 +128,20 @@ export default function RoseHero({
       content.style.transform = `translateY(${-48 * fade}px)`;
       content.style.visibility = fade >= 1 ? "hidden" : "";
 
-      // The photos slide in from their own side as they fade in.
+      // The photos ride along the video's sides, a small gap away, so the
+      // video never covers them: as it shrinks they slide in from the
+      // edges of the screen, fully visible, and stop where the stylesheet
+      // puts them (.lt, .lb, .rt, .rb) when the video does.
+      const gap = W * GAP;
+      const cardLeft = (W - w) / 2;
+      const cardRight = cardLeft + w;
       sides.forEach((el, i) => {
-        const dir = i < 2 ? -1 : 1;
-        el.style.opacity = String(collage);
-        el.style.transform = `translate3d(${dir * (1 - collage) * W * 0.18}px, 0, 0)`;
+        const target =
+          i < 2 ? cardLeft - gap - el.offsetWidth : cardRight + gap;
+        el.style.transform = `translate3d(${target - el.offsetLeft}px, 0, 0)`;
+        // Kept out of sight while the video still fills the screen (with
+        // its 20px margin, they'd show as a sliver at the edges).
+        el.style.visibility = cardLeft > EDGE + gap ? "visible" : "hidden";
       });
     };
 
@@ -238,6 +249,9 @@ export default function RoseHero({
               alt={s.alt}
               fill
               sizes='(max-width: 768px) 50vw, 32vw'
+              // They start off screen: load them now, not when they
+              // scroll into view.
+              loading='eager'
               className={styles.sideImg}
               style={{ objectPosition: s.focus }}
             />
