@@ -19,6 +19,8 @@ export type DemoRecord = {
   schemaName: string;
   business: string;
   marketId: string;
+  /** Which design the site shows (src/designs): "classic" or "rose". */
+  design: string;
   contactName: string;
   email: string;
   phone: string;
@@ -81,6 +83,8 @@ const DDL = [
     detail text NOT NULL DEFAULT ''
   )`,
   `CREATE INDEX IF NOT EXISTS demo_events_demo ON platform.demo_events (demo_id, at DESC)`,
+  // Added later: demos made before it are Classic.
+  `ALTER TABLE platform.demos ADD COLUMN IF NOT EXISTS design text NOT NULL DEFAULT 'classic'`,
 ];
 
 let ready: Promise<void> | null = null;
@@ -105,6 +109,7 @@ const toRecord = (r: Row): DemoRecord => ({
   schemaName: String(r.schema_name),
   business: String(r.business),
   marketId: String(r.market_id),
+  design: String(r.design ?? "classic"),
   contactName: String(r.contact_name ?? ""),
   email: String(r.email ?? ""),
   phone: String(r.phone ?? ""),
@@ -197,12 +202,12 @@ export async function insertDemo(
   await ensurePlatform();
   await prismaBase.$executeRaw`
     INSERT INTO platform.demos (
-      id, ref, slug, schema_name, business, market_id, contact_name, email, phone,
+      id, ref, slug, schema_name, business, market_id, design, contact_name, email, phone,
       hero_url, about_url, admin_email, driver_email, rider_email,
       login_password, status, expires_at
     ) VALUES (
       ${d.id}, ${d.ref}, ${d.slug}, ${d.schemaName}, ${d.business}, ${d.marketId},
-      ${d.contactName}, ${d.email}, ${d.phone}, ${d.heroUrl}, ${d.aboutUrl},
+      ${d.design}, ${d.contactName}, ${d.email}, ${d.phone}, ${d.heroUrl}, ${d.aboutUrl},
       ${d.adminEmail}, ${d.driverEmail}, ${d.riderEmail}, ${d.loginPassword},
       'creating', ${d.expiresAt}
     )`;
@@ -244,6 +249,12 @@ export async function setDemoDetails(
         email = ${details.email},
         phone = ${details.phone}
     WHERE id = ${demo.id}`;
+  forgetSlug(demo.slug);
+}
+
+export async function setDemoDesign(demo: DemoRecord, design: string) {
+  await prismaBase.$executeRaw`
+    UPDATE platform.demos SET design = ${design} WHERE id = ${demo.id}`;
   forgetSlug(demo.slug);
 }
 

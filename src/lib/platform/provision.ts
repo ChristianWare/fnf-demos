@@ -19,6 +19,7 @@ import { cloudinary } from "@/lib/cloudinary";
 import { formatPhone, phoneDigits } from "@/lib/phone";
 import { officeStreet } from "@/lib/brand";
 import { marketById, type Market } from "@/markets";
+import { designById } from "@/designs";
 import { forgetSchema, isDemoSchema, prismaBase } from "./prismaBase";
 import { runInDemo } from "./context";
 import { seedSampleBookings } from "./sampleBookings";
@@ -27,6 +28,7 @@ import {
   demoById,
   insertDemo,
   newDemoId,
+  setDemoDesign,
   setDemoDetails,
   setDemoExpiry,
   setDemoPhotos,
@@ -48,6 +50,8 @@ export type NewDemo = {
    *  market's city. */
   address?: string;
   marketId: string;
+  /** "classic" or "rose" (src/designs); anything else is Classic. */
+  design?: string;
   contactName: string;
   email: string;
   phone: string;
@@ -333,6 +337,7 @@ export async function createDemo(input: NewDemo) {
     schemaName,
     business,
     marketId: market.id,
+    design: designById(input.design),
     contactName: input.contactName.trim(),
     email: input.email.trim(),
     phone: input.phone.trim(),
@@ -404,6 +409,8 @@ export type DemoEdit = {
   /** A new photo, "default" for the market's, or undefined to keep it. */
   hero?: File | "default";
   about?: File | "default";
+  /** A new design, or undefined to keep it. */
+  design?: string;
 };
 
 /** Changes a live demo's name, contact details and photos in place: its
@@ -461,6 +468,10 @@ export async function editDemo(demo: DemoRecord, edit: DemoEdit) {
   });
   if (heroUrl !== demo.heroUrl || aboutUrl !== demo.aboutUrl) {
     await setDemoPhotos(demo, { heroUrl, aboutUrl });
+  }
+  if (edit.design !== undefined) {
+    const design = designById(edit.design);
+    if (design !== demo.design) await setDemoDesign(demo, design);
   }
 }
 

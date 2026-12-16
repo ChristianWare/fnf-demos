@@ -1,0 +1,70 @@
+/* ================================
+   The Rosé design system
+   Loaded after globals.css on every page, but every rule here is under
+   [data-design="rose"] (set on <html> in app/layout.tsx), so Classic
+   pages never see it.
+
+   The selectors use :where(...), which adds no weight: a Rosé rule beats
+   the same rule in globals.css only because it comes later, and a page's
+   own CSS module still wins over both, as it does in Classic.
+   ================================ */
+
+/* The tokens sit on <body>: that's where next/font defines the font
+   variables (--InstrumentSerif, --PlusJakarta) they point to. */
+:where([data-design="rose"]) body {
+  /* Colors */
+  --rose-cream: #f2eee8;
+  --rose-cream-deep: #e9e2d8;
+  --rose-ink: #1d1418;
+  --rose-ink-soft: #5c5257;
+  --rose-plum: #3b0f2e;
+  --rose-plum-deep: #2a0a21;
+  --rose-pink: #f3d4e6;
+  --rose-pink-deep: #e7b9d3;
+  --rose-white: #ffffff;
+  --rose-night: #141215;
+
+  /* Type */
+  --rose-serif: var(--InstrumentSerif), Georgia, serif;
+  --rose-sans: var(--PlusJakarta), system-ui, sans-serif;
+
+  /* Shapes */
+  --rose-radius: 1.6rem;
+  --rose-radius-sm: 1.2rem;
+  --rose-pill: 999px;
+
+  background-color: var(--rose-cream);
+}
+
+/* ── Headings ──
+   Sizes in px, like globals.css, so they stay exact while the html font
+   size changes at 968px and 568px. */
+:where([data-design="rose"]) h1,
+:where([data-design="rose"]) .h1 {
+  font-family: var(--rose-serif);
+  font-size: 88px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+@media screen and (max-width: 1268px) {
+  :where([data-design="rose"]) h1,
+  :where([data-design="rose"]) .h1 {
+    font-size: 76px;
+  }
+}
+
+@media screen and (max-width: 968px) {
+  :where([data-design="rose"]) h1,
+  :where([data-design="rose"]) .h1 {
+    font-size: 64px;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  :where([data-design="rose"]) h1,
+  :where([data-design="rose"]) .h1 {
+    font-size: 52px;
+  }
+}

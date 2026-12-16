@@ -78,6 +78,8 @@ async function editFromForm(req: Request, id: string) {
       address: text("address"),
       hero: photoField(form, "hero"),
       about: photoField(form, "about"),
+      // Left out: kept.
+      design: form.has("design") ? text("design") : undefined,
     });
   } catch (e) {
     return badInput(e);

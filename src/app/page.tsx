@@ -22,6 +22,8 @@ import FaqSection from "@/components/HomePage/FaqSection/FaqSection";
 import BlogSection from "@/components/HomePage/BlogSection/BlogSection";
 import FinalCta from "@/components/HomePage/FinalCta/FinalCta";
 import AreasWeServe from "@/components/AboutPage/AreasWeServe/AreasWeServe";
+import RoseHero from "@/designs/rose/RoseHero/RoseHero";
+import { getDesign } from "@/lib/design";
 import styles from "./page.module.css";
 
 // The title and description are the layout's: the operator's name, and
@@ -29,13 +31,14 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {};
 
 export default async function Page() {
-  const [widget, market, brand, photos, settings] = await Promise.all([
+  const [widget, market, brand, photos, settings, design] = await Promise.all([
     // Services, vehicles and fees for the instant-quote widget
     getBookingWidgetData(),
     getMarket(),
     getBrand(),
     getPhotos(),
     getCompanySettings().catch(() => null),
+    getDesign(),
   ]);
 
   // The four vehicles that slide together in "Our fleet".
@@ -75,18 +78,26 @@ export default async function Page() {
         strategy='lazyOnload'
       />
 
-      {/* The hero stays pinned to the screen... */}
-      <HeroStage className={styles.heroStage}>
-        <Hero
-          widget={widget}
-          market={market}
-          brandName={brand.name}
-          basedIn={officeCity(settings?.officeCity, market)}
-        />
-      </HeroStage>
+      {design === "rose" ? (
+        // Rosé: its own hero (it pins itself while it animates), then the
+        // rest of the page as usual. Its other sections come next.
+        <RoseHero market={market} widget={widget} />
+      ) : (
+        // Classic: the hero stays pinned to the screen...
+        <HeroStage className={styles.heroStage}>
+          <Hero
+            widget={widget}
+            market={market}
+            brandName={brand.name}
+            basedIn={officeCity(settings?.officeCity, market)}
+          />
+        </HeroStage>
+      )}
 
       {/* ...and everything after it scrolls up over the top. */}
-      <div className={styles.overHero}>
+      <div
+        className={design === "rose" ? styles.afterRoseHero : styles.overHero}
+      >
         <AboutIntro photo={photos.home} />
         <ServicesSection market={market} brandName={brand.name} />
         <HowItWorks />

@@ -5,8 +5,8 @@
 //
 // POST is multipart form data: ref (the prospect's id), slug, business,
 // shortName (for the logo), address (their office's street),
-// marketId, contactName, email, phone, days, and optional "hero" and
-// "about" image files.
+// marketId, design ("classic" or "rose"), contactName, email, phone,
+// days, and optional "hero" and "about" image files.
 
 import { NextResponse } from "next/server";
 import { demoJson, platformAuthorized, unauthorized } from "@/lib/platform/api";
@@ -68,6 +68,7 @@ export async function POST(req: Request) {
       shortName: text(form, "shortName"),
       address: text(form, "address"),
       marketId: text(form, "marketId"),
+      design: text(form, "design"),
       contactName: text(form, "contactName"),
       email: text(form, "email"),
       phone: text(form, "phone"),

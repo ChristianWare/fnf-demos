@@ -22,6 +22,12 @@
   box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.25);
 }
 
+/* Rosé: the page simply carries on below its hero. */
+.afterRoseHero {
+  position: relative;
+  background-color: var(--white);
+}
+
 /* Respect "reduce motion": no layering effect, just a normal page. */
 @media (prefers-reduced-motion: reduce) {
   .heroStage {

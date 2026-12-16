@@ -49,6 +49,7 @@ export function demoJson(d: DemoRecord, events?: DemoEvent[]) {
     url: demoUrl(d.slug),
     business: d.business,
     marketId: d.marketId,
+    design: d.design,
     contactName: d.contactName,
     email: d.email,
     phone: d.phone,

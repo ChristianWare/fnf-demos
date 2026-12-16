@@ -1,0 +1,413 @@
+/* ================================
+   Rosé home hero
+   Wider than 768px: a tall section whose stage stays pinned while
+   RoseHero.tsx shrinks the video card and brings in the four photos.
+   Phones and reduced motion: a still layout (the block at the bottom).
+   ================================ */
+
+.section {
+  position: relative;
+  height: 300vh;
+  font-family: var(--rose-sans);
+  background-color: var(--rose-cream);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── The video card (RoseHero.tsx sets its size while scrolling) ── */
+.card {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  width: calc(100% - 40px);
+  height: calc(100% - 40px);
+  border-radius: var(--rose-radius);
+  overflow: hidden;
+  background-color: var(--rose-night);
+  will-change: width, height, left, top;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 8, 12, 0.3) 0%,
+    rgba(12, 8, 12, 0.38) 55%,
+    rgba(12, 8, 12, 0.5) 100%
+  );
+  will-change: opacity;
+}
+
+/* ── Words and the booking bar, low in the middle ── */
+.content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6.5vh;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 2.4rem;
+  text-align: center;
+  color: var(--rose-white);
+  will-change: opacity, transform;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.6rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rose-white);
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--rose-white);
+}
+
+/* Size, font and line height come from rose.css (88 → 52px). */
+.heading {
+  max-width: 11em;
+  color: var(--rose-white);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.18);
+}
+
+.heading span {
+  color: inherit;
+}
+
+.line {
+  display: block;
+}
+
+.underlined {
+  position: relative;
+  display: inline-block;
+}
+
+.squiggle {
+  position: absolute;
+  left: 0;
+  bottom: -0.04em;
+  width: 100%;
+  height: 0.12em;
+  color: var(--rose-white);
+}
+
+/* ── Booking bar ── */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  width: min(60rem, 100%);
+  margin-top: 3.2rem;
+  padding: 1.2rem 1.2rem 1.2rem 2.4rem;
+  border-radius: var(--rose-radius-sm);
+  background-color: var(--rose-white);
+  box-shadow: 0 1.6rem 4rem rgba(0, 0, 0, 0.16);
+  text-align: left;
+  color: var(--rose-ink);
+}
+
+.field {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.fieldLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--rose-ink);
+}
+
+.control {
+  position: relative;
+  display: block;
+  border-radius: 0.4rem;
+}
+
+.field:focus-within .control {
+  outline: 2px solid var(--rose-pink-deep);
+  outline-offset: 2px;
+}
+
+.input {
+  width: 100%;
+  height: 2rem;
+  padding: 0 1.8rem 0 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--rose-sans);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--rose-ink-soft);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  outline: none;
+}
+
+/* A date not picked yet reads lighter, like a placeholder */
+.empty {
+  color: #9a9095;
+}
+
+.input::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  transform: translateY(-50%);
+  color: var(--rose-ink);
+  pointer-events: none;
+}
+
+.divider {
+  align-self: stretch;
+  width: 1px;
+  background-color: #e4dde1;
+}
+
+.submit {
+  flex: none;
+  height: 3.6rem;
+  padding: 0 1.8rem;
+  border: 0;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-pink);
+  font-family: var(--rose-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--rose-plum);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.submit:hover {
+  background-color: var(--rose-pink-deep);
+}
+
+.submit:focus-visible {
+  outline: 2px solid var(--rose-white);
+  outline-offset: 2px;
+}
+
+/* ── The chauffeurs under the bar ── */
+.team {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.avatars {
+  display: flex;
+  list-style: none;
+}
+
+.avatar {
+  position: relative;
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.avatar + .avatar {
+  margin-left: -0.9rem;
+}
+
+.avatar img {
+  object-fit: cover;
+}
+
+.teamText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.teamText strong {
+  font-weight: 700;
+  color: var(--rose-white);
+}
+
+.teamText span {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ── The four photos beside the video at the end ──
+   Their resting places; RoseHero.tsx fades them in from the sides. */
+.side {
+  position: absolute;
+  z-index: 1;
+  border-radius: var(--rose-radius-sm);
+  overflow: hidden;
+  opacity: 0;
+  background-color: var(--rose-cream-deep);
+  will-change: opacity, transform;
+}
+
+.sideImg {
+  object-fit: cover;
+}
+
+.lt {
+  left: 0.7vw;
+  top: 19vh;
+  width: 32vw;
+  height: 27vh;
+}
+
+.lb {
+  left: 8.3vw;
+  top: 47.6vh;
+  width: 24.4vw;
+  height: 25vh;
+}
+
+.rt {
+  left: 67.3vw;
+  top: 27vh;
+  width: 24.4vw;
+  height: 25vh;
+}
+
+.rb {
+  left: 67.3vw;
+  top: 53.6vh;
+  width: 32vw;
+  height: 27.4vh;
+}
+
+/* ================================
+   Still layout: phones, and anyone who prefers less motion.
+   The card, then the photos two by two.
+   ================================ */
+@media screen and (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .section {
+    height: auto;
+    padding: 0.8rem;
+  }
+
+  .stage {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    height: auto;
+    overflow: visible;
+  }
+
+  .card {
+    position: relative;
+    top: auto;
+    left: auto;
+    grid-column: 1 / -1;
+    width: auto;
+    height: auto;
+    min-height: min(100svh - 1.6rem, 72rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 10rem 1.6rem 3.2rem;
+    will-change: auto;
+  }
+
+  .content {
+    position: relative;
+    bottom: auto;
+    padding: 0;
+    will-change: auto;
+  }
+
+  .side {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .card {
+    justify-content: flex-start;
+    min-height: 0;
+    padding-top: 9.6rem;
+  }
+
+  .line {
+    display: inline;
+  }
+
+  /* The bar stacks: one field per row */
+  .bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    margin-top: 2.4rem;
+    padding: 0.8rem 2rem 2rem;
+  }
+
+  .field {
+    padding: 1.4rem 0;
+    border-bottom: 1px solid #ddd6da;
+  }
+
+  .bar label:last-of-type {
+    border-bottom: 0;
+  }
+
+  .divider {
+    display: none;
+  }
+
+  .submit {
+    align-self: center;
+    margin-top: 1.6rem;
+    padding: 0 3.2rem;
+  }
+}

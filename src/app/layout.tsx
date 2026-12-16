@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+// The Rosé design's rules: they only apply on <html data-design="rose">.
+import "@/designs/rose/rose.css";
 
 import Footer from "@/components/shared/Footer/Footer";
 import SessionProviderWrap from "@/components/Providers/SessionProvider";
@@ -16,6 +18,7 @@ import { getCompanySettings } from "../../actions/admin/companySettings";
 import { getMarket } from "@/lib/market";
 import { getBrand } from "@/lib/brand";
 import { getDemoContext } from "@/lib/platform/context";
+import { getDesign } from "@/lib/design";
 import DemoEnded from "@/components/Platform/DemoEnded/DemoEnded";
 import DemoBadge from "@/components/Platform/DemoBadge/DemoBadge";
 import BrandProvider from "@/components/Providers/BrandProvider";
@@ -83,6 +86,34 @@ const SofiaSansBold = localFont({
   display: "swap",
 });
 
+// The Rosé design's fonts: Instrument Serif for headings, Plus Jakarta
+// Sans for everything else. Not preloaded, so Classic pages never fetch
+// them.
+const InstrumentSerif = localFont({
+  src: "../../public/fonts/InstrumentSerif-Regular.ttf",
+  variable: "--InstrumentSerif",
+  display: "swap",
+  preload: false,
+});
+
+const PlusJakarta = localFont({
+  src: [
+    {
+      path: "../../public/fonts/PlusJakartaSans-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/PlusJakartaSans-Bold.ttf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--PlusJakarta",
+  display: "swap",
+  preload: false,
+});
+
 // Every page depends on the address it's opened at (each demo is its own
 // business), so nothing is cached between requests.
 export const dynamic = "force-dynamic";
@@ -135,10 +166,11 @@ export default async function RootLayout({
   // If the database can't be reached, the schema falls back to site config.
   const settings = await getCompanySettings().catch(() => ({}));
   const businessSchema = buildBusinessSchema(settings);
-  const [market, brand, demoCtx] = await Promise.all([
+  const [market, brand, demoCtx, design] = await Promise.all([
     getMarket(),
     getBrand(),
     getDemoContext(),
+    getDesign(),
   ]);
   // A demo address whose preview has ended (or never existed) shows only
   // the "preview ended" page.
@@ -148,7 +180,8 @@ export default async function RootLayout({
   const liveDemo = demoCtx.kind === "demo" && !ended ? demoCtx.demo : null;
 
   return (
-    <html lang='en'>
+    // data-design switches on the design's rules (src/designs).
+    <html lang='en' data-design={design}>
       <head>
         <link rel='preconnect' href='https://plausible.io' />
         <link
@@ -168,7 +201,7 @@ export default async function RootLayout({
         {/* Icons: src/app/favicon.ico, icon.svg and apple-icon.png. */}
       </head>
       <body
-        className={`${CreatoDisplayExtraBold.variable} ${CreatoDisplayBold.variable} ${CreatoDisplayMedium.variable} ${CreatoDisplayRegular.variable} ${IBMPlex.variable} ${SofiaSansExtraCondensedBold.variable} ${SofiaSansRegular.variable} ${SofiaSansLight.variable} ${SofiaSansBold.variable} ${SofiaSansExtraCondensedExtraBold.variable}`}
+        className={`${CreatoDisplayExtraBold.variable} ${CreatoDisplayBold.variable} ${CreatoDisplayMedium.variable} ${CreatoDisplayRegular.variable} ${IBMPlex.variable} ${SofiaSansExtraCondensedBold.variable} ${SofiaSansRegular.variable} ${SofiaSansLight.variable} ${SofiaSansBold.variable} ${SofiaSansExtraCondensedExtraBold.variable} ${InstrumentSerif.variable} ${PlusJakarta.variable}`}
       >
         <script
           type='application/ld+json'
@@ -192,7 +225,8 @@ export default async function RootLayout({
                   <ToastsProvider />
                   <SmoothScroll>
                     <ScrollToTop />
-                    <TopBar />
+                    {/* Rosé has no top bar: its nav floats over the hero. */}
+                    {design !== "rose" && <TopBar />}
                     {children}
                     <Footer />
                   </SmoothScroll>
