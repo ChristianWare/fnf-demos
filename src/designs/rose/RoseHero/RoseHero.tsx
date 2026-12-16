@@ -57,6 +57,9 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
 const part = (p: number, from: number, to: number) =>
   clamp((p - from) / (to - from));
 const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+// Gentle at both ends, for the photos' slide.
+const smooth = (t: number) =>
+  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /**
@@ -128,20 +131,28 @@ export default function RoseHero({
       content.style.transform = `translateY(${-48 * fade}px)`;
       content.style.visibility = fade >= 1 ? "hidden" : "";
 
-      // The photos ride along the video's sides, a small gap away, so the
-      // video never covers them: as it shrinks they slide in from the
-      // edges of the screen, fully visible, and stop where the stylesheet
-      // puts them (.lt, .lb, .rt, .rb) when the video does.
+      // The photos wait off screen until the video has stopped at
+      // 86vw × 70vh. Then, as it shrinks again, they glide in from the
+      // left and right edges and come to rest where the stylesheet puts
+      // them (.lt, .lb, .rt, .rb) as the video stops. They never come
+      // closer to the video than the gap, so it never covers them.
+      const slide = smooth(part(p, COLLAGE_START, COLLAGE_END));
       const gap = W * GAP;
       const cardLeft = (W - w) / 2;
       const cardRight = cardLeft + w;
       sides.forEach((el, i) => {
-        const target =
-          i < 2 ? cardLeft - gap - el.offsetWidth : cardRight + gap;
-        el.style.transform = `translate3d(${target - el.offsetLeft}px, 0, 0)`;
-        // Kept out of sight while the video still fills the screen (with
-        // its 20px margin, they'd show as a sliver at the edges).
-        el.style.visibility = cardLeft > EDGE + gap ? "visible" : "hidden";
+        const home = el.offsetLeft;
+        const width = el.offsetWidth;
+        let x: number;
+        if (i < 2) {
+          const from = -width - EDGE; // just past the left edge
+          x = Math.min(lerp(from, home, slide), cardLeft - gap - width);
+        } else {
+          const from = W + EDGE; // just past the right edge
+          x = Math.max(lerp(from, home, slide), cardRight + gap);
+        }
+        el.style.transform = `translate3d(${x - home}px, 0, 0)`;
+        el.style.visibility = slide > 0 ? "visible" : "hidden";
       });
     };
 
