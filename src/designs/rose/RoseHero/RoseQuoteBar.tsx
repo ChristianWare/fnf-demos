@@ -39,9 +39,12 @@ function Chevron() {
 export default function RoseQuoteBar({
   serviceTypes,
   vehicles,
+  source = "home:hero-rose",
 }: {
   serviceTypes: BookingWidgetData["serviceTypes"];
   vehicles: BookingWidgetData["vehicles"];
+  /** Where the visitor used it, for the analytics event. */
+  source?: string;
 }) {
   const router = useRouter();
   const plausible = usePlausible();
@@ -72,7 +75,7 @@ export default function RoseQuoteBar({
     } catch {
       // No sessionStorage: the booking page starts fresh.
     }
-    plausible("Booking Widget", { props: { source: "home:hero-rose" } });
+    plausible("Booking Widget", { props: { source } });
     router.push("/book");
   };
 

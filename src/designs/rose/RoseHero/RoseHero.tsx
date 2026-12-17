@@ -54,6 +54,20 @@ const EDGE = 20; // the video's margin at the start, in px
 const GAP = 0.013; // between the video and the photos, as part of the width
 const SLIDE_START_VH = 1.05668; // the photos start once the video is this many vh wide
 
+// ── Phones (568px and below): the same story, in a tall layout ──
+// The video settles in the top half and two photos glide in from the
+// left and right to sit side by side under it.
+const P_SHRINK_END = 0.4; // video down to its final size
+const P_COLLAGE_START = 0.42; // photos start gliding in…
+const P_COLLAGE_END = 0.85; // …and are in place
+const P_EDGE = 10; // the video's margin at the start, in px
+const P_SIDE = 16; // the margin either side at the end, in px
+const P_GAP = 10; // between the video and the photos, in px
+const P_CARD_H = 0.46; // the video's final height, as part of the screen
+const P_PHOTO_H = 0.22; // the photos' height, as part of the screen
+/** Which two photos join the video on phones (their place in SIDES). */
+const PHONE_SIDES = [0, 2];
+
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 const part = (p: number, from: number, to: number) =>
   clamp((p - from) / (to - from));
@@ -65,12 +79,22 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /**
  * The Rosé home hero. The market's video fills the screen with the
- * headline and the booking bar over it. Scrolling down (on screens wider
- * than 768px) pins it while the words and the tint fade, the video shrinks
- * to 86vw × 70vh, then shrinks again as four photos slide in beside it
- * from the edges of the screen;
- * then the page carries on. On phones (and with reduced motion) it's a
- * still layout: the video card, then the photos two by two.
+ * headline and the booking bar over it. Scrolling down pins it while the
+ * words and the tint fade and the video shrinks; then the photos glide in
+ * and the page carries on.
+ *
+ * Wider than 568px: the video shrinks to 86vw × 70vh, then shrinks again
+ * as four photos slide in beside it from the edges of the screen.
+ *
+ * Phones (568px and below): the video settles in the top half of the
+ * screen and two photos glide in from the left and right to sit side by
+ * side under it. The headline has a "Get a quote" button in place of the
+ * booking bar, which sits just below the hero instead. Heights come from
+ * the stage, which is sized in svh, so the iPhone address bar growing and
+ * shrinking doesn't make it shudder.
+ *
+ * With reduced motion it's a still layout: the video card, then the
+ * photos two by two.
  */
 export default function RoseHero({
   market,
@@ -92,27 +116,91 @@ export default function RoseHero({
     const content = contentRef.current;
     if (!section || !card || !overlay || !content) return;
 
-    const still = window.matchMedia(
-      "(max-width: 768px), (prefers-reduced-motion: reduce)",
-    );
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const phone = window.matchMedia("(max-width: 568px)");
+    const stage = card.parentElement as HTMLElement;
     const sides = sideRefs.current.filter(Boolean) as HTMLDivElement[];
     let frame = 0;
 
-    // Back to the stylesheet's own layout (phones, reduced motion).
+    // Back to the stylesheet's own layout (reduced motion).
     const reset = () => {
       for (const el of [card, overlay, content, ...sides]) {
         el.removeAttribute("style");
       }
     };
 
+    const progress = (H: number) => {
+      const travel = section.offsetHeight - H;
+      return travel > 0
+        ? clamp(-section.getBoundingClientRect().top / travel)
+        : 0;
+    };
+
+    // The words and the tint, the same at every size.
+    const fadeWords = (p: number) => {
+      overlay.style.opacity = String(1 - part(p, 0, OVERLAY_END));
+      const fade = part(p, 0, FADE_END);
+      content.style.opacity = String(1 - fade);
+      content.style.transform = `translateY(${-48 * fade}px)`;
+      content.style.visibility = fade >= 1 ? "hidden" : "";
+    };
+
+    const place = (
+      el: HTMLElement,
+      x: number,
+      y: number,
+      w: number,
+      h: number,
+    ) => {
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      el.style.width = `${w}px`;
+      el.style.height = `${h}px`;
+    };
+
+    const updatePhone = () => {
+      const W = window.innerWidth;
+      const H = stage.clientHeight; // 100svh: steady while the address bar moves
+      const p = progress(H);
+      fadeWords(p);
+
+      // The block at the end: the video, then the two photos under it,
+      // together in the middle of the screen.
+      const cw = W - P_SIDE * 2;
+      const ch = H * P_CARD_H;
+      const ph = H * P_PHOTO_H;
+      const pw = (cw - P_GAP) / 2;
+      const top = (H - (ch + P_GAP + ph)) / 2;
+      const left = (W - cw) / 2;
+
+      const shrink = ease(part(p, 0, P_SHRINK_END));
+      const w = lerp(W - P_EDGE * 2, cw, shrink);
+      const h = lerp(H - P_EDGE * 2, ch, shrink);
+      place(card, (W - w) / 2, lerp(P_EDGE, top, shrink), w, h);
+
+      // The photos wait just off the left and right edges, then glide in
+      // to sit side by side under the video.
+      const slide = smooth(part(p, P_COLLAGE_START, P_COLLAGE_END));
+      const y = top + ch + P_GAP;
+      PHONE_SIDES.forEach((n, i) => {
+        const el = sides[n];
+        if (!el) return;
+        const home = i === 0 ? left : left + pw + P_GAP;
+        const from = i === 0 ? -pw : W;
+        place(el, home, y, pw, ph);
+        el.style.transform = `translate3d(${lerp(from, home, slide) - home}px, 0, 0)`;
+        el.style.visibility = slide > 0 ? "visible" : "hidden";
+      });
+    };
+
     const update = () => {
       frame = 0;
       if (still.matches) return reset();
+      if (phone.matches) return updatePhone();
 
       const W = window.innerWidth;
       const H = window.innerHeight;
-      const travel = section.offsetHeight - H;
-      const p = travel > 0 ? clamp(-section.getBoundingClientRect().top / travel) : 0;
+      const p = progress(H);
 
       const shrink = ease(part(p, 0, SHRINK_END));
       const collage = ease(part(p, COLLAGE_START, COLLAGE_END));
@@ -120,17 +208,9 @@ export default function RoseHero({
       // Full screen → 86vw × 70vh → 32vw × 62vh, always centered.
       const w = lerp(lerp(W - EDGE * 2, W * 0.86, shrink), W * 0.32, collage);
       const h = lerp(lerp(H - EDGE * 2, H * 0.7, shrink), H * 0.62, collage);
-      card.style.width = `${w}px`;
-      card.style.height = `${h}px`;
-      card.style.left = `${(W - w) / 2}px`;
-      card.style.top = `${(H - h) / 2}px`;
+      place(card, (W - w) / 2, (H - h) / 2, w, h);
 
-      overlay.style.opacity = String(1 - part(p, 0, OVERLAY_END));
-
-      const fade = part(p, 0, FADE_END);
-      content.style.opacity = String(1 - fade);
-      content.style.transform = `translateY(${-48 * fade}px)`;
-      content.style.visibility = fade >= 1 ? "hidden" : "";
+      fadeWords(p);
 
       // The photos wait off screen until the video, shrinking again after
       // its 86vw × 70vh stop, is down to about 105.67vh wide. Then they
@@ -146,6 +226,8 @@ export default function RoseHero({
       const cardLeft = (W - w) / 2;
       const cardRight = cardLeft + w;
       sides.forEach((el, i) => {
+        // Coming back from the phone layout: the stylesheet's places again.
+        el.style.left = el.style.top = el.style.width = el.style.height = "";
         const home = el.offsetLeft;
         const width = el.offsetWidth;
         let x: number;
@@ -169,111 +251,134 @@ export default function RoseHero({
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     still.addEventListener("change", schedule);
+    phone.addEventListener("change", schedule);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       still.removeEventListener("change", schedule);
+      phone.removeEventListener("change", schedule);
     };
   }, []);
 
   const [first = "", second = ""] = market.copy.hero.heading;
 
   return (
-    <section
-      ref={sectionRef}
-      className={styles.section}
-      aria-labelledby='hero-heading'
-    >
-      <RoseNav />
+    <>
+      <section
+        ref={sectionRef}
+        className={styles.section}
+        aria-labelledby='hero-heading'
+      >
+        <RoseNav />
 
-      <div className={styles.stage}>
-        <div ref={cardRef} className={styles.card}>
-          <video
-            className={styles.video}
-            src={cloudinaryVideo(market.video)}
-            poster={cloudinaryPoster(market.video)}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload='metadata'
-            aria-hidden='true'
-          />
-          <div ref={overlayRef} className={styles.overlay} aria-hidden='true' />
-
-          <div ref={contentRef} className={styles.content}>
-            <p className={styles.eyebrow}>
-              <span className={styles.dot} aria-hidden='true' />
-              Black car service in {market.city}
-            </p>
-
-            <h1 id='hero-heading' className={styles.heading}>
-              <span className={`${styles.line} ${styles.firstLine}`}>
-                {first}
-                {/* The wave under the first line (the same drawing at
-                    every size: it scales with the headline). */}
-                <svg
-                  className={styles.wave}
-                  viewBox='0 0 306 11'
-                  fill='none'
-                  aria-hidden='true'
-                >
-                  <path
-                    d={WAVE}
-                    stroke='currentColor'
-                    strokeWidth='3.39'
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                  />
-                </svg>
-              </span>{" "}
-              <span className={styles.line}>{second}</span>
-            </h1>
-
-            <RoseQuoteBar
-              serviceTypes={widget.serviceTypes}
-              vehicles={widget.vehicles}
+        <div className={styles.stage}>
+          <div ref={cardRef} className={styles.card}>
+            <video
+              className={styles.video}
+              src={cloudinaryVideo(market.video)}
+              poster={cloudinaryPoster(market.video)}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload='metadata'
+              aria-hidden='true'
+            />
+            <div
+              ref={overlayRef}
+              className={styles.overlay}
+              aria-hidden='true'
             />
 
-            <div className={styles.team}>
-              <ul className={styles.avatars} aria-hidden='true'>
-                {TEAM.map((src) => (
-                  <li key={src} className={styles.avatar}>
-                    <Image src={src} alt='' fill sizes='34px' />
-                  </li>
-                ))}
-              </ul>
-              <p className={styles.teamText}>
-                <strong>Chauffeurs on call 24/7</strong>
-                <span>Serving {market.region}</span>
+            <div ref={contentRef} className={styles.content}>
+              <p className={styles.eyebrow}>
+                <span className={styles.dot} aria-hidden='true' />
+                Black car service in {market.city}
               </p>
+
+              <h1 id='hero-heading' className={styles.heading}>
+                <span className={`${styles.line} ${styles.firstLine}`}>
+                  {first}
+                  {/* The wave under the first line (the same drawing at
+                    every size: it scales with the headline). */}
+                  <svg
+                    className={styles.wave}
+                    viewBox='0 0 306 11'
+                    fill='none'
+                    aria-hidden='true'
+                  >
+                    <path
+                      d={WAVE}
+                      stroke='currentColor'
+                      strokeWidth='3.39'
+                      strokeLinecap='round'
+                      strokeLinejoin='round'
+                    />
+                  </svg>
+                </span>{" "}
+                <span className={styles.line}>{second}</span>
+              </h1>
+
+              <RoseQuoteBar
+                serviceTypes={widget.serviceTypes}
+                vehicles={widget.vehicles}
+              />
+
+              {/* Phones: the booking bar sits just below the hero. */}
+              <a href='#rose-quote' className={styles.quoteButton}>
+                Get a quote
+              </a>
+
+              <div className={styles.team}>
+                <ul className={styles.avatars} aria-hidden='true'>
+                  {TEAM.map((src) => (
+                    <li key={src} className={styles.avatar}>
+                      <Image src={src} alt='' fill sizes='34px' />
+                    </li>
+                  ))}
+                </ul>
+                <p className={styles.teamText}>
+                  <strong>Chauffeurs on call 24/7</strong>
+                  <span>Serving {market.region}</span>
+                </p>
+              </div>
             </div>
           </div>
-        </div>
 
-        {SIDES.map((s, i) => (
-          <div
-            key={s.key}
-            ref={(el) => {
-              sideRefs.current[i] = el;
-            }}
-            className={`${styles.side} ${styles[s.key]}`}
-          >
-            <Image
-              src={s.src}
-              alt={s.alt}
-              fill
-              sizes='(max-width: 768px) 50vw, 32vw'
-              // They start off screen: load them now, not when they
-              // scroll into view.
-              loading='eager'
-              className={styles.sideImg}
-              style={{ objectPosition: s.focus }}
-            />
-          </div>
-        ))}
+          {SIDES.map((s, i) => (
+            <div
+              key={s.key}
+              ref={(el) => {
+                sideRefs.current[i] = el;
+              }}
+              className={`${styles.side} ${styles[s.key]}`}
+            >
+              <Image
+                src={s.src}
+                alt={s.alt}
+                fill
+                sizes='(max-width: 768px) 50vw, 32vw'
+                // They start off screen: load them now, not when they
+                // scroll into view.
+                loading='eager'
+                className={styles.sideImg}
+                style={{ objectPosition: s.focus }}
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Phones: the booking bar, right after the hero. */}
+      <div id='rose-quote' className={styles.phoneQuote}>
+        <h2 className={styles.phoneQuoteTitle}>Get a quote</h2>
+        <RoseQuoteBar
+          serviceTypes={widget.serviceTypes}
+          vehicles={widget.vehicles}
+          source='home:hero-rose-phone'
+        />
       </div>
-    </section>
+    </>
   );
 }
