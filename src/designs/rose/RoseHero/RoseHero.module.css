@@ -47,7 +47,7 @@
   background: linear-gradient(
     180deg,
     rgba(12, 8, 12, 0.3) 0%,
-    rgba(12, 8, 12, 0.38) 55%,
+    rgba(12, 8, 12, 0.78) 55%,
     rgba(12, 8, 12, 0.5) 100%
   );
   will-change: opacity;
@@ -127,9 +127,9 @@
   display: flex;
   align-items: center;
   gap: 1.4rem;
-  width: min(60rem, 100%);
-  margin-top: 3.2rem;
-  padding: 1.2rem 1.2rem 1.2rem 2.4rem;
+  width: min(70rem, 100%);
+  margin-top: 5rem;
+  padding: 2.5rem 3rem 2.5rem 3rem;
   border-radius: var(--rose-radius-sm);
   background-color: var(--rose-white);
   box-shadow: 0 1.6rem 4rem rgba(0, 0, 0, 0.16);
@@ -141,13 +141,13 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 1rem;
   min-width: 0;
   cursor: pointer;
 }
 
 .fieldLabel {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--rose-ink);
 }
@@ -170,7 +170,7 @@
   border: 0;
   background: transparent;
   font-family: var(--rose-sans);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
   color: var(--rose-ink-soft);
   appearance: none;
@@ -263,7 +263,7 @@
 .teamText {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.5rem;
   text-align: left;
   font-size: 12px;
   line-height: 1.3;
@@ -272,9 +272,11 @@
 .teamText strong {
   font-weight: 700;
   color: var(--rose-white);
+  font-size: 14px;
 }
 
 .teamText span {
+  font-size: 14px;
   color: rgba(255, 255, 255, 0.82);
 }
 
