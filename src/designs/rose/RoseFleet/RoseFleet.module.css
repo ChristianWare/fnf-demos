@@ -29,7 +29,9 @@
 
 /* ── Filters ── */
 .slider {
-  --aw: min(42.25rem, 80vw);
+  /* The reference's 42.25rem at its 16px rem (this site's rem is 10px),
+     so the arches fill the screen with the side ones cut off at the edges */
+  --aw: min(676px, 80vw);
 }
 
 .filters {
@@ -76,15 +78,14 @@
 .row {
   display: flex;
   justify-content: center;
-  gap: 2.4rem;
+  gap: 2rem;
 }
 
 .arch {
   position: relative;
   flex: none;
   width: var(--aw);
-  max-width: 80vw;
-  height: calc(var(--aw) * 1.12);
+  height: calc(var(--aw) * 0.95);
   border-radius: calc(var(--aw) / 2) calc(var(--aw) / 2) 1.2rem 1.2rem;
   overflow: hidden;
   background: linear-gradient(180deg, #f8e9f1 0%, #ece1d6 100%);
@@ -94,9 +95,9 @@
 .layer {
   position: absolute;
   top: 9%;
-  left: 7%;
-  right: 7%;
-  height: 36%;
+  left: 10%;
+  right: 10%;
+  height: 42%;
 }
 
 .side .layer {
@@ -161,9 +162,9 @@
 /* ── The card in the middle arch ── */
 .card {
   position: absolute;
-  left: 1.2rem;
-  right: 1.2rem;
-  bottom: 1.2rem;
+  left: 1.6rem;
+  right: 1.6rem;
+  bottom: 1.6rem;
   padding: 2.4rem 6.4rem;
   border-radius: var(--rose-radius-sm);
   background-color: var(--rose-white);
@@ -409,8 +410,16 @@
   }
 }
 
-/* ── 768px and smaller ── */
+/* ── 768px and smaller: taller arches, so the card clears the car ── */
 @media screen and (max-width: 768px) {
+  .arch {
+    height: calc(var(--aw) * 1.1);
+  }
+
+  .layer {
+    height: 36%;
+  }
+
   .marqueeItem {
     font-size: 96px;
   }

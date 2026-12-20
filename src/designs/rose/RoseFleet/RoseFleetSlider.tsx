@@ -101,7 +101,7 @@ export default function RoseFleetSlider({ slides }: { slides: FleetSlide[] }) {
               src={before.image}
               alt=''
               fill
-              sizes='(max-width: 568px) 80vw, 423px'
+              sizes='(max-width: 568px) 80vw, 676px'
               className={styles.car}
             />
           </div>
@@ -114,7 +114,7 @@ export default function RoseFleetSlider({ slides }: { slides: FleetSlide[] }) {
             src={now.image}
             alt={offset === 0 ? now.alt : ""}
             fill
-            sizes='(max-width: 568px) 80vw, 423px'
+            sizes='(max-width: 568px) 80vw, 676px'
             className={styles.car}
           />
         </div>
