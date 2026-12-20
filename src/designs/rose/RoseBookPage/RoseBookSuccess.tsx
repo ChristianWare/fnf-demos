@@ -6,6 +6,7 @@ import {
 import EstimateDownload from "@/app/book/success/EstimateDownload";
 import RoseNav from "../RoseNav/RoseNav";
 import RosePill from "../RosePill/RosePill";
+import RoseWhatHappensNext from "./RoseWhatHappensNext";
 import bookStyles from "./RoseBook.module.css";
 import styles from "./RoseBookSuccess.module.css";
 
@@ -16,14 +17,6 @@ function Arrow() {
         <path d='M5 12h14M13 6l6 6-6 6' />
       </svg>
     </span>
-  );
-}
-
-function Check() {
-  return (
-    <svg viewBox='0 0 24 24' className={styles.check} aria-hidden='true'>
-      <path d='M4 12.5 9.5 18 20 6.5' />
-    </svg>
   );
 }
 
@@ -99,43 +92,7 @@ export default function RoseBookSuccess({
             </p>
           </div>
 
-          <div className={styles.panel}>
-            <p className={styles.panelTitle}>What happens next</p>
-            <ol className={styles.steps}>
-              {steps.map((s, i) => (
-                <li
-                  key={s.title}
-                  className={`${styles.step} ${styles[s.status]}`}
-                  aria-current={s.status === "current" ? "step" : undefined}
-                >
-                  <span className={styles.stepNum}>
-                    {s.status === "complete" ? (
-                      <Check />
-                    ) : (
-                      String(i + 1).padStart(2, "0")
-                    )}
-                  </span>
-                  <span className={styles.stepText}>
-                    <span className={styles.stepTitle}>
-                      {s.title}
-                      {s.status === "complete" ? (
-                        <span className={styles.tag}>Done</span>
-                      ) : s.status === "current" ? (
-                        <span className={`${styles.tag} ${styles.tagNow}`}>
-                          Now
-                        </span>
-                      ) : null}
-                    </span>
-                    <span className={styles.stepCopy}>{s.description}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-            <p className={styles.notice}>
-              <strong>No payment yet.</strong> Nothing is charged until dispatch
-              approves your trip and you pay by the link.
-            </p>
-          </div>
+          <RoseWhatHappensNext steps={steps} />
         </div>
 
         {id || isGuest ? (

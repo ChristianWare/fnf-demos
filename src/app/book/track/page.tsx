@@ -18,7 +18,12 @@ import { db } from "@/lib/db";
 import { SITE } from "@/config/site";
 import { auth } from "../../../../auth";
 import { getCompanySettings } from "../../../../actions/admin/companySettings";
-import styles from "./Track.module.css";
+import { getDesign } from "@/lib/design";
+import RoseNav from "@/designs/rose/RoseNav/RoseNav";
+import RosePill from "@/designs/rose/RosePill/RosePill";
+import RoseWhatHappensNext from "@/designs/rose/RoseBookPage/RoseWhatHappensNext";
+import roseStyles from "@/designs/rose/RoseBookPage/RoseBookSuccess.module.css";
+import classicStyles from "./Track.module.css";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -224,6 +229,54 @@ export default async function TrackPage({
   const sp = (await searchParams) ?? {};
   const t = (sp.t ?? "").trim();
 
+  // Rosé: the same page in the Rosé success page's dress (its styles have
+  // the same class names), with Rosé's nav, pill, buttons and progress
+  // panel.
+  const rose = (await getDesign()) === "rose";
+  const styles = rose ? roseStyles : classicStyles;
+  const Shell = ({ children }: { children: React.ReactNode }) =>
+    rose ? (
+      <section className={styles.section}>
+        <RoseNav solid />
+        <div className={styles.inner}>{children}</div>
+      </section>
+    ) : (
+      <>
+        <Nav />
+        <section className={styles.section}>
+          <LayoutWrapper>{children}</LayoutWrapper>
+        </section>
+      </>
+    );
+  const Eyebrow = ({ text }: { text: string }) =>
+    rose ? <RosePill text={text} /> : <PulseEyeBrow text={text} />;
+  const Button = ({
+    href,
+    text,
+    midnight = true,
+  }: {
+    href: string;
+    text: string;
+    midnight?: boolean;
+  }) =>
+    rose ? (
+      <Link href={href} className={styles.button}>
+        {text}
+        <span className={styles.arrow} aria-hidden='true'>
+          <svg viewBox='0 0 24 24'>
+            <path d='M5 12h14M13 6l6 6-6 6' />
+          </svg>
+        </span>
+      </Link>
+    ) : (
+      <ArrowButton
+        href={href}
+        text={text}
+        variant={midnight ? "midnight" : undefined}
+      />
+    );
+  const Progress = rose ? RoseWhatHappensNext : WhatHappensNext;
+
   const companySettings = await getCompanySettings();
   const companyTz = companySettings.timezone;
   const phone = companySettings.dispatchPhone || SITE.phone.display;
@@ -263,42 +316,35 @@ export default async function TrackPage({
   if (!booking) {
     return (
       <main>
-        <Nav />
-        <section className={styles.section}>
-          <LayoutWrapper>
-            <div className={styles.grid}>
-              <div className={styles.content}>
-                <PulseEyeBrow text='Ride status' />
-                <h1 className={styles.heading}>
-                  {t ? (
-                    <>
-                      Link not
-                      <br />
-                      found
-                    </>
-                  ) : (
-                    <>
-                      Track your
-                      <br />
-                      ride
-                    </>
-                  )}
-                </h1>
-                <p className={styles.intro}>
-                  {t
-                    ? "This tracking link is invalid or has expired. Use the link in your confirmation email, or book a new ride."
-                    : "Open the tracking link in your confirmation email to see where your request stands."}
-                </p>
-                <ArrowButton
-                  href='/book'
-                  text='Back to booking'
-                  variant='midnight'
-                />
-                {callLine}
-              </div>
+        <Shell>
+          <div className={styles.grid}>
+            <div className={styles.content}>
+              <Eyebrow text='Ride status' />
+              <h1 className={styles.heading}>
+                {t ? (
+                  <>
+                    Link not
+                    <br />
+                    found
+                  </>
+                ) : (
+                  <>
+                    Track your
+                    <br />
+                    ride
+                  </>
+                )}
+              </h1>
+              <p className={styles.intro}>
+                {t
+                  ? "This tracking link is invalid or has expired. Use the link in your confirmation email, or book a new ride."
+                  : "Open the tracking link in your confirmation email to see where your request stands."}
+              </p>
+              <Button href='/book' text='Back to booking' />
+              {callLine}
             </div>
-          </LayoutWrapper>
-        </section>
+          </div>
+        </Shell>
       </main>
     );
   }
@@ -357,11 +403,7 @@ export default async function TrackPage({
         See this trip with the rest of your bookings, payments and receipts.
       </p>
       <div className={styles.cardActions}>
-        <ArrowButton
-          href='/dashboard/trips'
-          text='View all trips'
-          variant='midnight'
-        />
+        <Button href='/dashboard/trips' text='View all trips' />
       </div>
     </div>
   ) : (
@@ -372,11 +414,7 @@ export default async function TrackPage({
         next time.
       </p>
       <div className={styles.cardActions}>
-        <ArrowButton
-          href={`/register${nextTrack}`}
-          text='Create account'
-          variant='midnight'
-        />
+        <Button href={`/register${nextTrack}`} text='Create account' />
         <Link href={`/login${nextTrack}`} className={styles.outline}>
           Sign in
         </Link>
@@ -386,63 +424,64 @@ export default async function TrackPage({
 
   return (
     <main>
-      <Nav />
-      <section className={styles.section}>
-        <LayoutWrapper>
-          <div className={styles.grid}>
-            <div className={styles.content}>
-              <PulseEyeBrow text='Track your ride' />
-              {/* Two lines, set by the break; they never wrap. */}
-              <h1 className={styles.heading}>
-                Request
-                <br />
-                status
-              </h1>
-              {statusDisplay.message ? (
-                <p className={styles.intro}>{statusDisplay.message}</p>
-              ) : null}
+      <Shell>
+        <div className={styles.grid}>
+          <div className={styles.content}>
+            <Eyebrow text='Track your ride' />
+            {/* Two lines, set by the break; they never wrap. */}
+            <h1 className={styles.heading}>
+              Request
+              <br />
+              status
+            </h1>
+            {statusDisplay.message ? (
+              <p className={styles.intro}>{statusDisplay.message}</p>
+            ) : null}
 
-              <dl className={styles.details}>
-                <div className={styles.detail}>
-                  <dt className={styles.detailLabel}>Confirmation</dt>
-                  <dd className={styles.detailValue}>{confirmationCode}</dd>
-                </div>
-                <div className={styles.detail}>
-                  <dt className={styles.detailLabel}>Status</dt>
-                  <dd className={styles.detailValue}>
-                    <span
-                      className={`${styles.statusDot} ${styles[statusDisplay.tone]}`}
-                      aria-hidden='true'
-                    />
-                    {statusDisplay.label}
-                  </dd>
-                </div>
-              </dl>
+            <dl className={styles.details}>
+              <div className={styles.detail}>
+                <dt className={styles.detailLabel}>Confirmation</dt>
+                <dd className={styles.detailValue}>{confirmationCode}</dd>
+              </div>
+              <div className={styles.detail}>
+                <dt className={styles.detailLabel}>Status</dt>
+                <dd className={styles.detailValue}>
+                  <span
+                    className={`${styles.statusDot} ${styles[statusDisplay.tone]}`}
+                    aria-hidden='true'
+                  />
+                  {statusDisplay.label}
+                </dd>
+              </div>
+            </dl>
 
-              {checkoutUrl ? (
-                <ArrowButton href={checkoutUrl} text='Pay and confirm' />
-              ) : null}
-
-              {callLine}
-            </div>
-
-            {isTerminal ? (
-              tripDetails
-            ) : (
-              <WhatHappensNext
-                title='Progress'
-                steps={getProgressSteps(status)}
-                notice={getNotice(status)}
+            {checkoutUrl ? (
+              <Button
+                href={checkoutUrl}
+                text='Pay and confirm'
+                midnight={false}
               />
-            )}
+            ) : null}
+
+            {callLine}
           </div>
 
-          <div className={styles.extras}>
-            {isTerminal ? null : tripDetails}
-            {accountCard}
-          </div>
-        </LayoutWrapper>
-      </section>
+          {isTerminal ? (
+            tripDetails
+          ) : (
+            <Progress
+              title='Progress'
+              steps={getProgressSteps(status)}
+              notice={getNotice(status)}
+            />
+          )}
+        </div>
+
+        <div className={styles.extras}>
+          {isTerminal ? null : tripDetails}
+          {accountCard}
+        </div>
+      </Shell>
     </main>
   );
 }

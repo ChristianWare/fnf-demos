@@ -418,3 +418,63 @@
     font-size: 27px;
   }
 }
+
+/* ── /book/track: the status dot's tones and the trip details ── */
+.pending {
+  background-color: #8e2160;
+  box-shadow: 0 0 0 4px var(--rose-pink);
+}
+
+.good {
+  background-color: #2f8a57;
+  box-shadow: 0 0 0 4px #d7efdf;
+}
+
+.bad {
+  background-color: #b42318;
+  box-shadow: 0 0 0 4px #f8d9d6;
+}
+
+.done {
+  background-color: #8b7e85;
+  box-shadow: 0 0 0 4px var(--rose-cream-deep);
+}
+
+.trip {
+  width: 100%;
+  margin: 0.8rem 0 0;
+  border-top: 1px solid rgba(59, 15, 46, 0.1);
+}
+
+.tripRow {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 1.6rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid rgba(59, 15, 46, 0.1);
+}
+
+.tripLabel {
+  padding-top: 0.2rem;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8e2160;
+}
+
+.tripValue {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  color: var(--rose-plum-deep);
+}
+
+@media screen and (max-width: 568px) {
+  .tripRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+}
