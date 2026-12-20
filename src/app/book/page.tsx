@@ -193,7 +193,9 @@ export default async function BookPage({
       <DirtyFormProvider>
         <main>
           <RoseBookIntro phone={phone} phoneTel={phoneTel} />
-          <div className={roseBook.wizard}>{wizard}</div>
+          <div className={`${roseBook.tokens} ${roseBook.wizard}`}>
+            {wizard}
+          </div>
         </main>
       </DirtyFormProvider>
     );

@@ -15,6 +15,9 @@ import { SITE } from "@/config/site";
 import { getCompanySettings } from "../../../../actions/admin/companySettings";
 import SuccessClient from "./SuccessClient";
 import EstimateDownload from "./EstimateDownload";
+import { getDesign } from "@/lib/design";
+import RoseBookSuccess from "@/designs/rose/RoseBookPage/RoseBookSuccess";
+import RoseFaq from "@/designs/rose/RoseFaq/RoseFaq";
 import styles from "./BookSuccess.module.css";
 
 export const runtime = "nodejs";
@@ -43,6 +46,23 @@ export default async function BookSuccessPage(props: {
   const phoneTel = companySettings.dispatchPhoneRaw
     ? `+1${companySettings.dispatchPhoneRaw}`
     : SITE.phone.tel;
+
+  if ((await getDesign()) === "rose") {
+    return (
+      <main>
+        <SuccessClient />
+        <RoseBookSuccess
+          id={id}
+          trackHref={trackHref}
+          nextTrack={nextTrack}
+          isGuest={isGuestCheckout}
+          phone={phone}
+          phoneTel={phoneTel}
+        />
+        <RoseFaq />
+      </main>
+    );
+  }
 
   return (
     <main>

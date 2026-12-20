@@ -12,7 +12,7 @@ export type WhatHappensStep = {
   status: "complete" | "current" | "upcoming";
 };
 
-const DEFAULT_STEPS: WhatHappensStep[] = [
+export const DEFAULT_STEPS: WhatHappensStep[] = [
   {
     title: "Request received",
     description: "Your trip is in. You'll find it in your confirmation email.",

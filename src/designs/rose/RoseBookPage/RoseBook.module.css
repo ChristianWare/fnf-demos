@@ -125,8 +125,8 @@
    The tool's stylesheets use the Classic colour and font names, so here
    those names point at Rosé's instead; the corners come from the --bk-
    names the tool's stylesheets fall back from. Nothing in the tool's
-   code changes. */
-.wizard {
+   code changes. Also on the success page's estimate card. */
+.tokens {
   /* Colours */
   --midnight: var(--rose-plum-deep);
   --navy: var(--rose-plum);
@@ -170,7 +170,9 @@
   --bk-r-lg: var(--rose-radius);
   --bk-btn-r: var(--rose-pill);
   --bk-btn-box-r: 50%;
+}
 
+.wizard {
   padding-bottom: 4rem;
   background-color: var(--rose-cream);
 }

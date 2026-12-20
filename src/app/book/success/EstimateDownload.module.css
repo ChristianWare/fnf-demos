@@ -1,4 +1,6 @@
-/* Same card as the account card beside it. */
+/* Same card as the account card beside it. The --bk- names let the Rosé
+   success page restyle it (RoseBook.module.css); Classic gets the
+   fallbacks. */
 .card {
   display: flex;
   flex-direction: column;
@@ -6,7 +8,7 @@
   gap: 1.6rem;
   padding: 3.2rem;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   background-color: var(--white);
 }
 
@@ -17,9 +19,9 @@
 
 .title {
   font-family: var(--SofiaSansExtraCondensedExtraBold);
-  font-size: 2.5rem;
+  font-size: calc(var(--bk-head-grow, 1) * 2.5rem);
   line-height: 0.95em;
-  text-transform: uppercase;
+  text-transform: var(--bk-caps, uppercase);
   color: var(--midnight);
 }
 
@@ -35,7 +37,7 @@
   gap: 0.6rem;
   width: 100%;
   padding: 1.4rem 1.6rem;
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   background-color: var(--ivory);
 }
 
@@ -64,7 +66,7 @@
   gap: 1.6rem;
   height: 52px;
   padding: 0 6px 0 20px;
-  border-radius: 4px;
+  border-radius: var(--bk-btn-r, 4px);
   background-color: var(--midnight);
   color: var(--ivory);
   font-family: var(--SofiaSansRegular);
@@ -96,7 +98,7 @@
   width: 40px;
   height: 40px;
   flex-shrink: 0;
-  border-radius: 3px;
+  border-radius: var(--bk-btn-box-r, 3px);
   background-color: var(--gold);
   color: var(--midnight);
 }

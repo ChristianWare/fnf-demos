@@ -16,12 +16,16 @@ export default function SuccessClient() {
     const root = getComputedStyle(document.documentElement);
     const read = (name: string, fallback: string) =>
       root.getPropertyValue(name).trim() || fallback;
-    const colors = [
-      read("--gold", "#ff9f00"),
-      read("--midnight", "#0b0f1a"),
-      read("--champagne", "#e8d9b0"),
-      "#ffffff",
-    ];
+    // Rosé: its pinks, magenta and plum.
+    const colors =
+      document.documentElement.dataset.design === "rose"
+        ? ["#f3d4e6", "#e7b9d3", "#8e2160", "#3b0f2e", "#ffffff"]
+        : [
+            read("--gold", "#ff9f00"),
+            read("--midnight", "#0b0f1a"),
+            read("--champagne", "#e8d9b0"),
+            "#ffffff",
+          ];
 
     const end = Date.now() + 1200;
 

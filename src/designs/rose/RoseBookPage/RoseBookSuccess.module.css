@@ -1,0 +1,420 @@
+/* ================================
+   Rosé /book/success
+   ================================ */
+
+.section {
+  padding: 15rem 3rem 8rem;
+  background-color: var(--rose-cream);
+  font-family: var(--rose-sans);
+  color: var(--rose-ink);
+}
+
+.section span {
+  color: inherit;
+  letter-spacing: 0;
+}
+
+.section p {
+  hyphens: none;
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 6.4rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Size from the h1 rule in rose.css */
+.heading {
+  max-width: 8ch;
+  margin: 2.4rem 0 0;
+  color: var(--rose-plum-deep);
+}
+
+.intro {
+  max-width: 48rem;
+  margin: 2.4rem 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--rose-ink-soft);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  width: 100%;
+  max-width: 52rem;
+  margin: 3.2rem 0 0;
+  border-radius: var(--rose-radius-sm);
+  background-color: var(--rose-white);
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
+  padding: 1.8rem 2rem;
+}
+
+.detail + .detail {
+  border-left: 1px solid rgba(59, 15, 46, 0.1);
+}
+
+.detailLabel {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8e2160;
+}
+
+.detailValue {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  color: var(--rose-plum-deep);
+}
+
+.statusDot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #8e2160;
+  box-shadow: 0 0 0 4px var(--rose-pink);
+}
+
+/* Plum pill with a pink arrow circle */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  height: 4.8rem;
+  margin-top: 2.8rem;
+  padding: 0 0.6rem 0 2.2rem;
+  border-radius: var(--rose-pill);
+  background-color: #8e2160;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rose-white);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.button:hover {
+  background-color: var(--rose-plum);
+}
+
+.button:focus-visible,
+.outline:focus-visible {
+  outline: 2px solid var(--rose-plum);
+  outline-offset: 3px;
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  background-color: var(--rose-pink);
+  color: var(--rose-plum) !important;
+  transition: transform 0.3s ease;
+}
+
+.button:hover .arrow {
+  transform: translateX(3px);
+}
+
+.arrow svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.note {
+  max-width: 48rem;
+  margin: 2.4rem 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--rose-ink-soft);
+}
+
+.note a {
+  color: #8e2160;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+/* ── What happens next ── */
+.panel {
+  padding: 3.2rem;
+  border-radius: var(--rose-radius);
+  background-color: var(--rose-wine);
+  color: var(--rose-white);
+}
+
+.panelTitle {
+  margin: 0;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--rose-serif);
+  font-size: 32px;
+  line-height: 1.1;
+  color: var(--rose-white);
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  gap: 1.6rem;
+  padding: 1.8rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stepNum {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.complete .stepNum,
+.current .stepNum {
+  border-color: var(--rose-pink);
+  background-color: var(--rose-pink);
+  color: var(--rose-plum) !important;
+}
+
+.check {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stepText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stepTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rose-white) !important;
+}
+
+.upcoming .stepTitle {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.tag {
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--rose-pill);
+  background-color: rgba(255, 255, 255, 0.12);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.tagNow {
+  background-color: #8e2160;
+  color: var(--rose-white) !important;
+}
+
+.stepCopy {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.62) !important;
+}
+
+.notice {
+  margin: 1.8rem 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.notice strong {
+  color: var(--rose-pink);
+}
+
+/* ── The estimate and account cards ── */
+.extras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem;
+  margin-top: 6.4rem;
+}
+
+.estimate {
+  display: flex;
+}
+
+.estimate > * {
+  flex: 1;
+  border: none !important;
+}
+
+/* The icon box on the download button (the .section span rule above
+   would make it the button's cream) */
+.section .estimate span {
+  color: var(--midnight);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.6rem;
+  padding: 3.2rem;
+  border-radius: var(--rose-radius);
+  background-color: var(--rose-white);
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--rose-serif);
+  font-size: 31px;
+  line-height: 1.05;
+  color: var(--rose-plum-deep);
+}
+
+.cardCopy {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--rose-ink-soft);
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: auto;
+}
+
+.cardActions .button {
+  margin-top: 0.8rem;
+}
+
+.outline {
+  display: inline-flex;
+  align-items: center;
+  height: 4.8rem;
+  margin-top: 0.8rem;
+  padding: 0 2.4rem;
+  border: 1px solid rgba(59, 15, 46, 0.2);
+  border-radius: var(--rose-pill);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--rose-plum-deep);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.outline:hover {
+  border-color: var(--rose-plum-deep);
+  background-color: var(--rose-cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
+}
+
+@media screen and (max-width: 968px) {
+  .section {
+    padding: 12rem 2.4rem 6.4rem;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4.8rem;
+  }
+
+  .extras {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 4.8rem;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .section {
+    padding: 10rem 1.6rem 4.8rem;
+  }
+
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail + .detail {
+    border-left: none;
+    border-top: 1px solid rgba(59, 15, 46, 0.1);
+  }
+
+  .panel,
+  .card {
+    padding: 2.4rem 2rem;
+  }
+
+  .panelTitle {
+    font-size: 28px;
+  }
+
+  .cardTitle {
+    font-size: 27px;
+  }
+}
