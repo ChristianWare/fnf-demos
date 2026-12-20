@@ -13,6 +13,9 @@ import { getCompanySettings } from "../../../actions/admin/companySettings";
 import DirtyFormProvider from "@/components/shared/DirtyFormProvider/DirtyFormProvider";
 import type { Metadata } from "next";
 import { SITE } from "@/config/site";
+import { getDesign } from "@/lib/design";
+import RoseBookIntro from "@/designs/rose/RoseBookPage/RoseBookIntro";
+import roseBook from "@/designs/rose/RoseBookPage/RoseBook.module.css";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -167,27 +170,41 @@ export default async function BookPage({
     imageUrl: vehicleImage(v),
   }));
 
+  const phone = companySettings.dispatchPhone || SITE.phone.display;
+  const phoneTel = companySettings.dispatchPhoneRaw
+    ? `+1${companySettings.dispatchPhoneRaw}`
+    : SITE.phone.tel;
+  const wizard = (
+    <BookingWizard
+      serviceTypes={serviceTypes as any}
+      vehicles={vehicles as any}
+      userPhone={userPhone}
+      companyTimezone={companySettings.timezone}
+      companyTimezoneLabel={companyTimezoneLabel}
+      initialDiscountCode={initialDiscountCode}
+      initialPrefill={initialPrefill}
+    />
+  );
+
+  // Rosé: its own intro, and the same booking tool dressed in Rosé's
+  // colours, type and corners (RoseBook.module.css).
+  if ((await getDesign()) === "rose") {
+    return (
+      <DirtyFormProvider>
+        <main>
+          <RoseBookIntro phone={phone} phoneTel={phoneTel} />
+          <div className={roseBook.wizard}>{wizard}</div>
+        </main>
+      </DirtyFormProvider>
+    );
+  }
+
   return (
     <DirtyFormProvider>
       <main>
         <Nav variant='dark' />
-        <BookingPageIntro
-          phone={companySettings.dispatchPhone || SITE.phone.display}
-          phoneTel={
-            companySettings.dispatchPhoneRaw
-              ? `+1${companySettings.dispatchPhoneRaw}`
-              : SITE.phone.tel
-          }
-        />
-        <BookingWizard
-          serviceTypes={serviceTypes as any}
-          vehicles={vehicles as any}
-          userPhone={userPhone}
-          companyTimezone={companySettings.timezone}
-          companyTimezoneLabel={companyTimezoneLabel}
-          initialDiscountCode={initialDiscountCode}
-          initialPrefill={initialPrefill}
-        />
+        <BookingPageIntro phone={phone} phoneTel={phoneTel} />
+        {wizard}
       </main>
     </DirtyFormProvider>
   );

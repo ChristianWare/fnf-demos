@@ -46,7 +46,7 @@
   height: 22px;
   flex-shrink: 0;
   border: 1px solid currentColor;
-  border-radius: 3px;
+  border-radius: var(--bk-r-xs, 3px);
   font-family: var(--SofiaSansBold);
   font-size: 12px;
   line-height: 1;

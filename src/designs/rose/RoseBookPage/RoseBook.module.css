@@ -1,0 +1,194 @@
+/* ================================
+   Rosé /book: the intro, and the booking tool dressed in Rosé
+   ================================ */
+
+/* ── Intro ── */
+.intro {
+  padding: 15rem 3rem 6.4rem;
+  background-color: var(--rose-cream);
+  font-family: var(--rose-sans);
+  color: var(--rose-ink);
+}
+
+.intro span {
+  color: inherit;
+  letter-spacing: 0;
+}
+
+.introGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 6.4rem;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.introText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Size from the h1 rule in rose.css */
+.heading {
+  margin: 2.4rem 0 0;
+  color: var(--rose-plum-deep);
+}
+
+.lead {
+  max-width: 46rem;
+  margin: 2.4rem 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+  hyphens: none;
+  color: var(--rose-ink-soft);
+}
+
+.panel {
+  padding: 3.2rem;
+  border-radius: var(--rose-radius);
+  background-color: var(--rose-wine);
+  color: var(--rose-white);
+}
+
+.panelTitle {
+  margin: 0;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--rose-serif);
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--rose-white);
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  gap: 1.6rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stepNum {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  background-color: var(--rose-pink);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--rose-plum) !important;
+}
+
+.stepText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.stepTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rose-white) !important;
+}
+
+.stepCopy {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.call {
+  margin: 1.6rem 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.call a {
+  color: var(--rose-pink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+/* ── The booking tool in Rosé ──
+   The tool's stylesheets use the Classic colour and font names, so here
+   those names point at Rosé's instead; the corners come from the --bk-
+   names the tool's stylesheets fall back from. Nothing in the tool's
+   code changes. */
+.wizard {
+  /* Colours */
+  --midnight: var(--rose-plum-deep);
+  --navy: var(--rose-plum);
+  --black: var(--rose-plum-deep);
+  --slate: var(--rose-ink-soft);
+  --paragraph: var(--rose-ink-soft);
+  --steel: #8b7e85;
+  --black400: #8b7e85;
+  --ivory: var(--rose-cream);
+  --cream: var(--rose-cream);
+  --stroke: #e6dde1;
+  --strokeii: #cdbfc6;
+  --gold: var(--rose-pink-deep);
+  --champagne: var(--rose-pink);
+  --bronze: #8e2160;
+  --accent: #8e2160;
+
+  /* Type: Plus Jakarta for the text, Instrument Serif for the big
+     condensed headings and numbers */
+  --SofiaSansRegular: var(--PlusJakarta), system-ui, sans-serif;
+  --SofiaSansLight: var(--PlusJakarta), system-ui, sans-serif;
+  --SofiaSansBold: var(--PlusJakartaBold), system-ui, sans-serif;
+  --SofiaSansExtraCondensedBold: var(--InstrumentSerif), Georgia, serif;
+  --SofiaSansExtraCondensedExtraBold: var(--InstrumentSerif), Georgia, serif;
+
+  /* The big headings in sentence case, a little larger for the serif */
+  --bk-caps: none;
+  --bk-head-grow: 1.25;
+  --bk-page-bg: var(--rose-cream);
+
+  /* Corners */
+  --bk-r: 1.2rem;
+  --bk-r-xs: 0.8rem;
+  --bk-r-lg: var(--rose-radius);
+  --bk-btn-r: var(--rose-pill);
+  --bk-btn-box-r: 50%;
+
+  padding-bottom: 4rem;
+  background-color: var(--rose-cream);
+}
+
+@media screen and (max-width: 968px) {
+  .intro {
+    padding: 12rem 2.4rem 4.8rem;
+  }
+
+  .introGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4rem;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .intro {
+    padding: 10rem 1.6rem 4rem;
+  }
+
+  .panel {
+    padding: 2.4rem 2rem;
+  }
+
+  .panelTitle {
+    font-size: 26px;
+  }
+}

@@ -40,7 +40,7 @@
   width: 36px;
   height: 36px;
   border: 1px solid var(--stroke);
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   background-color: var(--white);
   color: var(--midnight);
   cursor: pointer;
@@ -120,7 +120,7 @@
 
 /* No date picked after "Next": a red ring around the days. */
 .gridInvalid {
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   outline: 1px solid var(--danger);
   outline-offset: 6px;
 }
@@ -146,7 +146,7 @@
   height: 58px;
   padding: 0;
   border: 1px solid transparent;
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   background-color: transparent;
   color: var(--midnight);
   font-family: var(--SofiaSansRegular);
@@ -243,7 +243,7 @@
   height: 48px;
   padding: 0 3.6rem 0 1.2rem;
   border: 1px solid var(--stroke);
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   background-color: var(--white);
   background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a93a6' stroke-width='2'%3e%3cpath d='M6 9l6 6 6-6'/%3e%3c/svg%3e");
   background-repeat: no-repeat;
@@ -292,7 +292,7 @@
 
 .status {
   padding: 1.4rem 1.6rem;
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   background-color: var(--ivory);
   font-size: 1.6rem;
   line-height: 1.4;

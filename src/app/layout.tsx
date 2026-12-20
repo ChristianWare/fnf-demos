@@ -126,6 +126,16 @@ const PlusJakarta = localFont({
   preload: false,
 });
 
+// Plus Jakarta Sans Bold as its own family, at the normal weight, so the
+// Rosé booking page can swap it in for Sofia Sans Bold (the booking
+// tool's labels name the bold family rather than a weight).
+const PlusJakartaBold = localFont({
+  src: "../../public/fonts/PlusJakartaSans-Bold.ttf",
+  variable: "--PlusJakartaBold",
+  display: "swap",
+  preload: false,
+});
+
 // Every page depends on the address it's opened at (each demo is its own
 // business), so nothing is cached between requests.
 export const dynamic = "force-dynamic";
@@ -213,7 +223,7 @@ export default async function RootLayout({
         {/* Icons: src/app/favicon.ico, icon.svg and apple-icon.png. */}
       </head>
       <body
-        className={`${CreatoDisplayExtraBold.variable} ${CreatoDisplayBold.variable} ${CreatoDisplayMedium.variable} ${CreatoDisplayRegular.variable} ${IBMPlex.variable} ${SofiaSansExtraCondensedBold.variable} ${SofiaSansRegular.variable} ${SofiaSansLight.variable} ${SofiaSansBold.variable} ${SofiaSansExtraCondensedExtraBold.variable} ${InstrumentSerif.variable} ${PlusJakarta.variable}`}
+        className={`${CreatoDisplayExtraBold.variable} ${CreatoDisplayBold.variable} ${CreatoDisplayMedium.variable} ${CreatoDisplayRegular.variable} ${IBMPlex.variable} ${SofiaSansExtraCondensedBold.variable} ${SofiaSansRegular.variable} ${SofiaSansLight.variable} ${SofiaSansBold.variable} ${SofiaSansExtraCondensedExtraBold.variable} ${InstrumentSerif.variable} ${PlusJakarta.variable} ${PlusJakartaBold.variable}`}
       >
         <script
           type='application/ld+json'

@@ -46,7 +46,7 @@
   gap: 2.4rem;
   padding: 3.2rem;
   border: 1px solid var(--champagne);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   background-color: var(--ivory);
 }
 
