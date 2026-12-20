@@ -16,16 +16,21 @@ export type ServiceSlide = {
   position?: string;
 };
 
-/** Each step out from the middle card turns a card a little more, its
- *  inner edge toward you, so the side cards face in toward the middle.
- *  Distances in card widths, set so the gaps look even. */
-const STEP_DEG = 12;
-const OVER = [0, 1.08, 2.24, 3.1];
+/** Each side card turns on its outer edge, which stays as tall as the
+ *  middle card, while its inner edge swings back: a sharp fold toward the
+ *  middle, like the reference. TURN is in degrees for each step out; OVER
+ *  is how far over, in card widths, set so the gaps look even. */
+const TURN = [0, 15, 25, 30];
+const OVER = [0, 0.96, 1.82, 2.6];
 
-const place = (d: number) => ({
-  x: Math.sign(d) * OVER[Math.min(Math.abs(d), OVER.length - 1)],
-  turn: -d * STEP_DEG,
-});
+const place = (d: number) => {
+  const step = Math.min(Math.abs(d), OVER.length - 1);
+  return {
+    x: Math.sign(d) * OVER[step],
+    turn: -Math.sign(d) * TURN[step],
+    origin: d < 0 ? "0% 50%" : d > 0 ? "100% 50%" : "50% 50%",
+  };
+};
 
 /** Distance from the active card, going the short way round. */
 function offset(i: number, active: number, n: number) {
@@ -88,6 +93,7 @@ export default function RoseServicesCarousel({
           const style = {
             "--x": p.x,
             "--turn": `${p.turn}deg`,
+            transformOrigin: p.origin,
             zIndex: 10 - Math.abs(d),
             opacity: far ? 0 : 1,
           } as CSSProperties;

@@ -37,12 +37,11 @@
 .viewport {
   --pad: 3rem;
   position: relative;
-  width: min(100%, calc(var(--w) * 4.8));
+  width: min(100%, calc(var(--w) * 3.9));
   /* Room above and below for the turned cards' near edges, which the
      fade would cut off; the negative margin keeps the spacing as it was */
   margin: calc(var(--pad) * -1) auto;
   padding: var(--pad) 0;
-  perspective: calc(var(--w) * 3.6);
   touch-action: pan-y;
   user-select: none;
   /* The outer cards fade into the page at both edges */
@@ -79,9 +78,13 @@
   border-radius: var(--rose-radius-sm);
   overflow: hidden;
   background-color: var(--rose-cream-deep);
-  transform: translateX(calc(var(--w) * var(--x))) rotateY(var(--turn));
+  /* Each card has its own perspective, seen from its turning edge, so the
+     inner edge shrinks back toward it */
+  transform: translateX(calc(var(--w) * var(--x)))
+    perspective(calc(var(--w) * 2.8)) rotateY(var(--turn));
   transition:
     transform 0.6s cubic-bezier(0.22, 0.7, 0.2, 1),
+    transform-origin 0.6s cubic-bezier(0.22, 0.7, 0.2, 1),
     opacity 0.6s ease;
   color: var(--rose-white);
   text-decoration: none;
