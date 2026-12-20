@@ -1,0 +1,337 @@
+/* ================================
+   Rosé home about intro (under the hero)
+   Type sizes in px, like rose.css, so they stay exact while the html font
+   size changes at 968px and 568px.
+   ================================ */
+
+.section {
+  position: relative;
+  padding: 12rem 0;
+  background-color: var(--rose-cream);
+  font-family: var(--rose-sans);
+  color: var(--rose-ink);
+}
+
+/* ── Top: pill, heading, three facts ── */
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 0 2.4rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgba(59, 15, 46, 0.18);
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-white);
+  font-family: var(--rose-sans);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rose-plum-deep);
+}
+
+.flower {
+  width: 14px;
+  height: 14px;
+  fill: #8e2160;
+}
+
+.flowerMiddle {
+  fill: var(--rose-pink);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--rose-serif);
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--rose-plum-deep);
+}
+
+.facts {
+  display: flex;
+  justify-content: center;
+  gap: 5.6rem;
+  margin: 4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  max-width: 16rem;
+}
+
+.factIcon {
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke: var(--rose-plum-deep);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.factText {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rose-plum-deep);
+}
+
+/* ── Bottom: photos around the plum card, then the numbers ── */
+.bottom {
+  max-width: 1300px;
+  margin: 5rem auto 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 389fr 474fr 389fr;
+  gap: 2rem;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 389 / 360;
+  border-radius: var(--rose-radius-sm);
+  overflow: hidden;
+  background-color: var(--rose-cream-deep);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3.2rem;
+  padding: 3.2rem;
+  border-radius: var(--rose-radius-sm);
+  background-color: var(--rose-plum-deep);
+  color: var(--rose-white);
+}
+
+.cardHeading {
+  margin: 0;
+  font-family: var(--rose-serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--rose-white);
+}
+
+.cardBottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.4rem;
+}
+
+.cardText {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+  hyphens: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 4.4rem;
+  padding: 0 2.2rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-pink);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rose-plum);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.button:hover {
+  background-color: var(--rose-pink-deep);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--rose-white);
+  outline-offset: 2px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  padding: 2.4rem;
+  border-radius: var(--rose-radius-sm);
+  background-color: var(--rose-white);
+}
+
+.statTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-bottom: 3.2rem;
+}
+
+.value {
+  margin: 0;
+  font-family: var(--rose-serif);
+  font-size: 72px;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--rose-plum-deep);
+}
+
+.unit {
+  margin-left: 0.15em;
+  font-size: 0.45em;
+  letter-spacing: 0;
+}
+
+.statIcon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: var(--rose-plum-deep);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.statTitle {
+  margin: 0 0 0.8rem;
+  font-family: var(--rose-sans);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--rose-ink);
+}
+
+.statText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--rose-ink-soft);
+  hyphens: none;
+}
+
+/* ── 968px and smaller ── */
+@media screen and (max-width: 968px) {
+  .section {
+    padding: 10rem 0;
+  }
+
+  .heading {
+    font-size: 40px;
+  }
+
+  .row {
+    gap: 1.6rem;
+  }
+
+  .card {
+    padding: 2.4rem;
+  }
+
+  .cardHeading {
+    font-size: 30px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.6rem;
+    margin-top: 1.6rem;
+  }
+
+  .value {
+    font-size: 52px;
+  }
+}
+
+/* ── 568px and smaller: one column of photos, facts stacked ── */
+@media screen and (max-width: 568px) {
+  .section {
+    padding: 8rem 0;
+  }
+
+  .heading {
+    font-size: 36px;
+  }
+
+  .facts {
+    flex-direction: column;
+    align-items: center;
+    gap: 2.8rem;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  /* Shorter photos on phones, so the card and numbers aren't far below */
+  .photo {
+    aspect-ratio: 16 / 10;
+  }
+
+  .card {
+    min-height: 26rem;
+    padding: 2.4rem 2rem;
+  }
+
+  .cardHeading {
+    font-size: 28px;
+  }
+
+  .stats {
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+  }
+
+  .stat {
+    padding: 2rem 1.6rem;
+  }
+
+  .statTop {
+    margin-bottom: 2.4rem;
+  }
+
+  .value {
+    font-size: 44px;
+  }
+}

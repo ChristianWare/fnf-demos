@@ -23,6 +23,7 @@ import BlogSection from "@/components/HomePage/BlogSection/BlogSection";
 import FinalCta from "@/components/HomePage/FinalCta/FinalCta";
 import AreasWeServe from "@/components/AboutPage/AreasWeServe/AreasWeServe";
 import RoseHero from "@/designs/rose/RoseHero/RoseHero";
+import RoseAboutIntro from "@/designs/rose/RoseAboutIntro/RoseAboutIntro";
 import { getDesign } from "@/lib/design";
 import styles from "./page.module.css";
 
@@ -98,7 +99,11 @@ export default async function Page() {
       <div
         className={design === "rose" ? styles.afterRoseHero : styles.overHero}
       >
-        <AboutIntro photo={photos.home} />
+        {design === "rose" ? (
+          <RoseAboutIntro market={market} photo={photos.home} />
+        ) : (
+          <AboutIntro photo={photos.home} />
+        )}
         <ServicesSection market={market} brandName={brand.name} />
         <HowItWorks />
         <AreasWeServe market={market} />
