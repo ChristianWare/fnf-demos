@@ -46,7 +46,7 @@
 
 .kpiCard {
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 1.25rem 1.5rem;
   display: flex;
   flex-direction: column;
@@ -91,7 +91,7 @@
 .empty {
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 2rem;
   display: grid;
   gap: 1rem;
@@ -100,7 +100,7 @@
 .tableCard {
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 12px;
+  border-radius: var(--bk-r-lg, 12px);
   overflow: hidden;
 }
 
@@ -204,7 +204,7 @@
   height: 36px;
   padding: 0 10px;
   border: 1px solid var(--stroke);
-  border-radius: 6px;
+  border-radius: var(--bk-r, 6px);
   font-size: 1.4rem;
   font-weight: 600;
   text-decoration: none;

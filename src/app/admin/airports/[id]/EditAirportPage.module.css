@@ -57,7 +57,7 @@
 .card {
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   overflow: hidden;
 }
 
@@ -137,7 +137,7 @@
 
 /* Tables */
 .tableCard {
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   border: 1px solid var(--stroke);
   overflow: hidden;
 }
@@ -218,18 +218,18 @@
   border: 1px solid rgba(255, 0, 0, 0.6);
   background: rgba(255, 0, 0, 0.03);
   padding: 2rem;
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
 }
 
 .dangerSection h2 {
   background: var(--accent100);
   padding: 1rem;
-  border-radius: 5px;
+  border-radius: var(--bk-r, 5px);
 }
 
 .dangerCard {
   border: 1px solid rgba(255, 0, 0, 0.18);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 2rem;
   display: grid;
   gap: 2rem;
@@ -344,7 +344,7 @@
 
   .tr {
     border: 1px solid var(--stroke);
-    border-radius: 12px;
+    border-radius: var(--bk-r-lg, 12px);
     padding: 12px;
     margin-bottom: 12px;
     background: var(--white);

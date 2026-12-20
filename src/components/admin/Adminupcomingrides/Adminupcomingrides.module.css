@@ -2,7 +2,7 @@
   display: grid;
   gap: 2rem;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 2rem;
 }
 
@@ -60,7 +60,7 @@
   gap: 2rem;
   padding: 1rem 1.5rem;
   background: var(--lightGray);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   flex-wrap: wrap;
 }
 
@@ -132,7 +132,7 @@
 .tableCard {
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 12px;
+  border-radius: var(--bk-r-lg, 12px);
   overflow-x: auto;
 }
 
@@ -376,7 +376,7 @@
 .unassignedCell {
   background: #ef444414;
   border: 2px solid #ef44444d;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
 }
 
 /* ── Responsive ── */
@@ -423,7 +423,7 @@
 
   .tr {
     border: 1px solid var(--stroke);
-    border-radius: 12px;
+    border-radius: var(--bk-r-lg, 12px);
     padding: 12px;
     margin-bottom: 12px;
     background: var(--white);
@@ -490,7 +490,7 @@
   .dayHeaderCell {
     margin-top: 1rem;
     margin-bottom: 1rem;
-    border-radius: 5px;
+    border-radius: var(--bk-r, 5px);
   }
 
   .dayHeaderInner {

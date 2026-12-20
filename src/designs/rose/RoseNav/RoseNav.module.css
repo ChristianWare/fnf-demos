@@ -384,6 +384,63 @@
   stroke-linecap: round;
 }
 
+/* ── Admin pages: the admin's sections, as pills in groups ── */
+.adminMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  margin-top: 3.2rem;
+  padding-bottom: 2.4rem;
+  border-bottom: 1px solid rgba(59, 15, 46, 0.12);
+}
+
+.adminLabel {
+  margin: 0 0 0.8rem;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8e2160;
+}
+
+.adminLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adminLink {
+  display: inline-flex;
+  align-items: center;
+  height: 3.4rem;
+  padding: 0 1.4rem;
+  border: 1px solid rgba(59, 15, 46, 0.16);
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-white);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rose-plum-deep);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.adminLink:hover {
+  border-color: var(--rose-plum-deep);
+}
+
+.adminLinkOn,
+.adminLinkOn:hover {
+  border-color: #8e2160;
+  background-color: #8e2160;
+  color: var(--rose-white);
+}
+
 .menuList {
   display: grid;
   gap: 0.2rem;

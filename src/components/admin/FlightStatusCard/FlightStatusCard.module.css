@@ -9,7 +9,7 @@
 /* ── Card ── */
 .card {
   background: var(--accent);
-  border-radius: 10px 10px 0 0;
+  border-radius: var(--bk-r-lg, 10px) var(--bk-r-lg, 10px) 0 0;
   padding: 2rem 2.4rem 1.6rem;
   color: var(--white);
   position: relative;
@@ -44,7 +44,7 @@
 .airlineCode {
   background: rgba(255, 255, 255, 0.2);
   padding: 0.2rem 0.7rem;
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   font-size: 1.3rem;
   font-weight: 800;
   letter-spacing: 0.5px;
@@ -70,7 +70,7 @@
   align-items: center;
   gap: 0.6rem;
   padding: 0.4rem 1.2rem;
-  border-radius: 20px;
+  border-radius: var(--bk-r-lg, 20px);
   font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 0.3px;
@@ -207,7 +207,7 @@
   align-items: center;
   gap: 2rem;
   background: rgba(0, 0, 0, 0.15);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 1.4rem 1.8rem;
 }
 
@@ -265,7 +265,7 @@
   margin-top: 1.2rem;
   padding: 1rem 1.4rem;
   background: rgba(0, 0, 0, 0.2);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   font-size: 1.3rem;
   opacity: 0.85;
 }
@@ -278,7 +278,7 @@
 /* ── Footer ── */
 .footer {
   background: var(--black);
-  border-radius: 0 0 10px 10px;
+  border-radius: 0 0 var(--bk-r-lg, 10px) var(--bk-r-lg, 10px);
   padding: 1.2rem 1.8rem;
   display: flex;
   align-items: center;
@@ -289,7 +289,7 @@
 .refreshBtn {
   padding: 0.6rem 1.4rem;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 6px;
+  border-radius: var(--bk-r, 6px);
   background: rgba(255, 255, 255, 0.08);
   font-size: 1.3rem;
   font-weight: 600;

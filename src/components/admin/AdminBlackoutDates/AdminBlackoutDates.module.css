@@ -1,6 +1,6 @@
 .container {
   border: 2px solid var(--stroke);
-  border-radius: 14px;
+  border-radius: var(--bk-r-lg, 14px);
   background: #fff;
   padding: 14px;
   display: grid;
@@ -28,7 +28,7 @@
 
 .input {
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   border: 2px solid var(--stroke);
   background: #fff;
   font-family: var(--interTight);
@@ -38,7 +38,7 @@
 
 .btn {
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   border: 2px solid var(--stroke);
   background: var(--tan);
   cursor: pointer;
@@ -64,7 +64,7 @@
 
 .row {
   border: 2px solid var(--stroke);
-  border-radius: 12px;
+  border-radius: var(--bk-r-lg, 12px);
   background: #fff;
   padding: 12px;
   display: flex;
@@ -86,7 +86,7 @@
 
 .empty {
   border: 2px dashed var(--stroke);
-  border-radius: 12px;
+  border-radius: var(--bk-r-lg, 12px);
   padding: 14px;
 }
 

@@ -8,7 +8,7 @@
   padding: 1rem;
   background: #f9fafb;
   border: 1px dashed #d1d5db;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
 }
 
 .disabledMessage {
@@ -30,7 +30,7 @@
   padding: 1rem;
   background: #f0fdf4;
   border: 1px solid #86efac;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   color: #166534;
   font-size: 1.4rem;
 }
@@ -48,7 +48,7 @@
   padding: 12px 16px;
   background: #fef3c7;
   border: 1px solid #f59e0b;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   color: #92400e;
 }
 
@@ -77,7 +77,7 @@
   background: #f59e0b;
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--bk-r, 6px);
   font-size: 1.4rem;
   font-weight: 600;
   cursor: pointer;
@@ -95,7 +95,7 @@
   color: #6b7280;
   padding: 10px 14px;
   background: #f3f4f6;
-  border-radius: 6px;
+  border-radius: var(--bk-r, 6px);
 }
 
 .remainingInfo {
@@ -110,7 +110,7 @@
   padding: 1.25rem;
   background: #fafafa;
   border: 1px solid #e5e7eb;
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
 }
 
 .inputSection {
@@ -134,7 +134,7 @@
   align-items: center;
   background: white;
   border: 1px solid #d1d5db;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   overflow: hidden;
 }
 
@@ -191,7 +191,7 @@
   background: white;
   border: 1px solid var(--stroke);
   background-color: var(--lightGray);
-  border-radius: 5px;
+  border-radius: var(--bk-r, 5px);
   cursor: pointer;
   font-size: 1.4rem;
   font-weight: 600;
@@ -234,7 +234,7 @@
   padding: 10px 14px;
   background: #fef3c7;
   border: 1px solid #fcd34d;
-  border-radius: 6px;
+  border-radius: var(--bk-r, 6px);
   font-size: 1.4rem;
   color: #92400e;
 }
@@ -248,7 +248,7 @@
   padding: 1rem;
   background: #fef2f2;
   border: 1px solid #fca5a5;
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
 }
 
 .confirmMessage {

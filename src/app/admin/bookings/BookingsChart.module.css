@@ -59,7 +59,7 @@
   display: block;
   color: inherit;
   text-decoration: none;
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
 }
 
 .kpiAnchor:focus-visible {

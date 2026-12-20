@@ -2,7 +2,7 @@
   display: grid;
   gap: 1rem;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 2rem;
 }
 
@@ -26,7 +26,7 @@
 
 .card {
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
@@ -74,7 +74,7 @@
   justify-content: space-between;
   background: var(--lightGrayii);
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 1.5rem;
   width: 100%;
 }
@@ -113,7 +113,7 @@
 .tripRow {
   background: var(--lightGrayii);
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 1.5rem;
   width: 100%;
   display: grid;
@@ -187,7 +187,7 @@
   display: grid;
   gap: 1rem;
   padding: 1rem;
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   border: 1px solid var(--stroke);
   background: white;
 }

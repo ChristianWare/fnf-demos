@@ -3,7 +3,7 @@
   gap: 1.6rem;
   padding: 2.4rem;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   background-color: var(--white);
 }
 
@@ -21,7 +21,7 @@
   color: var(--darkGreen);
   background: var(--lightGreen);
   padding: 1rem;
-  border-radius: 5px;
+  border-radius: var(--bk-r, 5px);
 }
 
 .bigSub {
@@ -69,7 +69,7 @@
   padding: 1.6rem 1.8rem;
   border: 1px solid var(--stroke);
   border-left: 3px solid var(--stroke);
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   background: var(--white);
 }
 
@@ -153,7 +153,7 @@
   gap: 2rem;
   padding: 1rem 1.5rem;
   background: var(--lightGray);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   flex-wrap: wrap;
 }
 
@@ -209,7 +209,7 @@
 .legendColor {
   width: 14px;
   height: 14px;
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   flex-shrink: 0;
 }
 
@@ -223,7 +223,7 @@
   height: 180px;
   padding: 2rem;
   border: 1px dashed var(--stroke);
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   background-color: var(--ivory);
   text-align: center;
 }
@@ -239,7 +239,7 @@
 .chartCanvas {
   width: 100%;
   height: 280px;
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   border: 1px solid var(--stroke);
   background: rgba(255, 255, 255, 0.9);
   overflow: hidden;
@@ -250,7 +250,7 @@
 .tooltip {
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 12px 16px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   min-width: 180px;

@@ -1,0 +1,243 @@
+/* ================================
+   The admin in Rosé
+   On the admin's <main>, beside the booking tool's Rosé tokens
+   (RoseBook.module.css .tokens): those point the Classic colour and font
+   names at Rosé's and round the corners (--bk-r…, which the admin's own
+   stylesheets fall back from). Here: the rest of the names the admin
+   uses, and Rosé versions of the shared dashboard classes
+   (DashboardTheme.module.css). Doubled class names (.admin.admin) so
+   these win over the dashboard theme whatever order the sheets load in.
+   ================================ */
+
+.admin.admin {
+  /* The rest of the colour and font names the admin uses */
+  --interTight: var(--PlusJakarta), system-ui, sans-serif;
+  --CreatoDisplayRegular: var(--PlusJakarta), system-ui, sans-serif;
+  --CreatoDisplayMedium: var(--PlusJakarta), system-ui, sans-serif;
+  --CreatoDisplayBold: var(--PlusJakartaBold), system-ui, sans-serif;
+  --IBMPlex: var(--PlusJakarta), system-ui, sans-serif;
+  --lightGray: #ece4e7;
+  --lightGrayii: var(--rose-cream);
+  --black300: #b9adb3;
+  --tan: var(--rose-cream-deep);
+  --accent600: var(--rose-plum);
+  --accent100: var(--rose-pink);
+  --blue: #8e2160;
+  --accentBlue: #8e2160;
+  --primary: #8e2160;
+  --lighterBlue: #faf3f6;
+  --lightBlue: var(--rose-pink);
+  --yellow: var(--rose-pink);
+
+  /* The site's buttons (PlatformButton): pills in Plus Jakarta, sentence
+     case, and the green "create" ones in magenta */
+  --pb-r: var(--rose-pill);
+  --pb-font: var(--PlusJakartaBold), system-ui, sans-serif;
+  --pb-size: 1.4rem;
+  --pb-case: none;
+  --pb-create: #8e2160;
+  --pb-create-edge: #8e2160;
+
+  min-height: 100vh;
+  padding-top: 8rem;
+  background-color: var(--rose-cream);
+  font-family: var(--rose-sans);
+  color: var(--rose-ink);
+}
+
+/* The admin area's own copies of the dashboard names, set on the content
+   column by the dashboard theme */
+.admin.admin :global([data-refresh-area]) {
+  --lighterBlue: #faf3f6;
+  --lightBlue: var(--rose-pink);
+}
+
+/* ── Headings ── */
+.admin.admin :global(h1.h2),
+.admin.admin :global(h2.h2) {
+  font-family: var(--rose-serif);
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--rose-plum-deep);
+}
+
+/* Other big headings (.h3, .h4): the serif too */
+.admin.admin :global(.h3),
+.admin.admin :global(.h4) {
+  font-family: var(--rose-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--rose-plum-deep);
+}
+
+/* Card titles: serif, sentence case, over a thin rule */
+.admin.admin :global(.cardTitle) {
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(59, 15, 46, 0.12);
+  font-family: var(--rose-serif);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--rose-plum-deep);
+}
+
+/* The smaller ones stay small bold labels, in magenta */
+.admin.admin :global(.cardTitle.h5),
+.admin.admin :global(.cardTitle.h6),
+.admin.admin label:global(.cardTitle) {
+  font-family: var(--PlusJakartaBold), var(--rose-sans);
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8e2160;
+}
+
+.admin.admin label:global(.cardTitle) {
+  border-bottom: none;
+}
+
+.admin.admin :global(.cardTitle.redBorder) {
+  border-bottom: 2px solid var(--danger);
+}
+
+.admin.admin :global(.label),
+.admin.admin th {
+  font-family: var(--PlusJakartaBold), var(--rose-sans);
+  color: #8e2160;
+}
+
+/* ── Cards and boxes ── */
+.admin.admin :global(.box) {
+  border-color: rgba(59, 15, 46, 0.1);
+  border-radius: var(--rose-radius);
+  background-color: var(--rose-white);
+}
+
+/* ── Links ── */
+.admin.admin :global(.backBtn) {
+  border-bottom-color: #8e2160;
+  font-family: var(--PlusJakartaBold), var(--rose-sans);
+  color: #8e2160;
+}
+
+.admin.admin :global(.backBtn):hover {
+  color: var(--rose-plum);
+}
+
+/* ── Tags ── */
+.admin.admin :global(.badge),
+.admin.admin :global(.pill) {
+  border-radius: var(--rose-pill);
+  font-family: var(--PlusJakartaBold), var(--rose-sans);
+}
+
+/* ── Fields ── */
+.admin.admin :global(.input),
+.admin.admin :global(.inputBorder),
+.admin.admin :global(.select),
+.admin.admin :global(.selectBorder) {
+  border-color: #e3d9de;
+  border-radius: 1.2rem;
+  font-family: var(--rose-sans);
+}
+
+.admin.admin :global(.input):focus,
+.admin.admin :global(.inputBorder):focus,
+.admin.admin :global(.select):focus,
+.admin.admin :global(.selectBorder):focus {
+  border-color: #8e2160;
+  box-shadow: 0 0 0 3px rgba(243, 212, 230, 0.9);
+}
+
+/* ── Buttons: pills, in sentence case ── */
+.admin.admin button {
+  text-transform: none;
+}
+
+.admin.admin :global(.primaryBtn),
+.admin.admin :global(.secondaryBtn),
+.admin.admin :global(.tertiaryBtn),
+.admin.admin :global(.warningBtn),
+.admin.admin :global(.dangerBtn),
+.admin.admin :global(.neutralBtn),
+.admin.admin :global(.goodBtn),
+.admin.admin :global(.blueBtn),
+.admin.admin :global(.goodBtnii) {
+  border-radius: var(--rose-pill);
+  font-family: var(--PlusJakartaBold), var(--rose-sans);
+  font-size: 1.4rem;
+}
+
+.admin.admin :global(.primaryBtn) {
+  border-color: #8e2160;
+  background: #8e2160;
+  color: var(--rose-white);
+}
+
+.admin.admin :global(.primaryBtn):hover {
+  border-color: var(--rose-plum);
+  background: var(--rose-plum);
+}
+
+.admin.admin :global(.secondaryBtn),
+.admin.admin :global(.neutralBtn),
+.admin.admin :global(.blueBtn),
+.admin.admin :global(.tertiaryBtn) {
+  border-color: rgba(59, 15, 46, 0.2);
+  background: var(--rose-white);
+  color: var(--rose-plum-deep);
+}
+
+.admin.admin :global(.secondaryBtn):hover,
+.admin.admin :global(.neutralBtn):hover,
+.admin.admin :global(.blueBtn):hover,
+.admin.admin :global(.tertiaryBtn):hover {
+  border-color: var(--rose-plum-deep);
+}
+
+.admin.admin :global(.goodBtn),
+.admin.admin :global(.goodBtnii) {
+  border-color: #8e2160;
+  background: #8e2160;
+}
+
+.admin.admin :global(.goodBtn):hover,
+.admin.admin :global(.goodBtnii):hover {
+  border-color: var(--rose-plum);
+  background: var(--rose-plum);
+}
+
+.admin.admin :global(.warningBtn) {
+  border-color: var(--rose-pink);
+  background: var(--rose-pink);
+  color: var(--rose-plum);
+}
+
+.admin.admin :global(.warningBtn):hover {
+  border-color: var(--rose-pink-deep);
+  background: var(--rose-pink-deep);
+}
+
+@media screen and (max-width: 968px) {
+  .admin.admin {
+    padding-top: 7rem;
+  }
+
+  .admin.admin :global(h1.h2),
+  .admin.admin :global(h2.h2) {
+    font-size: 42px;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .admin.admin {
+    padding-top: 6rem;
+  }
+
+  .admin.admin :global(h1.h2),
+  .admin.admin :global(h2.h2) {
+    font-size: 36px;
+  }
+}

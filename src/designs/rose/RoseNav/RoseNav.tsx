@@ -9,6 +9,10 @@ import { signOut, useSession } from "next-auth/react";
 import { useBrand } from "@/components/Providers/BrandProvider";
 import Tire from "@/components/shared/icons/Tire/Tire";
 import { SITE } from "@/config/site";
+import {
+  ADMIN_NAV_GROUPS,
+  isAdminNavActive,
+} from "@/components/admin/AdminSideNav/adminNav";
 import styles from "./RoseNav.module.css";
 
 type AppRole = "USER" | "ADMIN" | "DRIVER" | "CORPORATE";
@@ -123,6 +127,9 @@ export default function RoseNav({ solid = false }: { solid?: boolean }) {
     short: SOCIAL_SHORT[s.key] ?? s.label[0],
   }));
   const close = () => setOpen(false);
+  // On admin pages the menu lists the admin's sections first (at 1068px
+  // and below they stand in for the admin side nav).
+  const inAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
 
   // Hide on the way down, show on the way up (and always near the top).
   useEffect(() => {
@@ -265,6 +272,33 @@ export default function RoseNav({ solid = false }: { solid?: boolean }) {
                   Menu
                 </button>
               </div>
+
+              {inAdmin && (
+                <nav className={styles.adminMenu} aria-label='Admin'>
+                  {ADMIN_NAV_GROUPS.map((g) => (
+                    <div key={g.label} className={styles.adminGroup}>
+                      <p className={styles.adminLabel}>{g.label}</p>
+                      <ul className={styles.adminLinks}>
+                        {g.items.map((i) => {
+                          const on = isAdminNavActive(pathname, i.href);
+                          return (
+                            <li key={i.href}>
+                              <Link
+                                href={i.href}
+                                className={`${styles.adminLink} ${on ? styles.adminLinkOn : ""}`}
+                                aria-current={on ? "page" : undefined}
+                                onClick={close}
+                              >
+                                {i.title}
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+                </nav>
+              )}
 
               <ul className={styles.menuList}>
                 {MENU_LINKS.map((l) => (

@@ -16,7 +16,7 @@
 .labelinputcheckbox input {
   width: 2rem;
   height: 2rem;
-  border-radius: 5px;
+  border-radius: var(--bk-r, 5px);
 }
 
 /* =============================================================================
@@ -43,7 +43,7 @@
   padding: 1.5rem;
   background: var(--lighterBlue);
   border: 2px solid var(--lightBlue);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   transition:
     border-color 0.3s ease,
     background 0.3s ease;
@@ -54,7 +54,7 @@
   padding: 1.5rem;
   background: rgba(22, 163, 74, 0.015);
   border: 2px solid rgb(34, 197, 94);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   transition:
     border-color 0.3s ease,
     background 0.3s ease;

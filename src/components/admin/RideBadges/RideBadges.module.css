@@ -76,7 +76,7 @@
   z-index: 1200;
   max-width: 26rem;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   background: #111;
   color: #fff;
   font-size: 1.3rem;

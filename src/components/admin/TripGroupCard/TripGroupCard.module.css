@@ -2,11 +2,11 @@
 
 .card {
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   overflow: hidden;
   background: linear-gradient(135deg, #3b82f614 0%, #2563eb1f 100%);
   border: 2px solid #3b82f64d;
-  border-radius: 12px;
+  border-radius: var(--bk-r-lg, 12px);
 }
 
 .header {
@@ -157,7 +157,7 @@
   font-size: 1.4rem;
   font-weight: 600;
   padding: 3px 10px;
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   background: rgba(0, 0, 0, 0.06);
   color: var(--paragraph);
 }
@@ -168,7 +168,7 @@
   color: var(--black);
   text-decoration: none;
   padding: 3px 10px;
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   transition: background 0.15s;
 }
 

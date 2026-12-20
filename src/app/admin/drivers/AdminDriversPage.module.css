@@ -24,7 +24,7 @@
 
 .tableCard {
   border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 14px;
+  border-radius: var(--bk-r-lg, 14px);
   overflow-x: auto;
 }
 
@@ -57,7 +57,7 @@
 
 .emptyCard {
   border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 14px;
+  border-radius: var(--bk-r-lg, 14px);
   padding: 1rem;
   max-width: 900px;
 }
@@ -97,7 +97,7 @@
   .tr {
     display: block;
     border: 1px solid rgba(0, 0, 0, 0.12);
-    border-radius: 12px;
+    border-radius: var(--bk-r-lg, 12px);
     padding: 14px;
     background: var(--white);
   }
@@ -149,7 +149,7 @@
   gap: 1rem 2rem;
   margin: 1.6rem 0;
   padding: 1.2rem 1.6rem;
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   border: 1px solid rgba(245, 158, 11, 0.4);
   background: rgba(255, 200, 9, 0.18);
 }
@@ -288,7 +288,7 @@
 .textField {
   width: 100%;
   border: 3px solid var(--stroke);
-  border-radius: 7px;
+  border-radius: var(--bk-r, 7px);
   padding: 0.75rem 1rem;
   background: var(--white, #fff);
   color: var(--black);

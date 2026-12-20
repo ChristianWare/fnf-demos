@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 0;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   overflow: hidden;
 }
 
@@ -130,7 +130,7 @@
   z-index: 50;
   background: var(--cream);
   border: 1px solid var(--stroke);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
   list-style: none;
   padding: 6px;
@@ -148,7 +148,7 @@
   padding: 10px 14px;
   background: transparent;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--bk-r, 6px);
   cursor: pointer;
   font-size: 1.4rem;
   font-weight: 700;

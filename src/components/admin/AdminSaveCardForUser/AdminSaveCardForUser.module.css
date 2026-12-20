@@ -12,7 +12,7 @@
   padding: 1.6rem;
   background: #f8fafc;
   border: 1px dashed #cbd5e1;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
 }
 
 .emptyIcon {
@@ -54,7 +54,7 @@
   padding: 1.2rem 1.4rem;
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
 }
 
 .cardInfo {
@@ -99,14 +99,14 @@
   padding: 1.6rem;
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
 }
 
 .stripeField {
   padding: 1.2rem;
   background: white;
   border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
 }
 
 .formActions {

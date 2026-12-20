@@ -61,7 +61,7 @@
   text-align: center;
   padding: 1rem;
   background: rgba(0, 0, 0, 0.02);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   border: 1px solid var(--stroke);
 }
 
@@ -98,7 +98,7 @@
   text-align: center;
   padding: 1rem;
   background: rgba(0, 0, 0, 0.02);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   border: 1px solid var(--stroke);
 }
 
@@ -126,7 +126,7 @@
 .card {
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   overflow: hidden;
 }
 
@@ -188,7 +188,7 @@
 /* Empty state card */
 .emptyCard {
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 2rem;
   text-align: center;
   display: grid;
@@ -218,7 +218,7 @@
 .chartCard {
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   overflow: hidden;
 }
 
@@ -229,7 +229,7 @@
 
 /* Tables */
 .tableCard {
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   border: 1px solid var(--stroke);
   overflow: hidden;
 }
@@ -412,7 +412,7 @@
 .suspendImpactBox,
 .closeImpactBox {
   padding: 16px 20px;
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   font-size: 1.4rem;
   line-height: 1.5;
   width: 100%;
@@ -501,7 +501,7 @@
   margin: 0 0 16px;
   background: rgba(245, 158, 11, 0.08);
   border: 1px solid rgba(245, 158, 11, 0.25);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
 }
 
 .resendInfo {
@@ -564,7 +564,7 @@
 
   .tr {
     border: 1px solid var(--stroke);
-    border-radius: 12px;
+    border-radius: var(--bk-r-lg, 12px);
     padding: 12px;
     margin-bottom: 12px;
     background: var(--white);

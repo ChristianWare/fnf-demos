@@ -13,7 +13,7 @@
   padding: 1.2rem 1.4rem;
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
 }
 
 .cardPreviewLeft {
@@ -50,7 +50,7 @@
   padding: 1.4rem;
   background: #fffbeb;
   border: 1px solid #fde68a;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
 }
 
 .confirmText {
@@ -86,7 +86,7 @@
   padding: 1.4rem;
   background: #f0fdf4;
   border: 1px solid #bbf7d0;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
 }
 
 .successIcon {

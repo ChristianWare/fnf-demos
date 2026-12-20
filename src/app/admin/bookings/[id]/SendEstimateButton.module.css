@@ -13,7 +13,7 @@
   padding: 0.8rem 1.4rem;
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 6px;
+  border-radius: var(--bk-r, 6px);
   font-size: 1.3rem;
   margin-bottom: 0.4rem;
 }
@@ -40,7 +40,7 @@
 
 .ghostedWrapper {
   position: relative;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   overflow: hidden;
   min-height: 110px;
 }
@@ -59,7 +59,7 @@
 
 .ghostedBtn {
   height: 42px;
-  border-radius: 6px;
+  border-radius: var(--bk-r, 6px);
   background: var(--lightGray);
   opacity: 0.5;
 }
@@ -95,7 +95,7 @@
   padding: 0.8rem 1.2rem;
   background: rgba(0, 0, 0, 0.03);
   border: 1px solid var(--stroke);
-  border-radius: 6px;
+  border-radius: var(--bk-r, 6px);
 }
 
 .cancelSendAnyway {
@@ -122,7 +122,7 @@
   padding: 1.2rem 1.4rem;
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 6px;
+  border-radius: var(--bk-r, 6px);
   margin-top: 0.4rem;
 }
 

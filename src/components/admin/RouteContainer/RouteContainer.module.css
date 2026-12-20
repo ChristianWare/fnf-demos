@@ -2,7 +2,7 @@
   background-color: var(--accent);
   color: var(--white);
   white-space: nowrap;
-  border-radius: 5px;
+  border-radius: var(--bk-r, 5px);
   justify-content: flex-start;
   align-items: center;
   gap: 2rem;

@@ -11,7 +11,7 @@
   padding: 1.5rem;
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
 }
 
 .sectionHeader {
@@ -55,7 +55,7 @@
   padding: 1rem;
   background: rgba(0, 0, 0, 0.02);
   border: 1px dashed var(--stroke);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
 }
 
 .previewIcon {

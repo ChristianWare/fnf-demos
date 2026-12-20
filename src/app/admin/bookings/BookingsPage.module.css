@@ -81,7 +81,7 @@
 .rangeInput {
   border: 1px solid var(--stroke);
   background: var(--white);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 0.6rem 0.75rem;
   font-size: 1.4rem;
   font-weight: 900;
@@ -91,7 +91,7 @@
 .rangeSubmit {
   border: 1px solid var(--stroke);
   background: rgba(0, 0, 0, 0.04);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 0.65rem 0.95rem;
   font-size: 1.4rem;
   font-weight: 900;
@@ -133,7 +133,7 @@
   align-items: center;
   justify-content: center;
   padding: 0.65rem 0.95rem;
-  border-radius: 5px;
+  border-radius: var(--bk-r, 5px);
   border: 1px solid var(--stroke);
   background: var(--white);
   color: var(--black);
@@ -160,7 +160,7 @@
 }
 
 .tableCard {
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   border: 1px solid var(--stroke);
   overflow: hidden;
   display: flex;
@@ -340,7 +340,7 @@
   color: var(--paragraph);
   background: rgba(0, 0, 0, 0.05);
   padding: 0.2rem 0.4rem;
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   letter-spacing: normal;
 }
 
@@ -384,7 +384,7 @@
 .unassignedCell {
   background: #ef444414;
   border: 2px solid #ef44444d;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
 }
 
 .trCorporate {
@@ -404,7 +404,7 @@
   -webkit-appearance: none;
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   padding: 0.65rem 2.4rem 0.65rem 0.85rem;
   font-size: 1.4rem;
   font-weight: 600;
@@ -446,7 +446,7 @@
   gap: 1rem;
   background: linear-gradient(135deg, #3b82f614 0%, #2563eb1f 100%);
   border: 2px solid #3b82f64d;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   padding: 2rem;
 }
 
@@ -476,7 +476,7 @@
 .checkboxBox {
   width: 18px;
   height: 18px;
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   border: 2px solid var(--stroke);
   display: flex;
   align-items: center;
@@ -520,7 +520,7 @@
 
   .tabRow::-webkit-scrollbar-thumb {
     background: var(--stroke);
-    border-radius: 2px;
+    border-radius: var(--bk-r-xs, 2px);
   }
 }
 
@@ -561,7 +561,7 @@
 
   .tr {
     border: 1px solid var(--stroke);
-    border-radius: 12px;
+    border-radius: var(--bk-r-lg, 12px);
     padding: 12px;
     margin-bottom: 12px;
     background: var(--white);

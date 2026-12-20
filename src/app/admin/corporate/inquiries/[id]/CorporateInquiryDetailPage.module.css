@@ -41,7 +41,7 @@
   padding: 1rem 1.5rem;
   background: rgba(22, 163, 74, 0.08);
   border: 1px solid rgba(22, 163, 74, 0.3);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   font-size: 1.4rem;
   font-weight: 600;
 }
@@ -49,7 +49,7 @@
 /* Cards */
 .card {
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 2rem;
   display: grid;
   gap: 1rem;
@@ -87,7 +87,7 @@
 .textarea {
   width: 100%;
   border: 1px solid var(--stroke);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   padding: 1rem;
   font-size: 1.4rem;
   font-family: inherit;
@@ -175,7 +175,7 @@
 .dangerZone {
   border: 1px solid rgba(239, 68, 68, 0.2);
   background: rgba(239, 68, 68, 0.03);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 2rem;
   display: grid;
   gap: 1.5rem;
@@ -188,7 +188,7 @@
 
 .dangerImpactBox {
   padding: 16px 20px;
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   font-size: 1.4rem;
   line-height: 1.5;
   width: 100%;

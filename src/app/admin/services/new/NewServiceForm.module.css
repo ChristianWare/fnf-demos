@@ -20,7 +20,7 @@
 .labelinputcheckbox input {
   width: 2rem;
   height: 2rem;
-  border-radius: 5px;
+  border-radius: var(--bk-r, 5px);
 }
 
 .btnContainer {
@@ -34,7 +34,7 @@
   gap: 14px;
   padding: 14px;
   border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 12px;
+  border-radius: var(--bk-r-lg, 12px);
   background: white;
 }
 
@@ -72,7 +72,7 @@
   align-items: start;
   padding: 10px;
   border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   cursor: pointer;
 }
 
@@ -125,7 +125,7 @@
   align-items: start;
   padding: 10px;
   border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
 }
 
 .feesList {
@@ -140,7 +140,7 @@
   align-items: start;
   padding: 12px;
   background: var(--gray50, #f9fafb);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   border: 1px solid var(--stroke);
 }
 
@@ -170,7 +170,7 @@
   border: none;
   background: #fee2e2;
   color: #dc2626;
-  border-radius: 6px;
+  border-radius: var(--bk-r, 6px);
   cursor: pointer;
   font-size: 14px;
   font-weight: 600;
@@ -189,7 +189,7 @@
 .feesPreview {
   padding: 12px;
   background: #f0fdf4;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   border: 1px solid #86efac;
 }
 

@@ -12,7 +12,7 @@
   display: grid;
   gap: 2rem;
   /* border: 1px solid var(--accent);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 2rem; */
   background: rgba(208, 49, 30, 0.025);
 }
@@ -40,7 +40,7 @@
   color: var(--paragraph);
   background: rgba(208, 49, 30, 0.06);
   border: 1px solid rgba(208, 49, 30, 0.2);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   padding: 12px 14px;
   max-width: 72ch;
 }
@@ -50,7 +50,7 @@
 .tableCard {
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 12px;
+  border-radius: var(--bk-r-lg, 12px);
   overflow-x: auto;
 }
 
@@ -248,7 +248,7 @@
   display: grid;
   gap: 0;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   overflow: hidden;
 }
 
@@ -289,7 +289,7 @@
   color: var(--paragraph);
   background: rgba(0, 0, 0, 0.03);
   border: 1px solid var(--stroke);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   padding: 12px 14px;
 }
 
@@ -368,7 +368,7 @@
 
   .tr {
     border: 1px solid rgba(208, 49, 30, 0.25);
-    border-radius: 12px;
+    border-radius: var(--bk-r-lg, 12px);
     padding: 12px;
     margin-bottom: 12px;
     background: var(--white);

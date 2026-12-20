@@ -14,7 +14,7 @@
   max-height: calc(100vh - 4rem);
   display: flex;
   flex-direction: column;
-  border-radius: 12px;
+  border-radius: var(--bk-r-lg, 12px);
   background: var(--white, #fff);
   border: 1px solid var(--stroke);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);

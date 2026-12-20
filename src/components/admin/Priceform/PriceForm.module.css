@@ -62,7 +62,7 @@
     border-color 0.3s ease,
     background 0.3s ease,
     box-shadow 0.3s ease;
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
 }
 
 /* Locked — NO ghost/dim on disabled fields */
@@ -85,7 +85,7 @@
   padding: 1.5rem;
   background: var(--lighterBlue);
   border: 2px solid var(--lightBlue);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
 }
 
 /* Saved — green flash */
@@ -93,7 +93,7 @@
   padding: 1.5rem;
   background: rgba(22, 163, 74, 0.015);
   border: 2px solid rgb(34, 197, 94);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
 }
 
 /* Actions row */
@@ -132,7 +132,7 @@
   padding: 1.5rem;
   background: var(--lighterBlue);
   border: 2px solid var(--lightBlue);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   transition:
     border-color 0.3s ease,
     background 0.3s ease;
@@ -143,7 +143,7 @@
   padding: 1.5rem;
   background: rgba(22, 163, 74, 0.015);
   border: 2px solid rgb(34, 197, 94);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   transition:
     border-color 0.3s ease,
     background 0.3s ease;

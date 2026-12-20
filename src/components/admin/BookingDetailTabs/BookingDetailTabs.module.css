@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 0;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   overflow: hidden;
   margin-bottom: 2rem;
 }
@@ -176,7 +176,7 @@
   flex-direction: column;
   gap: 0;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   overflow: hidden;
   margin-bottom: 2rem;
 }

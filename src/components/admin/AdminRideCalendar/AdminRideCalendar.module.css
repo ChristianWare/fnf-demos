@@ -4,7 +4,7 @@
   grid-template-columns: repeat(1, 1fr);
   gap: 3rem;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 2rem;
 }
 
@@ -47,7 +47,7 @@
 
 .btn {
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   background: var(--tan);
   color: #333;
   border: 1px solid var(--stroke);
@@ -71,7 +71,7 @@
 .iconBtn {
   width: 42px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   background: var(--tan);
   color: #222;
   border: 1px solid var(--stroke);
@@ -91,7 +91,7 @@
   flex: 1 1 auto;
   min-width: 0;
   padding: 10px 12px;
-  border-radius: 5px;
+  border-radius: var(--bk-r, 5px);
   border: 1px solid rgba(0, 0, 0, 0.18);
   background: #fff;
   font-family: var(--interTight);
@@ -122,7 +122,7 @@
   text-align: center;
   font-family: var(--interTight);
   font-weight: 600;
-  border-radius: 5px;
+  border-radius: var(--bk-r, 5px);
   height: fit-content;
 }
 
@@ -136,7 +136,7 @@
 .dayCell {
   position: relative;
   border: 2px solid var(--stroke);
-  border-radius: 5px;
+  border-radius: var(--bk-r, 5px);
   min-height: 52px;
   padding: 10px;
   display: flex;
@@ -261,7 +261,7 @@
   flex-direction: column;
   gap: 0;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   overflow: hidden;
 }
 
@@ -407,7 +407,7 @@
   gap: 1rem;
   padding: 4rem 2rem;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   background: var(--white);
 }
 
@@ -430,7 +430,7 @@
   justify-content: center;
   gap: 0;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   overflow: hidden;
   background: var(--white);
   margin-top: 1.5rem;

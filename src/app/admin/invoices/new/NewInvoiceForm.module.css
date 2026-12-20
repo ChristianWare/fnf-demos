@@ -9,7 +9,7 @@
   gap: 1.6rem;
   padding: 2rem;
   border: 1px solid var(--stroke);
-  border-radius: 12px;
+  border-radius: var(--bk-r-lg, 12px);
   background: var(--white);
 }
 
@@ -69,7 +69,7 @@
   font-size: 1.5rem;
   padding: 1rem 1.2rem;
   border: 1px solid var(--stroke);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   background: var(--white);
   color: var(--black);
   font-family: inherit;
@@ -113,7 +113,7 @@
   margin: 0;
   padding: 0;
   border: 1px solid var(--stroke);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   overflow: hidden;
 }
 
@@ -155,7 +155,7 @@
   gap: 1rem;
   padding: 1.2rem 1.4rem;
   border: 1px solid var(--stroke);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   background: var(--cream);
 }
 
@@ -238,7 +238,7 @@
 .removeBtn {
   width: 32px;
   height: 32px;
-  border-radius: 6px;
+  border-radius: var(--bk-r, 6px);
   border: 1px solid var(--stroke);
   background: var(--white);
   color: var(--black400);
@@ -265,7 +265,7 @@
   font-size: 1.4rem;
   font-weight: 600;
   padding: 0.8rem 1.4rem;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   cursor: pointer;
 }
 
@@ -316,7 +316,7 @@
 /* ── Footer ── */
 .error {
   padding: 1.2rem 1.6rem;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   background: var(--accent100);
   color: var(--accent600);
   font-size: 1.4rem;
@@ -346,7 +346,7 @@
     gap: 0.8rem;
     padding: 1.2rem;
     border: 1px solid var(--stroke);
-    border-radius: 8px;
+    border-radius: var(--bk-r, 8px);
   }
 
   .lineRow .input:first-child {

@@ -4,7 +4,7 @@
   position: relative;
   width: 100%;
   border: 1px solid var(--lightBlue);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   overflow: visible;
 }
 
@@ -16,7 +16,7 @@
   height: 200px;
   background: var(--lighterBlue);
   border: 1px solid var(--lightBlue);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
   z-index: 100;
@@ -40,7 +40,7 @@
   padding: 1rem 1.5rem;
   background-color: var(--lightBlue);
   border-bottom: 1px solid var(--lightBlue);
-  border-radius: 10px 10px 0 0;
+  border-radius: var(--bk-r-lg, 10px) var(--bk-r-lg, 10px) 0 0;
 }
 
 .tableHeader span {
@@ -73,7 +73,7 @@
 
 .tableRow:last-child {
   border-bottom: none;
-  border-radius: 0 0 10px 10px;
+  border-radius: 0 0 var(--bk-r-lg, 10px) var(--bk-r-lg, 10px);
 }
 
 .tableRow:hover {
@@ -118,7 +118,7 @@
   padding: 0.6rem 1.4rem;
   background: var(--black);
   color: var(--white);
-  border-radius: 6px;
+  border-radius: var(--bk-r, 6px);
   font-size: 1.4rem;
   font-weight: 600;
   text-align: center;

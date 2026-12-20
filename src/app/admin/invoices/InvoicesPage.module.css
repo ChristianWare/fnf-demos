@@ -76,7 +76,7 @@
   padding: 4rem 2rem;
   text-align: center;
   border: 1px dashed var(--stroke);
-  border-radius: 12px;
+  border-radius: var(--bk-r-lg, 12px);
   color: var(--paragraph);
 }
 
@@ -89,7 +89,7 @@
   width: 100%;
   overflow-x: auto;
   border: 1px solid var(--stroke);
-  border-radius: 12px;
+  border-radius: var(--bk-r-lg, 12px);
 }
 
 .table {
@@ -153,7 +153,7 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   padding: 0.1rem 0.6rem;
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   background: var(--cream);
   color: var(--black400);
 }

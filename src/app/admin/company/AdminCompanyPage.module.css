@@ -49,7 +49,7 @@
   padding: 1rem;
   background: rgba(0, 0, 0, 0.02);
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -80,7 +80,7 @@
   position: relative;
   background: var(--lighterBlue);
   border: 1px solid var(--lightBlue);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   overflow: visible;
   display: flex;
   flex-direction: column;

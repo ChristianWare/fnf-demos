@@ -8,7 +8,7 @@
   color: var(--black400, #555);
   background: transparent;
   border: 1px solid rgba(0, 0, 0, 0.15);
-  border-radius: 6px;
+  border-radius: var(--bk-r, 6px);
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s;
 }
@@ -27,7 +27,7 @@
   padding: 1.4rem 1.6rem;
   background: #f9fafb;
   border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
 }
 
 .label {
@@ -51,7 +51,7 @@
   font-size: 1.5rem;
   font-weight: 600;
   border: 1.5px solid #d1d5db;
-  border-radius: 6px;
+  border-radius: var(--bk-r, 6px);
   background: #fff;
   color: var(--black, #111);
   transition: border-color 0.15s;
@@ -74,7 +74,7 @@
   color: #fff;
   background: var(--red, #e53e3e);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--bk-r, 6px);
   cursor: pointer;
   transition: opacity 0.15s;
 }
@@ -95,7 +95,7 @@
   color: var(--black400, #555);
   background: transparent;
   border: 1px solid rgba(0, 0, 0, 0.15);
-  border-radius: 6px;
+  border-radius: var(--bk-r, 6px);
   cursor: pointer;
   transition: background 0.15s;
 }

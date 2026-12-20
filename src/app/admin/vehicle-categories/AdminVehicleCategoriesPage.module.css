@@ -76,7 +76,7 @@
 }
 
 .tableCard {
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   border: 1px solid var(--stroke);
   overflow: hidden;
   display: flex;
@@ -197,7 +197,7 @@
   font-weight: 600;
   background: var(--lightGray);
   padding: 0.35rem 0.75rem;
-  border-radius: 6px;
+  border-radius: var(--bk-r, 6px);
   border: 1px solid var(--stroke);
 }
 
@@ -215,7 +215,7 @@
   text-align: center;
   gap: 1rem;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   background: var(--white);
 }
 
@@ -261,7 +261,7 @@
   align-items: center;
   justify-content: center;
   padding: 0.65rem 0.95rem;
-  border-radius: 5px;
+  border-radius: var(--bk-r, 5px);
   border: 1px solid var(--stroke);
   background: var(--white);
   color: var(--black);
@@ -383,7 +383,7 @@
 
   .tr {
     border: 1px solid var(--stroke);
-    border-radius: 12px;
+    border-radius: var(--bk-r-lg, 12px);
     padding: 12px;
     margin-bottom: 12px;
     background: var(--white);

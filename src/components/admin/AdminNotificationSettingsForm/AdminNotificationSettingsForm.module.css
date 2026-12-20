@@ -6,7 +6,7 @@
 .section {
   background: white;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 2rem;
   display: grid;
   gap: 2rem;

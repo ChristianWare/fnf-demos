@@ -13,7 +13,7 @@
   padding: 1.5rem;
   background: var(--white);
   border: 2px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   transition:
     border-color 0.3s ease,
     box-shadow 0.3s ease,
@@ -58,7 +58,7 @@
   padding: 1rem;
   background: rgba(0, 0, 0, 0.02);
   border: 1px dashed var(--stroke);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -75,7 +75,7 @@
   display: flex;
   flex-direction: column;
   border: 1px solid var(--stroke);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   overflow: hidden;
 }
 
@@ -154,7 +154,7 @@
   width: 100%;
   padding: 1rem 1.5rem;
   font-size: 1.4rem;
-  border-radius: 5px;
+  border-radius: var(--bk-r, 5px);
 }
 
 .hoursClosedBadge {
@@ -181,7 +181,7 @@
   padding: 1rem;
   background: rgba(0, 0, 0, 0.02);
   border: 1px dashed var(--stroke);
-  border-radius: 5px;
+  border-radius: var(--bk-r, 5px);
 }
 
 .previewIcon {
@@ -207,7 +207,7 @@
   padding: 1rem;
   background: rgba(0, 0, 0, 0.02);
   border: 1px dashed var(--stroke);
-  border-radius: 5px;
+  border-radius: var(--bk-r, 5px);
   margin-top: 1rem;
 }
 
@@ -342,14 +342,14 @@
   padding: 16px;
   background: rgba(0, 0, 0, 0.02);
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
 }
 
 .logoImg {
   max-height: 80px;
   max-width: 240px;
   object-fit: contain;
-  border-radius: 6px;
+  border-radius: var(--bk-r, 6px);
 }
 
 .logoActions {
@@ -362,7 +362,7 @@
   font-size: 1.4rem;
   font-weight: 600;
   padding: 6px 14px;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   border: 1px solid var(--black);
   background: var(--black);
   color: white;
@@ -378,7 +378,7 @@
   font-size: 1.4rem;
   font-weight: 600;
   padding: 6px 14px;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   border: 1px solid var(--red);
   background: transparent;
   color: var(--red);
@@ -402,7 +402,7 @@
 
 .logoDropzone {
   border: 2px dashed var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   overflow: hidden;
 }
 

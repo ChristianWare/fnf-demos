@@ -5,7 +5,7 @@
   padding: 2rem;
   background: #fafafa;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   position: relative;
 }
 
@@ -53,7 +53,7 @@
 .statusBadge {
   display: inline-block;
   padding: 6px 12px;
-  border-radius: 5px;
+  border-radius: var(--bk-r, 5px);
   font-size: 1.4rem;
   font-weight: 600;
   width: fit-content;
@@ -86,7 +86,7 @@
   padding: 0.75rem 1rem;
   background: #fef2f2;
   border: 1px solid #fecaca;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   font-size: 1.4rem;
   color: #991b1b;
   line-height: 1.5;
@@ -121,7 +121,7 @@
   width: 100%;
   padding: 0.75rem;
   border: 1px solid var(--stroke);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   font-size: 1.4rem;
   letter-spacing: normal;
   font-family: inherit;
@@ -175,7 +175,7 @@
   padding: 1rem;
   background: #fef3c7;
   border: 1px solid #fcd34d;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   color: #92400e;
 }
 
