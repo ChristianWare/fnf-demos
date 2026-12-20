@@ -286,6 +286,12 @@
   }
 }
 
+@media screen and (max-width: 768px) {
+  .value {
+    font-size: 44px;
+  }
+}
+
 /* ── 568px and smaller: one column of photos, facts stacked ── */
 @media screen and (max-width: 568px) {
   .section {
