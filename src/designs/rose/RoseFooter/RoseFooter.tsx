@@ -9,6 +9,7 @@ import Twitter from "@/components/shared/icons/Twitter/Twitter";
 import TikTok from "@/components/shared/icons/TikTok/TikTok";
 import YouTube from "@/components/shared/icons/YouTube/YouTube";
 import Yelp from "@/components/shared/icons/Yelp/Yelp";
+import RoseWordmark from "./RoseWordmark";
 import styles from "./RoseFooter.module.css";
 
 const COLUMNS = [
@@ -55,8 +56,9 @@ const ICONS = {
 /**
  * The Rosé footer, on every page of a Rosé site: the operator's name and
  * how to reach them on the left, the link columns on the right, then the
- * legal line and social links. The same details as the Classic footer,
- * from Admin → Company Settings.
+ * legal line and social links, and the operator's name across the bottom
+ * in the big serif. The same details as the Classic footer, from Admin →
+ * Company Settings.
  */
 export default async function RoseFooter() {
   const [s, brand, market] = await Promise.all([
@@ -160,6 +162,8 @@ export default async function RoseFooter() {
           )}
         </div>
       </div>
+
+      <RoseWordmark text={brand.name} />
     </footer>
   );
 }

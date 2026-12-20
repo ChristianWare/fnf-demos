@@ -3,7 +3,8 @@
    ================================ */
 
 .footer {
-  padding: 8rem 3rem 4rem;
+  padding: 8rem 3rem 0;
+  overflow: hidden;
   background-color: var(--rose-wine);
   font-family: var(--rose-sans);
   color: var(--rose-white);
@@ -201,6 +202,29 @@
   height: 16px;
 }
 
+/* ── The name across the bottom: as wide as the footer (RoseWordmark sets
+   the exact size), its bottom edge cut off by the end of the page ── */
+.wordmark {
+  /* A first guess from the number of letters, until it's measured */
+  font-size: calc((100vw - 6rem) / (var(--chars) * 0.43));
+  max-width: 1280px;
+  margin: 4.8rem auto -0.16em;
+  font-family: var(--rose-serif);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--rose-pink);
+  user-select: none;
+}
+
+.wordmarkText {
+  display: inline-block;
+  color: inherit !important;
+  letter-spacing: inherit !important;
+}
+
 @media screen and (max-width: 968px) {
   .top {
     flex-direction: column;
@@ -210,7 +234,12 @@
 
 @media screen and (max-width: 568px) {
   .footer {
-    padding: 6.4rem 2rem 3.2rem;
+    padding: 6.4rem 2rem 0;
+  }
+
+  .wordmark {
+    font-size: calc((100vw - 4rem) / (var(--chars) * 0.43));
+    margin-top: 3.2rem;
   }
 
   .cols {
