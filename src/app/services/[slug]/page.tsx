@@ -8,6 +8,7 @@ import ServiceDetail from "@/components/ServiceDetailPage/ServiceDetail";
 import FaqSection from "@/components/HomePage/FaqSection/FaqSection";
 import FinalCta from "@/components/HomePage/FinalCta/FinalCta";
 import { getDesign } from "@/lib/design";
+import RoseHowItWorks from "@/designs/rose/RoseHowItWorks/RoseHowItWorks";
 import RoseFaq from "@/designs/rose/RoseFaq/RoseFaq";
 import RoseBlog from "@/designs/rose/RoseBlog/RoseBlog";
 import RoseFinalCta from "@/designs/rose/RoseFinalCta/RoseFinalCta";
@@ -64,8 +65,10 @@ export default async function Page({ params }: { params: Promise<Params> }) {
       />
       <ServiceDetail data={data} mark={market.stateCode} />
       {design === "rose" ? (
-        // Rosé: its own FAQ (this service's questions), blog and closing CTA
+        // Rosé: how it works, its own FAQ (this service's questions), blog
+        // and closing CTA
         <>
+          <RoseHowItWorks />
           {faqItems.length > 0 && (
             <RoseFaq items={faqItems} heading={faqHeading} />
           )}
