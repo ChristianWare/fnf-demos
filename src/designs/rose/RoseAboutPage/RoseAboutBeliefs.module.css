@@ -5,6 +5,7 @@
 .section {
   padding: 0 0 12rem;
   background-color: var(--rose-white);
+  background-color: var(--rose-plum-deep);
   font-family: var(--rose-sans);
 }
 
