@@ -1,0 +1,324 @@
+/* ================================
+   Rosé About timeline
+   ================================ */
+
+.section {
+  padding: 12rem 0;
+  background-color: var(--rose-white);
+  font-family: var(--rose-sans);
+  color: var(--rose-ink);
+}
+
+.section span {
+  letter-spacing: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 6rem;
+  align-items: start;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* ── Left: stays in view while the list scrolls past ── */
+.left {
+  position: sticky;
+  top: 12rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Size from the h2 rule in rose.css. Two lines, set by the break. */
+.heading {
+  margin: 2.4rem 0 0;
+  white-space: nowrap;
+  color: var(--rose-plum-deep);
+}
+
+.intro {
+  max-width: 42rem;
+  margin: 2.4rem 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  hyphens: none;
+  color: var(--rose-ink-soft);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  height: 4.4rem;
+  margin-top: 3.2rem;
+  padding: 0 0.4rem 0 2rem;
+  border-radius: var(--rose-pill);
+  background-color: #8e2160;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rose-white);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.button:hover {
+  background-color: var(--rose-plum);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--rose-plum);
+  outline-offset: 3px;
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  background-color: var(--rose-pink);
+  color: var(--rose-plum) !important;
+}
+
+.arrow svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── The list ── */
+.list {
+  --fill: 0px;
+  --labelCol: 7.6rem;
+  --markerCol: 2.4rem;
+  --colGap: 1.6rem;
+  /* The middle of the marker column, where the line runs */
+  --railX: calc(var(--labelCol) + var(--colGap) + var(--markerCol) / 2);
+  position: relative;
+}
+
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Dashed track for the whole length… */
+.rail {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: var(--railX);
+  width: 0;
+  border-left: 1.5px dashed rgba(59, 15, 46, 0.2);
+  transform: translateX(-50%);
+}
+
+/* …and the solid line that fills it as you scroll */
+.railFill {
+  position: absolute;
+  top: 12px;
+  left: var(--railX);
+  width: 2px;
+  height: min(var(--fill), calc(100% - 24px));
+  background-color: #8e2160;
+  transform: translateX(-50%);
+}
+
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--labelCol) var(--markerCol) minmax(0, 1fr);
+  column-gap: var(--colGap);
+  align-items: start;
+  padding-bottom: 5.6rem;
+}
+
+.itemLast {
+  padding-bottom: 0;
+}
+
+.year {
+  padding-top: 0.4rem;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: right;
+  white-space: nowrap;
+  color: rgba(59, 15, 46, 0.4);
+  transition: color 0.3s ease;
+}
+
+.item[data-reached="true"] .year {
+  color: #8e2160;
+}
+
+.marker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  height: 24px;
+}
+
+/* Hollow until the line reaches it, then pink with a magenta ring */
+.dot {
+  width: 12px;
+  height: 12px;
+  margin-top: 6px;
+  border: 1.5px solid rgba(59, 15, 46, 0.25);
+  border-radius: 50%;
+  background-color: var(--rose-white);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.item[data-reached="true"] .dot {
+  border-color: #8e2160;
+  background-color: var(--rose-pink);
+  transform: scale(1.2);
+}
+
+/* The last stop: a flag on its pin */
+.flag {
+  position: relative;
+  width: 24px;
+  height: 30px;
+  margin-top: -10px;
+}
+
+.flagPole {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 26px;
+  background-color: var(--rose-plum-deep);
+  transform: translateX(-50%);
+}
+
+.flagCloth {
+  position: absolute;
+  top: 0;
+  left: calc(50% + 1px);
+  width: 14px;
+  height: 9px;
+  background-color: rgba(59, 15, 46, 0.2);
+  transform-origin: left center;
+  transition:
+    background-color 0.3s ease,
+    transform 0.4s ease;
+}
+
+.flagBase {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 20px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--rose-plum-deep);
+  transform: translateX(-50%);
+}
+
+.item[data-reached="true"] .flagCloth {
+  background-color: #8e2160;
+  animation: wave 0.6s ease;
+}
+
+@keyframes wave {
+  0% {
+    transform: scaleX(0.3);
+  }
+  60% {
+    transform: scaleX(1.1);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--rose-serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0;
+  color: var(--rose-plum-deep);
+}
+
+.copy {
+  max-width: 44rem;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  hyphens: none;
+  color: var(--rose-ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .year,
+  .dot,
+  .flagCloth {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media screen and (max-width: 968px) {
+  .section {
+    padding: 8rem 0;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4.8rem;
+  }
+
+  .left {
+    position: static;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .section {
+    padding: 6.4rem 0;
+  }
+
+  .heading {
+    white-space: normal;
+  }
+
+  .list {
+    --labelCol: 5.6rem;
+    --colGap: 1rem;
+  }
+
+  .item {
+    padding-bottom: 4rem;
+  }
+
+  .year {
+    font-size: 11px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+}

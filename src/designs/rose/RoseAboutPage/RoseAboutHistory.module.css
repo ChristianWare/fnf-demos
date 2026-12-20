@@ -1,0 +1,368 @@
+/* ================================
+   Rosé About story: The idea, Today, Next
+   ================================ */
+
+.section {
+  padding: 12rem 0 10rem;
+  background-color: var(--rose-cream);
+  font-family: var(--rose-sans);
+  color: var(--rose-ink);
+}
+
+.section span {
+  color: inherit;
+  letter-spacing: 0;
+}
+
+.top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4.8rem;
+  max-width: 1300px;
+  margin: 0 auto 5.6rem;
+}
+
+/* Size from the h2 rule in rose.css */
+.heading {
+  margin: 2.4rem 0 0;
+  white-space: nowrap;
+  color: var(--rose-plum-deep);
+}
+
+.intro {
+  max-width: 42rem;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  hyphens: none;
+  color: var(--rose-ink-soft);
+}
+
+/* useScrollSteps sets their height and position while pinned */
+.track,
+.sticky {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* ── The card on the left, photo and plum box on the right ── */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: stretch;
+}
+
+/* All the steps sit in the same cell, so the block is as tall as the
+   tallest one and doesn't jump when the step changes. */
+.stack {
+  display: grid;
+}
+
+.stack > * {
+  grid-area: 1 / 1;
+}
+
+/* A step that isn't showing: invisible, out of the tab order. */
+.panel,
+.when,
+.boxPanel {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 0.8rem, 0);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease,
+    visibility 0.45s;
+}
+
+.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.card {
+  padding: 2.4rem 2.8rem 2.4rem;
+  border-radius: var(--rose-radius);
+  background-color: var(--rose-white);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding-bottom: 2.4rem;
+  border-bottom: 1px solid rgba(59, 15, 46, 0.1);
+}
+
+.tabs {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.4rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-cream);
+}
+
+.tab {
+  height: 3.8rem;
+  padding: 0 1.8rem;
+  border: none;
+  border-radius: var(--rose-pill);
+  background-color: transparent;
+  font-family: var(--rose-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rose-ink-soft);
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.tab:hover {
+  color: var(--rose-plum-deep);
+}
+
+.tabOn,
+.tabOn:hover {
+  background-color: #8e2160;
+  color: var(--rose-white);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--rose-plum);
+  outline-offset: 2px;
+}
+
+.when {
+  margin: 0;
+  font-family: var(--rose-serif);
+  font-size: 22px;
+  line-height: 1.2;
+  text-align: right;
+  color: var(--rose-plum-deep);
+}
+
+.story {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 2.8rem 0;
+}
+
+.para {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  hyphens: none;
+  color: var(--rose-ink-soft);
+}
+
+.rows {
+  margin: 0;
+  border-top: 1px solid rgba(59, 15, 46, 0.1);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid rgba(59, 15, 46, 0.1);
+}
+
+.rowText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.rowLabel {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rose-plum-deep) !important;
+}
+
+.rowSub {
+  font-size: 13px;
+  color: var(--rose-ink-soft) !important;
+}
+
+.rowValue {
+  margin: 0;
+  font-family: var(--rose-serif);
+  font-size: 44px;
+  line-height: 1;
+  white-space: nowrap;
+  color: #8e2160;
+}
+
+.note {
+  margin: 2rem 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--rose-ink-soft);
+}
+
+/* ── Photo and plum box ── */
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  min-width: 0;
+}
+
+/* Takes whatever height the box leaves */
+.photo {
+  position: relative;
+  flex: 1;
+  min-height: 220px;
+  border-radius: var(--rose-radius);
+  overflow: hidden;
+  background-color: var(--rose-plum-deep);
+}
+
+.img {
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.6s ease,
+    transform 1.2s ease;
+}
+
+.imgOn {
+  opacity: 1;
+  transform: none;
+}
+
+.box {
+  padding: 2.8rem;
+  border-radius: var(--rose-radius);
+  background-color: var(--rose-plum-deep);
+  color: var(--rose-white);
+}
+
+.boxPanel {
+  display: flex;
+  flex-direction: column;
+}
+
+.boxTitle {
+  margin: 0 0 1.6rem;
+  font-family: var(--rose-serif);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--rose-white);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listItem {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.listNum {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--rose-pink) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .when,
+  .boxPanel,
+  .img,
+  .tab {
+    transition: none;
+  }
+
+  .img {
+    transform: none;
+  }
+}
+
+/* ── 1068px: no pinning, one column ── */
+@media screen and (max-width: 1068px) {
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.4rem;
+    margin-bottom: 4rem;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photo {
+    flex: none;
+    min-height: 0;
+    aspect-ratio: 7 / 2.4;
+  }
+}
+
+@media screen and (max-width: 968px) {
+  .section {
+    padding: 8rem 0;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .section {
+    padding: 6.4rem 0;
+  }
+
+  .heading {
+    white-space: normal;
+  }
+
+  .card {
+    padding: 1.6rem;
+  }
+
+  .cardTop {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+  }
+
+  .when {
+    text-align: left;
+  }
+
+  .tab {
+    padding: 0 1.4rem;
+  }
+
+  .rowValue {
+    font-size: 36px;
+  }
+
+  .photo {
+    aspect-ratio: 16 / 9;
+  }
+
+  .box {
+    padding: 2.4rem 1.6rem 1.6rem;
+  }
+}

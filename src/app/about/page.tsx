@@ -20,6 +20,20 @@ import RoseAboutHero from "@/designs/rose/RoseAboutPage/RoseAboutHero";
 import RoseAboutStory from "@/designs/rose/RoseAboutPage/RoseAboutStory";
 import RoseAboutGallery from "@/designs/rose/RoseAboutPage/RoseAboutGallery";
 import RoseAboutDrivers from "@/designs/rose/RoseAboutPage/RoseAboutDrivers";
+import RoseAboutStandards from "@/designs/rose/RoseAboutPage/RoseAboutStandards";
+import RoseAboutPreRide from "@/designs/rose/RoseAboutPage/RoseAboutPreRide";
+import RoseAboutHistory from "@/designs/rose/RoseAboutPage/RoseAboutHistory";
+import RoseAboutTimeline from "@/designs/rose/RoseAboutPage/RoseAboutTimeline";
+import RoseAboutBeliefs from "@/designs/rose/RoseAboutPage/RoseAboutBeliefs";
+import {
+  historySteps,
+  milestones,
+  promises,
+} from "@/designs/rose/RoseAboutPage/aboutContent";
+import RoseTestimonials from "@/designs/rose/RoseTestimonials/RoseTestimonials";
+import RoseFaq from "@/designs/rose/RoseFaq/RoseFaq";
+import RoseFinalCta from "@/designs/rose/RoseFinalCta/RoseFinalCta";
+import { fleetFor } from "@/lib/fleetDetails";
 import roseStyles from "@/designs/rose/RoseAboutPage/RoseAboutPage.module.css";
 import styles from "./page.module.css";
 
@@ -48,6 +62,7 @@ export default async function Page() {
   const basedIn = officeCity(settings?.officeCity, market);
 
   if (design === "rose") {
+    const fleet = fleetFor(market);
     return (
       <main>
         <RoseAboutHero market={market} brandName={brand.name} />
@@ -100,6 +115,17 @@ export default async function Page() {
           />
           <RoseAboutGallery />
           <RoseAboutDrivers brandName={brand.name} />
+          <RoseAboutStandards brandName={brand.name} />
+          <RoseAboutPreRide market={market} />
+          <RoseAboutHistory steps={historySteps(market, brand.name, fleet)} />
+          <RoseAboutTimeline items={milestones(market, brand.name, fleet)} />
+          <RoseAboutBeliefs
+            promises={promises(market)}
+            photo={market.images.city}
+          />
+          <RoseTestimonials market={market} />
+          <RoseFaq />
+          <RoseFinalCta />
         </div>
       </main>
     );

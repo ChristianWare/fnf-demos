@@ -1,0 +1,295 @@
+/* ================================
+   Rosé About standards: the heading in two rings in the middle, a card
+   in each corner. RoseAboutStandards.tsx sets --reveal (0 to 1) and moves
+   the cards.
+   ================================ */
+
+.section {
+  --reveal: 1;
+  position: relative;
+  padding: 12rem 2rem;
+  overflow: hidden;
+  background-color: var(--rose-cream);
+  font-family: var(--rose-sans);
+  color: var(--rose-ink);
+}
+
+.section span {
+  letter-spacing: 0;
+}
+
+/* Cards | heading | cards */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 26rem) minmax(0, 46rem) minmax(0, 26rem);
+  grid-template-rows: auto auto;
+  justify-content: center;
+  align-items: center;
+  column-gap: 4rem;
+  row-gap: 6rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.center {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+}
+
+/* Two thin rings behind the heading */
+.ring,
+.ringInner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(59, 15, 46, 0.12);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.ring {
+  width: 120%;
+  height: 120%;
+}
+
+.ringInner {
+  width: 98%;
+  height: 98%;
+}
+
+.centerContent {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Size from the h2 rule in rose.css */
+.heading {
+  margin: 2.4rem 0 0;
+  color: var(--rose-plum-deep);
+}
+
+/* Each word fills in as the section scrolls up (--i is its place, 0 to 1) */
+.word {
+  color: inherit !important;
+  opacity: clamp(0.25, calc((var(--reveal) - var(--i) * 0.5) * 3), 1);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  height: 4.4rem;
+  margin-top: 3.2rem;
+  padding: 0 2.4rem;
+  border-radius: var(--rose-pill);
+  background-color: #8e2160;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rose-white);
+  text-decoration: none;
+  opacity: clamp(0, calc((var(--reveal) - 0.5) * 2.5), 1);
+  transition: background-color 0.2s ease;
+}
+
+.button:hover {
+  background-color: var(--rose-plum);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--rose-plum);
+  outline-offset: 3px;
+}
+
+/* The list's cards are grid items of .grid */
+.cards {
+  display: contents;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 24.6rem;
+  padding: 1.8rem;
+  border-radius: var(--rose-radius-sm);
+  background-color: var(--rose-white);
+  will-change: transform, opacity;
+}
+
+.c1 {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.c2 {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.c3 {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.c4 {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: auto;
+  padding-bottom: 3.2rem;
+}
+
+.num {
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-cream);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--rose-plum-deep) !important;
+}
+
+.photo {
+  position: relative;
+  width: 8.4rem;
+  height: 8.6rem;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  background-color: var(--rose-cream-deep);
+}
+
+.photoImg {
+  object-fit: cover;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--rose-sans);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--rose-plum-deep);
+}
+
+.cardText {
+  margin: 1rem 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  hyphens: none;
+  color: var(--rose-ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section {
+    --reveal: 1 !important;
+  }
+}
+
+/* ================================
+   1268px
+   ================================ */
+@media screen and (max-width: 1268px) {
+  .grid {
+    grid-template-columns: minmax(0, 24rem) minmax(0, 40rem) minmax(0, 24rem);
+    column-gap: 2.4rem;
+  }
+}
+
+/* ================================
+   968px: the heading on top, the cards two by two under it
+   ================================ */
+@media screen and (max-width: 968px) {
+  .section {
+    padding: 8rem 2.4rem;
+  }
+
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: 4.8rem;
+  }
+
+  .center {
+    width: min(56rem, 82%);
+  }
+
+  .ring {
+    width: 112%;
+    height: 112%;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Back in the list's own grid, in order */
+  .c1,
+  .c2,
+  .c3,
+  .c4 {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .card {
+    min-height: 27rem;
+    padding: 2.4rem;
+  }
+}
+
+/* ================================
+   568px: one column
+   ================================ */
+@media screen and (max-width: 568px) {
+  .section {
+    padding: 6.4rem 1.6rem;
+  }
+
+  .grid {
+    gap: 3.2rem;
+  }
+
+  /* No rings on phones: the heading just sits on top */
+  .center {
+    width: 100%;
+    aspect-ratio: auto;
+  }
+
+  .ring,
+  .ringInner {
+    display: none;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+
+  .card {
+    min-height: 0;
+    padding: 1.8rem;
+  }
+
+  .cardTop {
+    padding-bottom: 2rem;
+  }
+}

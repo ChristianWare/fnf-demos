@@ -1,0 +1,287 @@
+/* ================================
+   Rosé About beliefs: a plum panel, then three promises on a ruler
+   ================================ */
+
+.section {
+  padding: 0 0 12rem;
+  background-color: var(--rose-white);
+  font-family: var(--rose-sans);
+}
+
+.section span {
+  color: inherit;
+  letter-spacing: 0;
+}
+
+.panel {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 1.2rem 1.2rem 4rem;
+  border-radius: var(--rose-radius);
+  background-color: var(--rose-plum-deep);
+  color: var(--rose-white);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 4.8rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4.8rem 0 4.8rem 4rem;
+}
+
+/* Size from the h2 rule in rose.css */
+.heading {
+  max-width: 11ch;
+  margin: 2.4rem 0 0;
+  color: var(--rose-white);
+}
+
+.intro {
+  max-width: 46rem;
+  margin: 2.4rem 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+  hyphens: none;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 46rem;
+  margin: 3.2rem 0 0;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.6rem;
+  border-radius: var(--rose-radius-sm);
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.factLabel {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.factValue {
+  margin: 0;
+  font-family: var(--rose-serif);
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--rose-pink);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  height: 5.2rem;
+  margin-top: 3.2rem;
+  padding: 0 2.6rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-pink);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rose-plum);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.button:hover {
+  background-color: var(--rose-pink-deep);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--rose-pink);
+  outline-offset: 3px;
+}
+
+.photo {
+  position: relative;
+  min-height: 48rem;
+  border-radius: var(--rose-radius-sm);
+  overflow: hidden;
+}
+
+.img {
+  object-fit: cover;
+}
+
+/* ── The promises along a ruler ── */
+.promises {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin: 4.8rem 2.8rem 0;
+  padding: 3.6rem 0 0;
+  list-style: none;
+  border-top: 1px dashed rgba(255, 255, 255, 0.22);
+}
+
+.promise {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The tick sits on the ruler, over its card */
+.tick {
+  position: absolute;
+  top: -4.9rem;
+  left: 0;
+  padding: 0.6rem 1rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-pink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--rose-plum) !important;
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 2.8rem;
+  border-radius: var(--rose-radius-sm);
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.when {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--rose-pink) !important;
+}
+
+.title {
+  margin: 1.6rem 0 0;
+  font-family: var(--rose-serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0;
+  color: var(--rose-white);
+}
+
+.copy {
+  flex: 1;
+  margin: 1.4rem 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  hyphens: none;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.practice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 2.4rem 0 0;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 14px;
+  line-height: 1.5;
+  hyphens: none;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.practiceLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+@media screen and (max-width: 1068px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+
+  .content {
+    order: 2;
+    padding: 3.2rem 2.4rem 1.6rem;
+  }
+
+  .photo {
+    min-height: 0;
+    aspect-ratio: 16 / 8;
+  }
+
+  .promises {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4.8rem;
+    margin: 3.2rem 1.2rem 0;
+    padding: 0 0 0 2.4rem;
+    border-top: none;
+    border-left: 1px dashed rgba(255, 255, 255, 0.22);
+  }
+
+  .tick {
+    position: static;
+    align-self: flex-start;
+    margin-bottom: 1.2rem;
+  }
+}
+
+@media screen and (max-width: 968px) {
+  .section {
+    padding-bottom: 8rem;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .section {
+    padding-bottom: 6.4rem;
+  }
+
+  .panel {
+    padding: 0.8rem 0.8rem 2.4rem;
+  }
+
+  .content {
+    padding: 2.4rem 1.2rem 0.8rem;
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .promises {
+    gap: 3.2rem;
+    margin: 2.4rem 0.8rem 0;
+    padding-left: 1.6rem;
+  }
+
+  .card {
+    padding: 2rem;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+}
