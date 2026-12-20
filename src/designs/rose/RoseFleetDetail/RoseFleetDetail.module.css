@@ -20,6 +20,7 @@
 .panel {
   position: relative;
   padding: 14rem 0 6.4rem;
+  padding-top: 20rem;
   border-radius: var(--rose-radius);
   overflow: hidden;
   background-color: var(--rose-wine);
