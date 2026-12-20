@@ -5,6 +5,7 @@ import "./globals.css";
 import "@/designs/rose/rose.css";
 
 import Footer from "@/components/shared/Footer/Footer";
+import RoseFooter from "@/designs/rose/RoseFooter/RoseFooter";
 import SessionProviderWrap from "@/components/Providers/SessionProvider";
 import ToastsProvider from "@/components/Providers/ToastsProvider";
 import MarketProvider from "@/components/Providers/MarketProvider";
@@ -239,7 +240,7 @@ export default async function RootLayout({
                     {/* Rosé has no top bar: its nav floats over the hero. */}
                     {design !== "rose" && <TopBar />}
                     {children}
-                    <Footer />
+                    {design === "rose" ? <RoseFooter /> : <Footer />}
                   </SmoothScroll>
                   {liveDemo && <DemoBadge business={liveDemo.business} />}
                 </BrandProvider>

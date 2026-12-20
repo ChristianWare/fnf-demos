@@ -1,0 +1,213 @@
+/* ================================
+   Rosé home testimonials
+   ================================ */
+
+.section {
+  padding: 12rem 0;
+  background-color: var(--rose-white);
+  font-family: var(--rose-sans);
+  color: var(--rose-ink);
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Size from the h2 rule in rose.css */
+.heading {
+  margin: 2.4rem 0 0;
+}
+
+.intro {
+  margin: 2rem 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--rose-ink-soft);
+  hyphens: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1300px;
+  margin: 5.6rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  border-radius: var(--rose-radius);
+  background-color: var(--rose-cream);
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  padding: 3.2rem;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 0.3rem;
+  color: #8e2160;
+}
+
+.stars svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.quote {
+  flex: 1;
+  margin: 2rem 0 0;
+}
+
+.quote p {
+  margin: 0;
+  font-family: var(--rose-serif);
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--rose-plum-deep);
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 3.2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(59, 15, 46, 0.12);
+}
+
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--rose-plum-deep);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rose-white);
+}
+
+.who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--rose-ink);
+}
+
+.role {
+  font-size: 13px;
+  color: var(--rose-ink-soft);
+}
+
+.service {
+  flex: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-white);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rose-plum-deep);
+}
+
+/* The middle card, in wine */
+.dark {
+  background-color: var(--rose-wine);
+}
+
+.dark .stars {
+  color: var(--rose-pink);
+}
+
+.dark .quote p,
+.dark .name {
+  color: var(--rose-white);
+}
+
+.dark .role {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.dark .author {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.dark .avatar {
+  background-color: var(--rose-pink);
+  color: var(--rose-plum-deep);
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: 4.8rem;
+}
+
+.book {
+  display: inline-flex;
+  align-items: center;
+  height: 4.8rem;
+  padding: 0 2.8rem;
+  border-radius: var(--rose-pill);
+  background-color: #8e2160;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rose-white);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.book:hover {
+  background-color: var(--rose-plum);
+}
+
+@media screen and (max-width: 968px) {
+  .section {
+    padding: 10rem 0;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .section {
+    padding: 8rem 0;
+  }
+
+  .grid {
+    gap: 1.2rem;
+    margin-top: 4rem;
+  }
+
+  .figure {
+    padding: 2.4rem 2rem;
+  }
+
+  .quote p {
+    font-size: 24px;
+  }
+}

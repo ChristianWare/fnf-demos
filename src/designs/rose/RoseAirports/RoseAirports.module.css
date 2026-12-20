@@ -1,0 +1,247 @@
+/* ================================
+   Rosé home airports
+   ================================ */
+
+.section {
+  padding: 12rem 0;
+  background-color: var(--rose-cream);
+  font-family: var(--rose-sans);
+  color: var(--rose-ink);
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Size from the h2 rule in rose.css */
+.heading {
+  margin: 2.4rem 0 0;
+}
+
+.intro {
+  max-width: 48ch;
+  margin: 2rem 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--rose-ink-soft);
+  hyphens: none;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 2.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-white);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rose-plum-deep);
+}
+
+/* ── Cards: up to four in a row, centred when there are fewer ── */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  max-width: 1300px;
+  margin: 5.6rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  flex: 0 1 calc((100% - 6rem) / 4);
+  min-width: 240px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.8rem;
+  border-radius: var(--rose-radius);
+  background-color: var(--rose-white);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--rose-plum);
+  outline-offset: 3px;
+}
+
+.photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--rose-radius-sm);
+  overflow: hidden;
+  background-color: var(--rose-cream-deep);
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.card:hover .image {
+  transform: scale(1.04);
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 12, 18, 0.35) 0%,
+    rgba(20, 12, 18, 0) 35%
+  );
+}
+
+.code {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.2rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-white);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--rose-plum-deep);
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.6rem 0.8rem 0.8rem;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.name {
+  font-family: var(--rose-serif);
+  font-size: 26px;
+  line-height: 1.1;
+  color: var(--rose-plum-deep);
+}
+
+.fact {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--rose-ink-soft);
+}
+
+.arrow {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--rose-pink);
+  color: var(--rose-plum);
+  transition: background-color 0.2s ease;
+}
+
+.card:hover .arrow {
+  background-color: var(--rose-pink-deep);
+}
+
+.arrow svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: 4.8rem;
+}
+
+.moreLink {
+  display: inline-flex;
+  align-items: center;
+  height: 4.8rem;
+  padding: 0 2.8rem;
+  border-radius: var(--rose-pill);
+  background-color: #8e2160;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rose-white);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.moreLink:hover {
+  background-color: var(--rose-plum);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .image {
+    transition: none;
+  }
+}
+
+@media screen and (max-width: 968px) {
+  .section {
+    padding: 10rem 0;
+  }
+
+  .item {
+    flex-basis: calc((100% - 2rem) / 2);
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .section {
+    padding: 8rem 0;
+  }
+
+  .grid {
+    gap: 1.2rem;
+    margin-top: 4rem;
+  }
+
+  .item {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
+  .photo {
+    aspect-ratio: 4 / 3;
+  }
+}

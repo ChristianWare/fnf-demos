@@ -1,0 +1,225 @@
+/* ================================
+   Rosé footer
+   ================================ */
+
+.footer {
+  padding: 8rem 3rem 4rem;
+  background-color: var(--rose-wine);
+  font-family: var(--rose-sans);
+  color: var(--rose-white);
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 6.4rem;
+}
+
+/* ── Name and contact ── */
+.brandCol {
+  max-width: 36rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--rose-white);
+  text-decoration: none;
+}
+
+.logoTile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: var(--rose-white);
+}
+
+.logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brandName {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--rose-white);
+}
+
+.tagline {
+  margin: 2rem 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.label {
+  margin: 3.2rem 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rose-white);
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 4rem;
+  padding: 0 1.8rem;
+  border-radius: var(--rose-pill);
+  background-color: rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rose-white);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.pill:hover {
+  background-color: var(--rose-pink);
+  color: var(--rose-plum);
+}
+
+.address {
+  margin: 1.6rem 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ── Link columns ── */
+.cols {
+  display: flex;
+  gap: 4.8rem;
+}
+
+.colTitle {
+  margin: 0 0 2rem;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--rose-white);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: var(--rose-white);
+}
+
+.link:focus-visible,
+.pill:focus-visible,
+.social:focus-visible {
+  outline: 2px solid var(--rose-pink);
+  outline-offset: 3px;
+}
+
+/* ── Bottom line ── */
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.4rem;
+  margin-top: 6.4rem;
+  padding-top: 3.2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.legal {
+  margin: 0;
+  font-size: 13px;
+  color: var(--rose-white);
+}
+
+.legal a {
+  color: var(--rose-white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sep {
+  margin: 0 1rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.socials {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--rose-white);
+  transition: background-color 0.2s ease;
+}
+
+.social:hover {
+  background-color: var(--rose-pink);
+  color: var(--rose-plum);
+}
+
+.socialIcon {
+  width: 16px;
+  height: 16px;
+}
+
+@media screen and (max-width: 968px) {
+  .top {
+    flex-direction: column;
+    gap: 4.8rem;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .footer {
+    padding: 6.4rem 2rem 3.2rem;
+  }
+
+  .cols {
+    flex-wrap: wrap;
+    gap: 3.2rem 4rem;
+  }
+
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

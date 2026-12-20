@@ -28,6 +28,11 @@ import RoseServices from "@/designs/rose/RoseServices/RoseServices";
 import RoseHowItWorks from "@/designs/rose/RoseHowItWorks/RoseHowItWorks";
 import RoseFleet from "@/designs/rose/RoseFleet/RoseFleet";
 import RoseWhyUs from "@/designs/rose/RoseWhyUs/RoseWhyUs";
+import RoseAirports from "@/designs/rose/RoseAirports/RoseAirports";
+import RoseTestimonials from "@/designs/rose/RoseTestimonials/RoseTestimonials";
+import RoseFaq from "@/designs/rose/RoseFaq/RoseFaq";
+import RoseBlog from "@/designs/rose/RoseBlog/RoseBlog";
+import RoseFinalCta from "@/designs/rose/RoseFinalCta/RoseFinalCta";
 import { getDesign } from "@/lib/design";
 import styles from "./page.module.css";
 
@@ -113,23 +118,32 @@ export default async function Page() {
         ) : (
           <ServicesSection market={market} brandName={brand.name} />
         )}
-        {design === "rose" ? <RoseHowItWorks /> : <HowItWorks />}
-        <AreasWeServe market={market} />
         {design === "rose" ? (
+          // Rosé: its own sections from here on (no areas or promises)
           <>
+            <RoseHowItWorks />
             <RoseFleet market={market} />
             <RoseWhyUs />
+            <RoseAirports market={market} />
+            <RoseTestimonials market={market} />
+            <RoseFaq />
+            <RoseBlog />
+            <RoseFinalCta />
           </>
         ) : (
-          <FleetTeaser vehicles={teaser} />
+          <>
+            <HowItWorks />
+            <AreasWeServe market={market} />
+            <FleetTeaser vehicles={teaser} />
+            <AirportsSection />
+            <WhyChooseUs />
+            <Testimonials />
+            <Promises />
+            <FaqSection />
+            <BlogSection />
+            <FinalCta />
+          </>
         )}
-        <AirportsSection />
-        {design !== "rose" && <WhyChooseUs />}
-        <Testimonials />
-        <Promises />
-        <FaqSection />
-        <BlogSection />
-        <FinalCta />
       </div>
     </main>
   );

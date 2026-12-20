@@ -1,0 +1,113 @@
+/* ================================
+   Rosé home closing call to book
+   A tall section whose stage pins in the middle of the screen while
+   RoseFinalCta.tsx grows the box from a pill to the full screen.
+   ================================ */
+
+.section {
+  position: relative;
+  height: 260vh;
+  background-color: var(--rose-cream);
+  font-family: var(--rose-sans);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.box {
+  position: relative;
+  /* RoseFinalCta.tsx sets the size and corners; these are the start */
+  width: min(970px, calc(100vw - 32px));
+  height: min(60vh, 40rem);
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: var(--rose-plum-deep);
+  will-change: width, height, border-radius;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tint {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(20, 12, 18, 0.35);
+}
+
+.content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.4rem;
+  text-align: center;
+}
+
+/* Smaller than the h2 rule, so it fits the pill it starts as */
+.heading {
+  margin: 0;
+  font-size: 60px;
+  line-height: 1;
+  color: var(--rose-white);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  height: 4.4rem;
+  margin-top: 2.4rem;
+  padding: 0 2.4rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-pink);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rose-plum);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.button:hover {
+  background-color: var(--rose-pink-deep);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--rose-white);
+  outline-offset: 2px;
+}
+
+/* "Reduce motion": no pinning, a still rounded box */
+@media (prefers-reduced-motion: reduce) {
+  .section {
+    height: 100vh;
+  }
+
+  .stage {
+    position: relative;
+  }
+}
+
+@media screen and (max-width: 968px) {
+  .heading {
+    font-size: 48px;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .heading {
+    font-size: 36px;
+  }
+}
