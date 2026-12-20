@@ -78,7 +78,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.8rem;
-  max-width: 1000px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -91,7 +91,7 @@
 .card {
   position: relative;
   display: block;
-  aspect-ratio: 308 / 345;
+  aspect-ratio: 40 / 48;
   border: 1px solid rgba(59, 15, 46, 0.12);
   border-radius: var(--rose-radius-sm);
   overflow: hidden;
