@@ -11,15 +11,30 @@ import styles from "./RoseFaq.module.css";
 
 const TEAM = ["/people/EV.jpg", "/people/TB.jpg", "/people/DO.jpg"];
 
+export type RoseFaqItem = {
+  id: string | number;
+  question: string;
+  answer: string;
+};
+
 /**
- * The Rosé home page's FAQ: the heading and a "still have questions?" card
- * on the left, the market's questions on the right. The first one starts
- * open; a question opens on click and closes on a second click.
+ * The Rosé FAQ: the heading and a "still have questions?" card on the
+ * left, the questions on the right. The first one starts open; a question
+ * opens on click and closes on a second click.
+ *
+ * Without `items` it shows the market's home page questions; a service
+ * page passes its own questions and heading.
  */
-export default function RoseFaq() {
+export default function RoseFaq({
+  items,
+  heading = "Questions riders ask us most",
+}: {
+  items?: RoseFaqItem[];
+  heading?: string;
+}) {
   const market = useMarket();
   const brand = useBrand();
-  const questions = homeFaqsFor(market);
+  const questions = items ?? homeFaqsFor(market);
   const [open, setOpen] = useState<number | null>(0);
 
   return (
@@ -30,7 +45,7 @@ export default function RoseFaq() {
             <div>
               <RosePill text='FAQ' />
               <h2 id='rose-faq-heading' className={styles.heading}>
-                Questions riders ask us most
+                {heading}
               </h2>
             </div>
 

@@ -7,6 +7,10 @@ import { BUSINESS_REF } from "@/lib/schema";
 import ServiceDetail from "@/components/ServiceDetailPage/ServiceDetail";
 import FaqSection from "@/components/HomePage/FaqSection/FaqSection";
 import FinalCta from "@/components/HomePage/FinalCta/FinalCta";
+import { getDesign } from "@/lib/design";
+import RoseFaq from "@/designs/rose/RoseFaq/RoseFaq";
+import RoseBlog from "@/designs/rose/RoseBlog/RoseBlog";
+import RoseFinalCta from "@/designs/rose/RoseFinalCta/RoseFinalCta";
 
 type Params = { slug: string };
 
@@ -31,9 +35,15 @@ export async function generateMetadata({
 
 export default async function Page({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  const market = await getMarket();
+  const [market, design] = await Promise.all([getMarket(), getDesign()]);
   const data = serviceDetailBySlug(slug, market);
   if (!data) notFound();
+  const faqItems = data.faqs.map((f, i) => ({
+    id: i,
+    question: f.q,
+    answer: f.a,
+  }));
+  const faqHeading = `Questions about ${data.title.toLowerCase()}`;
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -53,17 +63,23 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <ServiceDetail data={data} mark={market.stateCode} />
-      {data.faqs.length > 0 && (
-        <FaqSection
-          heading={`Questions about ${data.title.toLowerCase()}`}
-          items={data.faqs.map((f, i) => ({
-            id: i,
-            question: f.q,
-            answer: f.a,
-          }))}
-        />
+      {design === "rose" ? (
+        // Rosé: its own FAQ (this service's questions), blog and closing CTA
+        <>
+          {faqItems.length > 0 && (
+            <RoseFaq items={faqItems} heading={faqHeading} />
+          )}
+          <RoseBlog market={market} />
+          <RoseFinalCta />
+        </>
+      ) : (
+        <>
+          {faqItems.length > 0 && (
+            <FaqSection heading={faqHeading} items={faqItems} />
+          )}
+          <FinalCta />
+        </>
       )}
-      <FinalCta />
     </main>
   );
 }
