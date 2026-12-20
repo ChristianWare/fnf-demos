@@ -30,7 +30,7 @@
 /* ── The carousel ── */
 .carousel {
   --w: 272px;
-  --ratio: 17 / 25;
+  --ratio: 17 / 28;
   margin-top: 6.4rem;
 }
 

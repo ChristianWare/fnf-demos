@@ -32,6 +32,17 @@ const SLIDE_MS = 600;
 
 const wrap = (i: number, n: number) => ((i % n) + n) % n;
 
+/** The vehicle in the middle when the page loads (and when "All vehicles"
+ *  is picked again). */
+const START_SLUG = "luxury-suv";
+
+/** Where START_SLUG sits in the list, or the first vehicle without it. */
+const startIndex = (list: FleetSlide[]) =>
+  Math.max(
+    0,
+    list.findIndex((s) => s.slug === START_SLUG),
+  );
+
 function Arrow({ way }: { way: "prev" | "next" }) {
   return (
     <svg viewBox='0 0 24 24' aria-hidden='true'>
@@ -48,7 +59,7 @@ function Arrow({ way }: { way: "prev" | "next" }) {
  */
 export default function RoseFleetSlider({ slides }: { slides: FleetSlide[] }) {
   const [filter, setFilter] = useState<FleetGroup>("all");
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(startIndex(slides));
   const [leaving, setLeaving] = useState<number | null>(null);
   const [way, setWay] = useState<1 | -1>(1);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -81,7 +92,7 @@ export default function RoseFleetSlider({ slides }: { slides: FleetSlide[] }) {
     if (timer.current) clearTimeout(timer.current);
     setLeaving(null);
     setFilter(id);
-    setActive(0);
+    setActive(id === "all" ? startIndex(slides) : 0);
   };
 
   const slideIn = way === 1 ? styles.inFromRight : styles.inFromLeft;
