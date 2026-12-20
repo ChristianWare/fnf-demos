@@ -277,10 +277,11 @@
   .cards {
     display: flex;
     flex-direction: column-reverse;
-    gap: 0;
+    gap: 2rem;
     margin: 0;
     padding: 0;
   }
+
 
   /* Newest (last) on top and widest; each older one a little narrower */
   .item:nth-child(n) {
