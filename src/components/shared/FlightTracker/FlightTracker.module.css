@@ -77,12 +77,14 @@
   border-color: var(--accent);
 }
 
+/* The --bk- names let the Rosé booking page restyle it; Classic gets the
+   fallbacks. */
 .trackBtn {
   padding: 1.2rem 2.4rem;
   background: var(--accent);
-  color: var(--midnight);
+  color: var(--bk-on-accent, var(--midnight));
   border: none;
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   font-size: 1.5rem;
   font-weight: 700;
   cursor: pointer;
@@ -98,8 +100,13 @@
 }
 
 .trackBtn:hover:not(:disabled) {
-  background: var(--accent600);
-  transform: translateY(-1px);
+  background: var(--bk-accent-hover, var(--accent600));
+  transform: var(--bk-lift, translateY(-1px));
+}
+
+.trackBtn:focus-visible {
+  outline: 2px solid var(--midnight);
+  outline-offset: 2px;
 }
 
 .trackBtn:disabled {
@@ -111,8 +118,8 @@
 .spinner {
   width: 20px;
   height: 20px;
-  border: 2px solid rgba(11, 15, 26, 0.25);
-  border-top-color: var(--midnight);
+  border: 2px solid var(--bk-spinner-track, rgba(11, 15, 26, 0.25));
+  border-top-color: var(--bk-on-accent, var(--midnight));
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }

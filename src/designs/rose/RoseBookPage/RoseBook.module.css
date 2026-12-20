@@ -157,6 +157,13 @@
   --bk-head-grow: 1.25;
   --bk-page-bg: var(--rose-cream);
 
+  /* Buttons on the accent (Track Flight): white words, plum on hover, no
+     jump */
+  --bk-on-accent: var(--rose-white);
+  --bk-accent-hover: var(--rose-plum);
+  --bk-lift: none;
+  --bk-spinner-track: rgba(255, 255, 255, 0.35);
+
   /* Corners */
   --bk-r: 1.2rem;
   --bk-r-xs: 0.8rem;
