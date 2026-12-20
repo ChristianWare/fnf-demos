@@ -13,6 +13,14 @@ import { airportBounds, mapAirportsFor } from "@/lib/airportMap";
 import { AIRPORT_FREE_WAIT_MINUTES } from "@/lib/booking/rules";
 import { airportFaqs, andList, type Market } from "@/markets";
 import { getCompanySettings } from "../../../actions/admin/companySettings";
+import { getDesign } from "@/lib/design";
+import { stateAirportFaqs, stateAirportsFor } from "@/lib/stateAirports";
+import RoseAirportsHero from "@/designs/rose/RoseAirportsPage/RoseAirportsHero";
+import RoseAirportsServed from "@/designs/rose/RoseAirportsPage/RoseAirportsServed";
+import RoseAirportsAviation from "@/designs/rose/RoseAirportsPage/RoseAirportsAviation";
+import RoseAirportsDirectory from "@/designs/rose/RoseAirportsPage/RoseAirportsDirectory";
+import RoseFaq from "@/designs/rose/RoseFaq/RoseFaq";
+import RoseFinalCta from "@/designs/rose/RoseFinalCta/RoseFinalCta";
 import styles from "./page.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -48,15 +56,21 @@ function mapCopy(market: Market) {
 }
 
 export default async function Page() {
-  const [market, brand, settings] = await Promise.all([
+  const [market, brand, settings, design] = await Promise.all([
     getMarket(),
     getBrand(),
     getCompanySettings().catch(() => null),
+    getDesign(),
   ]);
+  const rose = design === "rose";
   const mapAirports = mapAirportsFor(market);
-  const faqs = airportFaqs(market, {
-    freeWaitMinutes: AIRPORT_FREE_WAIT_MINUTES,
-  }).map((f, i) => ({ id: i, question: f.question, answer: f.answer }));
+  // Rosé: every public airport in the market's state, where its state has
+  // a directory (src/lib/stateAirports/), with the state's questions first.
+  const directory = rose ? stateAirportsFor(market) : null;
+  const faqs = [
+    ...(directory ? stateAirportFaqs(market, directory) : []),
+    ...airportFaqs(market, { freeWaitMinutes: AIRPORT_FREE_WAIT_MINUTES }),
+  ].map((f, i) => ({ id: i, question: f.question, answer: f.answer }));
 
   const schema = [
     {
@@ -86,12 +100,34 @@ export default async function Page() {
     },
   ];
 
+  const schemaTag = (
+    <script
+      type='application/ld+json'
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+
+  if (rose)
+    return (
+      <main>
+        {schemaTag}
+        <RoseAirportsHero market={market} directory={directory} />
+        <RoseAirportsServed market={market} />
+        <RoseAirportsAviation market={market} />
+        {directory && (
+          <RoseAirportsDirectory market={market} directory={directory} />
+        )}
+        <RoseFaq
+          items={faqs}
+          heading={`Questions about ${directory ? market.state : market.city} airports`}
+        />
+        <RoseFinalCta />
+      </main>
+    );
+
   return (
     <main className={styles.main}>
-      <script
-        type='application/ld+json'
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      {schemaTag}
 
       {/* The hero stays pinned to the screen... */}
       <HeroStage className={styles.heroStage}>

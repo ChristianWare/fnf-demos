@@ -1,0 +1,960 @@
+/* ================================
+   Rosé /airports: hero, the airports we drive, private aviation and
+   every airport in the state
+   ================================ */
+
+/* The global span colour and letter-spacing don't belong here */
+.hero span,
+.served span,
+.aviation span,
+.directory span {
+  color: inherit;
+  letter-spacing: 0;
+}
+
+/* ── Shared buttons ── */
+.pinkButton,
+.lineButton {
+  display: inline-flex;
+  align-items: center;
+  height: 5.2rem;
+  padding: 0 2.6rem;
+  border-radius: var(--rose-pill);
+  font-family: var(--rose-sans);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.pinkButton {
+  background-color: var(--rose-pink);
+  color: var(--rose-plum);
+}
+
+.pinkButton:hover {
+  background-color: var(--rose-pink-deep);
+}
+
+.lineButton {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--rose-white);
+}
+
+.lineButton:hover {
+  border-color: var(--rose-white);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.pinkButton:focus-visible,
+.lineButton:focus-visible {
+  outline: 2px solid var(--rose-pink);
+  outline-offset: 3px;
+}
+
+/* Plum pill with a pink arrow circle (the airport cards) */
+.plumButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  height: 4.4rem;
+  padding: 0 0.4rem 0 2rem;
+  border-radius: var(--rose-pill);
+  background-color: #8e2160;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rose-white);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.plumButton:hover {
+  background-color: var(--rose-plum);
+}
+
+.plumButton:focus-visible {
+  outline: 2px solid var(--rose-plum);
+  outline-offset: 3px;
+}
+
+.arrowCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  background-color: var(--rose-pink);
+  color: var(--rose-plum) !important;
+  transition: transform 0.3s ease;
+}
+
+.plumButton:hover .arrowCircle {
+  transform: translateX(3px);
+}
+
+.arrowCircle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Shared section top: pill and heading left, intro right ── */
+.sectionTop {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4.8rem;
+  margin-bottom: 6.4rem;
+}
+
+/* Size from the h2 rule in rose.css */
+.sectionHeading {
+  max-width: 13ch;
+  margin: 2.4rem 0 0;
+  color: var(--rose-plum-deep);
+}
+
+.sectionIntro {
+  max-width: 42rem;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  hyphens: none;
+  color: var(--rose-ink-soft);
+}
+
+/* ================================
+   Hero
+   ================================ */
+.hero {
+  padding: 20px 20px 0;
+  background-color: var(--rose-cream);
+  font-family: var(--rose-sans);
+}
+
+.heroPanel {
+  position: relative;
+  padding: 16rem 0 4rem;
+  border-radius: var(--rose-radius);
+  overflow: hidden;
+  background-color: var(--rose-wine);
+  color: var(--rose-white);
+}
+
+.heroInner {
+  width: min(1300px, calc(100% - 8rem));
+  margin: 0 auto;
+}
+
+.heroTop {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4.8rem;
+}
+
+.heroPill {
+  margin-bottom: 2.4rem;
+}
+
+/* Size from the h1 rule in rose.css */
+.heroHeading {
+  margin: 0;
+  white-space: nowrap;
+  color: var(--rose-white);
+}
+
+.heroSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.8rem;
+  max-width: 46rem;
+}
+
+.heroCopy {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  hyphens: none;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+.heroMediaWrap {
+  position: relative;
+  margin-top: 6.4rem;
+}
+
+.heroMedia {
+  position: relative;
+  aspect-ratio: 1300 / 560;
+  border-radius: var(--rose-radius);
+  overflow: hidden;
+  background-color: var(--rose-plum-deep);
+}
+
+.heroImage {
+  object-fit: cover;
+}
+
+.heroVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heroShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 10, 21, 0) 40%,
+    rgba(28, 10, 21, 0.75) 100%
+  );
+}
+
+.heroFacts {
+  position: absolute;
+  left: 1.6rem;
+  right: 1.6rem;
+  bottom: 1.6rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin: 0;
+}
+
+.heroFact {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  padding: 2rem;
+  border-radius: var(--rose-radius-sm);
+  background-color: rgba(28, 10, 21, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.heroFactValue {
+  margin: 0;
+  font-family: var(--rose-serif);
+  font-size: 64px;
+  line-height: 0.9;
+  color: var(--rose-pink);
+}
+
+.heroFactLabel {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ================================
+   The airports we drive every day
+   ================================ */
+.served {
+  padding: 12rem 0 10rem;
+  background-color: var(--rose-cream);
+  font-family: var(--rose-sans);
+  color: var(--rose-ink);
+}
+
+.servedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.servedFour {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.servedCard {
+  display: flex;
+  flex-direction: column;
+  padding: 0.8rem;
+  border-radius: var(--rose-radius);
+  background-color: var(--rose-white);
+}
+
+.servedPhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--rose-radius-sm);
+  overflow: hidden;
+  background-color: var(--rose-cream-deep);
+}
+
+.servedImage {
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.servedCard:hover .servedImage {
+  transform: scale(1.04);
+}
+
+.servedCode {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.2rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-white);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  color: #8e2160 !important;
+}
+
+.servedBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2rem 1.2rem 1.2rem;
+}
+
+.servedName {
+  margin: 0;
+  font-family: var(--rose-serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0;
+  color: var(--rose-plum-deep);
+}
+
+.servedFull {
+  margin: 0.6rem 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--rose-ink-soft);
+}
+
+.servedMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.servedMeta li {
+  padding: 0.6rem 1rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-cream);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--rose-plum-deep);
+}
+
+.servedCopy {
+  flex: 1;
+  margin: 1.6rem 0 2.4rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(59, 15, 46, 0.1);
+  font-size: 15px;
+  line-height: 1.6;
+  hyphens: none;
+  color: var(--rose-ink-soft);
+}
+
+/* ================================
+   Private aviation
+   ================================ */
+.aviation {
+  padding: 0 0 12rem;
+  background-color: var(--rose-cream);
+  font-family: var(--rose-sans);
+}
+
+.aviationPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 4.8rem;
+  padding: 1.2rem;
+  border-radius: var(--rose-radius);
+  background-color: var(--rose-plum-deep);
+  color: var(--rose-white);
+}
+
+.aviationPhoto {
+  position: relative;
+  min-height: 52rem;
+  border-radius: var(--rose-radius-sm);
+  overflow: hidden;
+}
+
+.aviationImage {
+  object-fit: cover;
+}
+
+.aviationContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3.2rem;
+  padding: 4rem 4rem 4rem 0;
+}
+
+/* Size from the h2 rule in rose.css */
+.aviationHeading {
+  margin: 2.4rem 0 0;
+  white-space: nowrap;
+  color: var(--rose-white);
+}
+
+.aviationCopy {
+  max-width: 52rem;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  hyphens: none;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.aviationFacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  width: 100%;
+  margin: 0;
+}
+
+.aviationFact {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.6rem;
+  border-radius: var(--rose-radius-sm);
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.aviationFactLabel {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.aviationFactValue {
+  margin: 0;
+  font-family: var(--rose-serif);
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--rose-pink);
+  overflow-wrap: anywhere;
+}
+
+.aviationActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+/* ================================
+   Every airport in the state
+   ================================ */
+.directory {
+  padding: 12rem 0 10rem;
+  background-color: var(--rose-cream-deep);
+  font-family: var(--rose-sans);
+  color: var(--rose-ink);
+}
+
+.group + .group {
+  margin-top: 8rem;
+}
+
+.groupHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 4.8rem;
+  margin-bottom: 2.4rem;
+}
+
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin: 0;
+  font-family: var(--rose-serif);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0;
+  color: var(--rose-plum-deep);
+}
+
+.groupCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.6rem;
+  height: 3.6rem;
+  padding: 0 1rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-pink);
+  font-family: var(--rose-sans);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rose-plum) !important;
+}
+
+.groupBlurb {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  hyphens: none;
+  color: var(--rose-ink-soft);
+}
+
+.tableCard {
+  padding: 0.8rem 2.4rem;
+  border-radius: var(--rose-radius);
+  background-color: var(--rose-white);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* The same column widths in every table */
+.table th:nth-child(1) {
+  width: 9rem;
+}
+
+.table th:nth-child(3) {
+  width: 15%;
+}
+
+.table th:nth-child(4) {
+  width: 19%;
+}
+
+.table th.num {
+  width: 14%;
+}
+
+.table th {
+  padding: 1.6rem 1.2rem;
+  border-bottom: 1px solid rgba(59, 15, 46, 0.12);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #8e2160;
+}
+
+.table td {
+  padding: 1.8rem 1.2rem;
+  border-bottom: 1px solid rgba(59, 15, 46, 0.08);
+  font-size: 14px;
+  line-height: 1.4;
+  vertical-align: top;
+  color: var(--rose-ink-soft);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-left: 0;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 0;
+}
+
+.table .num {
+  text-align: right;
+}
+
+.code {
+  display: inline-flex;
+  padding: 0.6rem 1rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-cream);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--rose-plum-deep) !important;
+}
+
+.airport {
+  overflow-wrap: anywhere;
+}
+
+.airportName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  font-family: var(--rose-serif);
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--rose-plum-deep) !important;
+}
+
+.ours {
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-pink);
+  font-family: var(--rose-sans);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--rose-plum) !important;
+}
+
+.note {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--rose-ink-soft) !important;
+}
+
+.codes {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 12px;
+  line-height: 1.3;
+  color: rgba(59, 15, 46, 0.55) !important;
+}
+
+.fig {
+  font-family: var(--rose-serif);
+  font-size: 20px;
+  white-space: nowrap;
+  color: var(--rose-plum-deep) !important;
+}
+
+.source {
+  margin: 4rem 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--rose-ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .servedImage,
+  .arrowCircle {
+    transition: none;
+  }
+}
+
+/* ================================
+   1268px
+   ================================ */
+@media screen and (max-width: 1268px) {
+  .heroFactValue {
+    font-size: 52px;
+  }
+
+  .servedGrid,
+  .servedFour {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aviationPanel {
+    gap: 3.2rem;
+  }
+
+  .aviationContent {
+    padding: 3.2rem 3.2rem 3.2rem 0;
+  }
+}
+
+/* ================================
+   968px
+   ================================ */
+@media screen and (max-width: 968px) {
+  .heroPanel {
+    padding-top: 13rem;
+  }
+
+  .heroInner {
+    width: calc(100% - 4.8rem);
+  }
+
+  .heroTop,
+  .sectionTop {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3.2rem;
+  }
+
+  .heroMediaWrap {
+    margin-top: 4.8rem;
+  }
+
+  .heroMedia {
+    aspect-ratio: 4 / 3;
+  }
+
+  .heroFacts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .served,
+  .directory {
+    padding: 8rem 0;
+  }
+
+  .sectionTop {
+    margin-bottom: 4.8rem;
+  }
+
+  .aviation {
+    padding-bottom: 8rem;
+  }
+
+  .aviationPanel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aviationPhoto {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .aviationContent {
+    padding: 1.6rem 2rem 2.4rem;
+  }
+
+  .groupHead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+  }
+
+  .groupTitle {
+    font-size: 34px;
+  }
+
+  /* Rows become small cards */
+  .tableCard {
+    padding: 0;
+    background-color: transparent;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .table tbody {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.4rem 1.6rem;
+    padding: 2rem;
+    border-radius: var(--rose-radius-sm);
+    background-color: var(--rose-white);
+  }
+
+  .table td,
+  .table td:first-child,
+  .table td:last-child {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0;
+    border: none;
+    text-align: left;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #8e2160;
+  }
+
+  /* The name takes the whole width, under the code */
+  .table td.airport {
+    grid-column: 1 / -1;
+  }
+
+  .table td.airport::before,
+  .table td[data-label="Code"]::before {
+    display: none;
+  }
+
+  .table td[data-label="Code"] {
+    grid-column: 1 / -1;
+  }
+
+  .table .num {
+    text-align: left;
+  }
+}
+
+/* ================================
+   768px
+   ================================ */
+@media screen and (max-width: 768px) {
+  .servedGrid,
+  .servedFour {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .table tbody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ================================
+   568px
+   ================================ */
+@media screen and (max-width: 568px) {
+  .hero {
+    padding: 10px 10px 0;
+  }
+
+  .heroPanel {
+    padding: 11rem 0 1.6rem;
+  }
+
+  .heroInner {
+    width: calc(100% - 3.2rem);
+  }
+
+  .heroHeading {
+    white-space: normal;
+  }
+
+  .heroCopy {
+    font-size: 16px;
+  }
+
+  .heroMediaWrap {
+    margin-top: 4rem;
+  }
+
+  /* The video on top, the figures under it */
+  .heroMedia {
+    border-radius: var(--rose-radius-sm);
+  }
+
+  .heroShade {
+    display: none;
+  }
+
+  .heroFacts {
+    position: static;
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+  }
+
+  .heroFact {
+    padding: 1.4rem;
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+
+  .heroFactValue {
+    font-size: 40px;
+  }
+
+  .heroFactLabel {
+    font-size: 12px;
+  }
+
+  .served,
+  .directory {
+    padding: 6.4rem 0;
+  }
+
+  .servedName {
+    font-size: 28px;
+  }
+
+  .aviation {
+    padding-bottom: 6.4rem;
+  }
+
+  .aviationPanel {
+    padding: 0.8rem;
+  }
+
+  .aviationHeading {
+    white-space: normal;
+  }
+
+  .aviationFacts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aviationContent {
+    padding: 1.2rem 1.2rem 2rem;
+  }
+
+  .group + .group {
+    margin-top: 5.6rem;
+  }
+
+  .groupTitle {
+    font-size: 30px;
+  }
+
+  .table tr {
+    padding: 1.6rem;
+  }
+
+  .airportName {
+    font-size: 20px;
+  }
+}
