@@ -127,7 +127,7 @@ export default async function Page() {
             <RoseAirports market={market} />
             <RoseTestimonials market={market} />
             <RoseFaq />
-            <RoseBlog />
+            <RoseBlog market={market} />
             <RoseFinalCta />
           </>
         ) : (
