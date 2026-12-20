@@ -55,10 +55,10 @@
 /* ── Photo and steps ── */
 .body {
   display: grid;
-  grid-template-columns: 405px minmax(0, 505px);
+  grid-template-columns: 540px minmax(0, 673px);
   justify-content: center;
   align-items: center;
-  gap: 5rem;
+  gap: 6.4rem;
   margin-top: 6.4rem;
 }
 
@@ -237,8 +237,8 @@
 /* ── 1268px and smaller ── */
 @media screen and (max-width: 1268px) {
   .body {
-    grid-template-columns: 330px minmax(0, 460px);
-    gap: 4rem;
+    grid-template-columns: 418px minmax(0, 523px);
+    gap: 4.8rem;
   }
 
   .word {

@@ -1,7 +1,7 @@
 /* ================================
    Rosé home services: a 3D carousel of tall photo cards
-   RoseServicesCarousel.tsx sets each card's --x (in card widths), --turn
-   and --scale for its distance from the middle card.
+   RoseServicesCarousel.tsx sets each card's --x (in card widths) and
+   --turn for its place on the curve.
    ================================ */
 
 .section {
@@ -35,10 +35,14 @@
 }
 
 .viewport {
+  --pad: 3rem;
   position: relative;
-  width: min(100%, calc(var(--w) * 4.2));
-  margin: 0 auto;
-  perspective: 1400px;
+  width: min(100%, calc(var(--w) * 4.6));
+  /* Room above and below for the turned cards' near edges, which the
+     fade would cut off; the negative margin keeps the spacing as it was */
+  margin: calc(var(--pad) * -1) auto;
+  padding: var(--pad) 0;
+  perspective: calc(var(--w) * 3.6);
   touch-action: pan-y;
   user-select: none;
   /* The outer cards fade into the page at both edges */
@@ -67,7 +71,7 @@
 
 .slide {
   position: absolute;
-  top: 0;
+  top: var(--pad);
   left: 50%;
   width: var(--w);
   aspect-ratio: var(--ratio);
@@ -75,8 +79,7 @@
   border-radius: var(--rose-radius-sm);
   overflow: hidden;
   background-color: var(--rose-cream-deep);
-  transform: translateX(calc(var(--w) * var(--x))) rotateY(var(--turn))
-    scale(var(--scale));
+  transform: translateX(calc(var(--w) * var(--x))) rotateY(var(--turn));
   transition:
     transform 0.6s cubic-bezier(0.22, 0.7, 0.2, 1),
     opacity 0.6s ease;
@@ -152,8 +155,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 64px;
+  height: 64px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -174,8 +177,8 @@
 }
 
 .arrow svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -245,10 +248,5 @@
 
   .controls {
     margin-top: 3.2rem;
-  }
-
-  .arrow {
-    width: 44px;
-    height: 44px;
   }
 }

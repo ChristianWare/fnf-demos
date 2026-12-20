@@ -135,7 +135,7 @@ export default function RoseHowItWorks() {
                 src={s.image}
                 alt={i === active ? s.alt : ""}
                 fill
-                sizes='(max-width: 968px) 416px, (max-width: 1268px) 330px, 405px'
+                sizes='(max-width: 968px) 416px, (max-width: 1268px) 418px, 540px'
                 className={`${styles.image} ${i === active ? styles.shown : ""}`}
                 style={{ objectPosition: s.focus }}
               />

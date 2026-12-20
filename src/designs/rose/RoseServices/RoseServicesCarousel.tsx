@@ -16,14 +16,17 @@ export type ServiceSlide = {
   position?: string;
 };
 
-/** Where a card sits for its distance from the middle card: how far over
- *  (in card widths), how far it turns, and its size. */
-const PLACES: Record<number, { x: number; turn: number; scale: number }> = {
-  0: { x: 0, turn: 0, scale: 1 },
-  1: { x: 1.04, turn: 16, scale: 0.97 },
-  2: { x: 1.66, turn: 26, scale: 0.88 },
-};
-const HIDDEN = { x: 2.3, turn: 30, scale: 0.84 };
+/** Each step out from the middle card turns a card a little more, outer
+ *  edge toward you, so the row bends round like a curved wall. The turn
+ *  makes the outer cards look wider, so they sit a little closer in to
+ *  keep the gaps even. Distances in card widths. */
+const STEP_DEG = 12;
+const OVER = [0, 1.04, 1.92, 2.8];
+
+const place = (d: number) => ({
+  x: Math.sign(d) * OVER[Math.min(Math.abs(d), OVER.length - 1)],
+  turn: d * STEP_DEG,
+});
 
 /** Distance from the active card, going the short way round. */
 function offset(i: number, active: number, n: number) {
@@ -32,7 +35,7 @@ function offset(i: number, active: number, n: number) {
 }
 
 /**
- * The cards turn in 3D around the middle one, which is the only one that
+ * The cards sit on a curve around the middle one, which is the only one that
  * opens its service page; a click on any other card brings it to the
  * middle. Arrows, dots and a swipe move it too, and it loops.
  */
@@ -82,12 +85,10 @@ export default function RoseServicesCarousel({
         {slides.map((s, i) => {
           const d = offset(i, active, n);
           const far = Math.abs(d) > 2;
-          const place = PLACES[Math.abs(d)] ?? HIDDEN;
-          const side = Math.sign(d);
+          const p = place(d);
           const style = {
-            "--x": side * place.x,
-            "--turn": `${-side * place.turn}deg`,
-            "--scale": place.scale,
+            "--x": p.x,
+            "--turn": `${p.turn}deg`,
             zIndex: 10 - Math.abs(d),
             opacity: far ? 0 : 1,
           } as CSSProperties;
