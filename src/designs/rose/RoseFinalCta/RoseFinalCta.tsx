@@ -85,8 +85,8 @@ export default function RoseFinalCta() {
           <video
             ref={videoRef}
             className={styles.video}
-            src={VIDEOS.finalCta.src}
-            poster={VIDEOS.finalCta.poster}
+            src={VIDEOS.airports.src}
+            poster={VIDEOS.airports.poster}
             muted
             loop
             playsInline
