@@ -3,6 +3,8 @@ import { auth } from "../../../../auth";
 import { redirect } from "next/navigation";
 import RegisterPageIntro from "@/components/registerPage/RegisterPageIntro";
 import Nav from "@/components/shared/Nav/Nav";
+import RoseNav from "@/designs/rose/RoseNav/RoseNav";
+import { getDesign } from "@/lib/design";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -38,7 +40,7 @@ export default async function RegisterPage({
 
   return (
     <main>
-      <Nav />
+      {(await getDesign()) === "rose" ? <RoseNav solid /> : <Nav />}
       <RegisterPageIntro />
     </main>
   );

@@ -68,7 +68,10 @@
   display: none;
 }
 
+/* It opens in <body>, outside the page's own font: Rosé's sans, or
+   Classic's. */
 .popover {
+  font-family: var(--rose-sans, var(--CreatoDisplayRegular, system-ui));
   position: fixed;
   z-index: 1100;
   background: var(--white, #fff);
