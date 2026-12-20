@@ -10,6 +10,12 @@ import { fleetFor, FLEET_QUESTIONS } from "@/lib/fleetDetails";
 import { getFleetRatesBySlug } from "@/lib/booking/publicRates";
 import { HOURLY_MIN_HOURS } from "@/lib/booking/rules";
 import { fleetFrom } from "@/lib/fleetPricing";
+import { getDesign } from "@/lib/design";
+import RoseFleetHero from "@/designs/rose/RoseFleetPage/RoseFleetHero";
+import RoseFleetList from "@/designs/rose/RoseFleetPage/RoseFleetList";
+import RoseFaq from "@/designs/rose/RoseFaq/RoseFaq";
+import RoseBlog from "@/designs/rose/RoseBlog/RoseBlog";
+import RoseFinalCta from "@/designs/rose/RoseFinalCta/RoseFinalCta";
 
 // Prices come from Admin → Vehicle Categories.
 export const revalidate = 3600;
@@ -25,9 +31,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const [market, rates] = await Promise.all([
+  const [market, rates, design] = await Promise.all([
     getMarket(),
     getFleetRatesBySlug(),
+    getDesign(),
   ]);
   const fleet = fleetFor(market);
   const vehicles = fleet.map((v) => {
@@ -48,18 +55,29 @@ export default async function Page() {
     };
   });
 
+  const faqItems = FLEET_QUESTIONS.map((q, i) => ({
+    id: i,
+    question: q.question,
+    answer: q.answer,
+  }));
+
+  if (design === "rose") {
+    return (
+      <main>
+        <RoseFleetHero vehicles={fleet.map((v) => v.name)} />
+        <RoseFleetList vehicles={vehicles} />
+        <RoseFaq items={faqItems} heading='Questions about the fleet' />
+        <RoseBlog market={market} />
+        <RoseFinalCta />
+      </main>
+    );
+  }
+
   return (
     <main>
       <FleetHero vehicles={fleet.map((v) => v.name)} />
       <FleetList vehicles={vehicles} />
-      <FaqSection
-        heading='Questions about the fleet'
-        items={FLEET_QUESTIONS.map((q, i) => ({
-          id: i,
-          question: q.question,
-          answer: q.answer,
-        }))}
-      />
+      <FaqSection heading='Questions about the fleet' items={faqItems} />
       <BlogSection />
       <FinalCta />
     </main>

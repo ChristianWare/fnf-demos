@@ -1,0 +1,496 @@
+/* ================================
+   Rosé fleet page: hero and vehicle list
+   ================================ */
+
+/* ── Hero: a wine panel inset like the home hero card ── */
+.hero {
+  --tickerH: 480px;
+  padding: 20px 20px 0;
+  background-color: var(--rose-cream);
+  font-family: var(--rose-sans);
+}
+
+.heroPanel {
+  position: relative;
+  padding: 18rem 0 4.8rem;
+  border-radius: var(--rose-radius);
+  overflow: hidden;
+  background-color: var(--rose-wine);
+  color: var(--rose-white);
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(85rem, calc(100% - 4rem));
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Size from the h1 rule in rose.css */
+.heroHeading {
+  margin: 2.4rem 0 0;
+  color: var(--rose-white);
+}
+
+.heroButton {
+  display: inline-flex;
+  align-items: center;
+  height: 4.8rem;
+  margin-top: 3.2rem;
+  padding: 0 2.8rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-pink);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rose-plum);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.heroButton:hover {
+  background-color: var(--rose-pink-deep);
+}
+
+.heroButton:focus-visible {
+  outline: 2px solid var(--rose-white);
+  outline-offset: 3px;
+}
+
+/* Moving photos */
+.ticker {
+  height: var(--tickerH);
+  margin-top: 6.4rem;
+  overflow: hidden;
+}
+
+.tickerTrack {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: slide 60s linear infinite;
+}
+
+.tickerSet {
+  display: flex;
+  gap: 1.6rem;
+  height: 100%;
+  padding-right: 1.6rem;
+}
+
+.shot {
+  position: relative;
+  height: 100%;
+  border-radius: var(--rose-radius-sm);
+  overflow: hidden;
+  background-color: var(--rose-plum-deep);
+}
+
+.small {
+  width: calc(var(--tickerH) * 0.5);
+}
+
+.large {
+  width: calc(var(--tickerH) * 0.82);
+}
+
+.shotImage {
+  object-fit: cover;
+}
+
+/* Vehicle names, scrolling in italic */
+.names {
+  display: flex;
+  align-items: center;
+  gap: 3.2rem;
+  padding: 4rem 0 1.6rem 3rem;
+  overflow: hidden;
+}
+
+.names > p {
+  flex: none;
+}
+
+.namesMarquee {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
+}
+
+.namesTrack {
+  display: flex;
+  width: max-content;
+  animation: slide 40s linear infinite;
+}
+
+.namesGroup {
+  display: flex;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.4rem;
+  padding-right: 2.4rem;
+  font-family: var(--rose-serif);
+  font-size: 48px;
+  font-style: italic;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--rose-plum-deep);
+}
+
+.flower {
+  width: 2rem;
+  height: 2rem;
+  fill: #8e2160;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Vehicle list ── */
+.list {
+  padding: 10rem 0 12rem;
+  background-color: var(--rose-cream);
+  font-family: var(--rose-sans);
+  color: var(--rose-ink);
+}
+
+.listInner {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.listHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4.8rem;
+}
+
+/* Size from the h2 rule in rose.css */
+.listHeading {
+  max-width: 12ch;
+  margin: 2.4rem 0 0;
+}
+
+.listRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.4rem;
+  max-width: 42rem;
+}
+
+.listIntro {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--rose-ink-soft);
+  hyphens: none;
+}
+
+.quote {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  height: 4.4rem;
+  padding: 0 0.4rem 0 2rem;
+  border-radius: var(--rose-pill);
+  background-color: #8e2160;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rose-white);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.quote:hover {
+  background-color: var(--rose-plum);
+}
+
+.quoteArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  background-color: var(--rose-pink);
+  color: var(--rose-plum) !important;
+}
+
+.quoteArrow svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 6.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.8rem;
+  border-radius: var(--rose-radius);
+  background-color: var(--rose-white);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card:focus-visible,
+.quote:focus-visible {
+  outline: 2px solid var(--rose-plum);
+  outline-offset: 3px;
+}
+
+.card span {
+  color: inherit;
+  letter-spacing: 0;
+}
+
+.cardPhoto {
+  position: relative;
+  display: block;
+  aspect-ratio: 330 / 210;
+  border-radius: var(--rose-radius-sm);
+  overflow: hidden;
+  background: linear-gradient(180deg, #f8e9f1 0%, #ece1d6 100%);
+}
+
+.cardImage {
+  object-fit: contain;
+  padding: 8% 10% 6%;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .cardImage {
+  transform: scale(1.04);
+}
+
+.cardBadge {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.2rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-white);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rose-plum-deep) !important;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.2rem 1.2rem;
+}
+
+.cardTitleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.cardName {
+  font-family: var(--rose-serif);
+  font-size: 32px;
+  line-height: 1.05;
+  color: var(--rose-plum-deep) !important;
+}
+
+.cardPrice {
+  flex: none;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-pink);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--rose-plum) !important;
+}
+
+.cardModel {
+  margin-top: 0.6rem;
+  font-size: 14px;
+  color: var(--rose-ink-soft) !important;
+}
+
+.cardFacts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(59, 15, 46, 0.1);
+  font-size: 14px;
+  color: var(--rose-ink-soft) !important;
+}
+
+.cardFacts strong {
+  font-weight: 600;
+  color: var(--rose-ink);
+}
+
+.cardChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+}
+
+.cardChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-cream);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rose-plum-deep) !important;
+}
+
+.cardChip svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #8e2160;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tickerTrack,
+  .namesTrack {
+    animation: none;
+  }
+
+  .card,
+  .cardImage {
+    transition: none;
+  }
+}
+
+@media screen and (max-width: 1268px) {
+  .hero {
+    --tickerH: 420px;
+  }
+}
+
+@media screen and (max-width: 968px) {
+  .hero {
+    --tickerH: 340px;
+  }
+
+  .heroPanel {
+    padding-top: 15rem;
+  }
+
+  .name {
+    font-size: 40px;
+  }
+
+  .list {
+    padding: 8rem 0 10rem;
+  }
+
+  .listHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3.2rem;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .hero {
+    --tickerH: 260px;
+    padding: 10px 10px 0;
+  }
+
+  .heroPanel {
+    padding: 12rem 0 3.2rem;
+  }
+
+  .ticker {
+    margin-top: 4.8rem;
+  }
+
+  .tickerSet {
+    gap: 1rem;
+    padding-right: 1rem;
+  }
+
+  .names {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.6rem;
+    padding: 3.2rem 0 0.8rem 1.6rem;
+  }
+
+  .namesMarquee {
+    width: 100%;
+  }
+
+  .name {
+    font-size: 34px;
+  }
+
+  .list {
+    padding: 6.4rem 0 8rem;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+    margin-top: 4rem;
+  }
+
+  .cardName {
+    font-size: 28px;
+  }
+}
