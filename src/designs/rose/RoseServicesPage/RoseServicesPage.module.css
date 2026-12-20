@@ -1,0 +1,217 @@
+/* ================================
+   Rosé services page
+   The hero fills the screen and stays put (sticky); .over holds the rest
+   of the page and scrolls up over it, with rounded top corners.
+   ================================ */
+
+.hero {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background-color: var(--rose-night);
+  font-family: var(--rose-sans);
+  color: var(--rose-white);
+}
+
+.heroImage {
+  object-fit: cover;
+}
+
+.heroShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 12, 18, 0.45) 0%,
+    rgba(20, 12, 18, 0.3) 40%,
+    rgba(20, 12, 18, 0.75) 100%
+  );
+}
+
+.heroContent {
+  position: absolute;
+  left: 50%;
+  bottom: 9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(78rem, calc(100% - 4rem));
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+/* Size from the h1 rule in rose.css */
+.heroHeading {
+  margin: 2rem 0 0;
+  color: var(--rose-white);
+}
+
+.heroIntro {
+  max-width: 46ch;
+  margin: 2.4rem 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  hyphens: none;
+}
+
+/* Everything after the hero, scrolling up over it */
+.over {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--rose-radius) var(--rose-radius) 0 0;
+  background-color: var(--rose-cream);
+  box-shadow: 0 -2rem 4rem rgba(20, 12, 18, 0.18);
+}
+
+/* ── The service cards ── */
+.grid {
+  padding: 7rem 0 10rem;
+  font-family: var(--rose-sans);
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.8rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  flex: 0 1 calc((100% - 3.6rem) / 3);
+}
+
+.card {
+  position: relative;
+  display: block;
+  aspect-ratio: 308 / 345;
+  border: 1px solid rgba(59, 15, 46, 0.12);
+  border-radius: var(--rose-radius-sm);
+  overflow: hidden;
+  background-color: var(--rose-cream-deep);
+  color: inherit;
+  text-decoration: none;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--rose-plum);
+  outline-offset: 3px;
+}
+
+.cardImage {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.card:hover .cardImage {
+  transform: scale(1.05);
+}
+
+.badge {
+  position: absolute;
+  letter-spacing: 0;
+  top: 1.2rem;
+  left: 1.2rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0.6rem;
+  background-color: var(--rose-white);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--rose-plum-deep);
+}
+
+.box {
+  position: absolute;
+  left: 1.2rem;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.6rem 1.4rem;
+  border-radius: 0.8rem;
+  background-color: var(--rose-white);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .box {
+  transform: translateY(-3px);
+}
+
+.cardTitle {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--rose-plum-deep);
+}
+
+.cardText {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--rose-ink-soft);
+  hyphens: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardImage,
+  .box {
+    transition: none;
+  }
+}
+
+@media screen and (max-width: 968px) {
+  .heroContent {
+    bottom: 7rem;
+  }
+
+  .grid {
+    padding: 6rem 0 8rem;
+  }
+
+  .item {
+    flex-basis: calc((100% - 1.8rem) / 2);
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .heroContent {
+    bottom: 5.6rem;
+    width: calc(100% - 3.2rem);
+  }
+
+  .heroIntro {
+    font-size: 15px;
+  }
+
+  .grid {
+    padding: 4.8rem 0 6.4rem;
+  }
+
+  .cards {
+    gap: 1.2rem;
+  }
+
+  .item {
+    flex-basis: 100%;
+  }
+
+  .card {
+    aspect-ratio: 4 / 3.6;
+  }
+}

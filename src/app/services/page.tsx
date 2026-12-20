@@ -10,6 +10,13 @@ import { getMarket } from "@/lib/market";
 import { getBrand } from "@/lib/brand";
 import { servicesFor } from "@/lib/services";
 import { serviceDetailsFor } from "@/lib/serviceDetails";
+import { getDesign } from "@/lib/design";
+import RoseServicesHero from "@/designs/rose/RoseServicesPage/RoseServicesHero";
+import RoseServicesGrid from "@/designs/rose/RoseServicesPage/RoseServicesGrid";
+import RoseFaq from "@/designs/rose/RoseFaq/RoseFaq";
+import RoseBlog from "@/designs/rose/RoseBlog/RoseBlog";
+import RoseFinalCta from "@/designs/rose/RoseFinalCta/RoseFinalCta";
+import roseStyles from "@/designs/rose/RoseServicesPage/RoseServicesPage.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [brand, market] = await Promise.all([getBrand(), getMarket()]);
@@ -21,7 +28,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const [market, brand] = await Promise.all([getMarket(), getBrand()]);
+  const [market, brand, design] = await Promise.all([
+    getMarket(),
+    getBrand(),
+    getDesign(),
+  ]);
   const details = serviceDetailsFor(market);
   const services = servicesFor(market).map((s) => {
     const d = details.find((x) => x.slug === s.slug);
@@ -35,6 +46,31 @@ export default async function Page() {
       position: d?.heroPosition,
     };
   });
+
+  if (design === "rose") {
+    return (
+      <main>
+        <RoseServicesHero count={services.length} />
+        {/* Everything below scrolls up over the hero */}
+        <div className={roseStyles.over}>
+          <RoseServicesGrid
+            services={services.map((s) => ({
+              slug: s.slug,
+              title: s.title,
+              description: s.description,
+              badge: s.tags[0] ?? "",
+              image: s.image,
+              alt: s.alt,
+              position: s.position,
+            }))}
+          />
+          <RoseFaq />
+          <RoseBlog market={market} />
+          <RoseFinalCta />
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main>
