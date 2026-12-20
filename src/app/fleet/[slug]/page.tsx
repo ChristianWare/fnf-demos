@@ -10,6 +10,11 @@ import { getFleetRates, getFleetRatesBySlug } from "@/lib/booking/publicRates";
 import FleetDetail from "@/components/FleetDetailPage/FleetDetail";
 import FaqSection from "@/components/HomePage/FaqSection/FaqSection";
 import FinalCta from "@/components/HomePage/FinalCta/FinalCta";
+import { getDesign } from "@/lib/design";
+import RoseFleetDetail from "@/designs/rose/RoseFleetDetail/RoseFleetDetail";
+import RoseHowItWorks from "@/designs/rose/RoseHowItWorks/RoseHowItWorks";
+import RoseFaq from "@/designs/rose/RoseFaq/RoseFaq";
+import RoseFinalCta from "@/designs/rose/RoseFinalCta/RoseFinalCta";
 
 // Prices come from Admin → Vehicle Categories. Saving a category refreshes
 // these pages right away; this is the fallback refresh.
@@ -38,7 +43,11 @@ export async function generateMetadata({
 
 export default async function Page({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  const [market, brand] = await Promise.all([getMarket(), getBrand()]);
+  const [market, brand, design] = await Promise.all([
+    getMarket(),
+    getBrand(),
+    getDesign(),
+  ]);
   const v = fleetVehicleBySlug(slug, market);
   if (!v) notFound();
   const [rates, allRates] = await Promise.all([
@@ -49,6 +58,13 @@ export default async function Page({ params }: { params: Promise<Params> }) {
     rates && !rates.callForPricing && rates.hourlyRateCents
       ? rates.hourlyRateCents / 100
       : null;
+
+  const faqHeading = `Questions about the ${v.short}`;
+  const faqItems = v.faqs.map((f, i) => ({
+    id: i,
+    question: f.q,
+    answer: f.a,
+  }));
 
   const schema = [
     {
@@ -99,18 +115,36 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <FleetDetail
-        vehicle={v}
-        fleet={fleetFor(market)}
-        rates={rates}
-        allRates={allRates}
-        phone={brand.phone}
-      />
-      <FaqSection
-        heading={`Questions about the ${v.short}`}
-        items={v.faqs.map((f, i) => ({ id: i, question: f.q, answer: f.a }))}
-      />
-      <FinalCta />
+      {design === "rose" ? (
+        // Rosé: the same page in Rosé, then how it works, this vehicle's
+        // questions and the closing CTA
+        <>
+          <RoseFleetDetail
+            vehicle={v}
+            fleet={fleetFor(market)}
+            rates={rates}
+            allRates={allRates}
+            phone={brand.phone}
+          />
+          <RoseHowItWorks />
+          {faqItems.length > 0 && (
+            <RoseFaq items={faqItems} heading={faqHeading} />
+          )}
+          <RoseFinalCta />
+        </>
+      ) : (
+        <>
+          <FleetDetail
+            vehicle={v}
+            fleet={fleetFor(market)}
+            rates={rates}
+            allRates={allRates}
+            phone={brand.phone}
+          />
+          <FaqSection heading={faqHeading} items={faqItems} />
+          <FinalCta />
+        </>
+      )}
     </main>
   );
 }
