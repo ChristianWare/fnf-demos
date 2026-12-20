@@ -11,6 +11,16 @@ import HeroStage from "@/components/HomePage/HeroStage/HeroStage";
 import { getMarket, getPhotos } from "@/lib/market";
 import { getBrand, officeCity } from "@/lib/brand";
 import { getCompanySettings } from "../../../actions/admin/companySettings";
+import {
+  AIRPORT_FREE_WAIT_MINUTES,
+  BOOKING_LEAD_HOURS,
+} from "@/lib/booking/rules";
+import { getDesign } from "@/lib/design";
+import RoseAboutHero from "@/designs/rose/RoseAboutPage/RoseAboutHero";
+import RoseAboutStory from "@/designs/rose/RoseAboutPage/RoseAboutStory";
+import RoseAboutGallery from "@/designs/rose/RoseAboutPage/RoseAboutGallery";
+import RoseAboutDrivers from "@/designs/rose/RoseAboutPage/RoseAboutDrivers";
+import roseStyles from "@/designs/rose/RoseAboutPage/RoseAboutPage.module.css";
 import styles from "./page.module.css";
 
 // The operator's name and the market's city, so a demo's tab reads as the
@@ -28,13 +38,72 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const [market, brand, photos, settings] = await Promise.all([
+  const [market, brand, photos, settings, design] = await Promise.all([
     getMarket(),
     getBrand(),
     getPhotos(),
     getCompanySettings().catch(() => null),
+    getDesign(),
   ]);
   const basedIn = officeCity(settings?.officeCity, market);
+
+  if (design === "rose") {
+    return (
+      <main>
+        <RoseAboutHero market={market} brandName={brand.name} />
+        {/* Everything below scrolls up over the hero */}
+        <div className={roseStyles.over}>
+          <RoseAboutStory
+            parts={[
+              {
+                text: `${brand.name} is a locally owned chauffeured car service in ${market.city}.`,
+              },
+              {
+                photo: {
+                  src: "/images/other/aboutHeroii.jpg",
+                  alt: "A chauffeur driving a passenger",
+                },
+              },
+              { text: `We drive ${market.copy.aboutDrive},` },
+              {
+                photo: {
+                  src: "/img9.jpg",
+                  alt: "A chauffeur's hand on the steering wheel",
+                },
+              },
+              {
+                text: `with chauffeurs who know ${market.copy.chauffeursKnow}, and the price shown before you book.`,
+              },
+            ]}
+            // Numbers the site itself can stand behind, the same as the
+            // Classic About page: no made-up history.
+            numbers={[
+              {
+                value: String(AIRPORT_FREE_WAIT_MINUTES),
+                unit: "min",
+                label: "Free wait after your flight lands",
+              },
+              {
+                value: String(market.airports.length),
+                label: `${market.city} airports we drive to`,
+              },
+              {
+                value: `${market.areas.length}+`,
+                label: `Areas across ${market.region}`,
+              },
+              {
+                value: String(BOOKING_LEAD_HOURS),
+                unit: "hr",
+                label: "Book this far ahead, any time of day",
+              },
+            ]}
+          />
+          <RoseAboutGallery />
+          <RoseAboutDrivers brandName={brand.name} />
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className={styles.main}>
