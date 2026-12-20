@@ -190,7 +190,7 @@ export default async function BookPage({
   // colours, type and corners (RoseBook.module.css).
   if ((await getDesign()) === "rose") {
     return (
-      <DirtyFormProvider>
+      <DirtyFormProvider design='rose'>
         <main>
           <RoseBookIntro phone={phone} phoneTel={phoneTel} />
           <div className={`${roseBook.tokens} ${roseBook.wizard}`}>

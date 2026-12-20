@@ -1,0 +1,168 @@
+/* ================================
+   The leave-page dialog in Rosé (DirtyFormProvider design="rose", on the
+   Rosé booking page)
+   ================================ */
+
+/* The dialog box itself */
+.dialog.dialog {
+  width: min(56rem, calc(100vw - 3.2rem));
+  padding: 3.2rem;
+  border-radius: var(--rose-radius);
+  background-color: var(--rose-cream);
+  box-shadow: 0 3rem 8rem rgba(28, 10, 21, 0.3);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  font-family: var(--rose-sans);
+  color: var(--rose-ink);
+}
+
+.content span {
+  color: inherit;
+  letter-spacing: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--rose-serif);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--rose-plum-deep);
+}
+
+.text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  hyphens: none;
+  color: var(--rose-ink-soft);
+}
+
+.text strong {
+  font-weight: 700;
+  color: var(--rose-plum-deep);
+}
+
+.box {
+  padding: 1.6rem 1.8rem;
+  border-radius: var(--rose-radius-sm);
+  background-color: var(--rose-white);
+  border-left: 3px solid #8e2160;
+}
+
+.boxTitle {
+  margin: 0 0 0.8rem;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8e2160;
+}
+
+.list {
+  margin: 0;
+  padding-left: 1.8rem;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--rose-plum-deep);
+}
+
+.list li {
+  letter-spacing: normal;
+}
+
+.fields {
+  margin: 0.4rem 0 0;
+  padding-left: 1.8rem;
+  font-size: 14px;
+  color: var(--rose-ink-soft);
+  list-style: disc;
+}
+
+.scrollLink {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: #8e2160;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.scrollLink:hover {
+  color: var(--rose-plum);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.stay,
+.leave {
+  height: 4.8rem;
+  padding: 0 2.4rem;
+  border-radius: var(--rose-pill);
+  font-family: var(--rose-sans);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.stay {
+  border: 1px solid rgba(59, 15, 46, 0.25);
+  background-color: var(--rose-white);
+  color: var(--rose-plum-deep);
+}
+
+.stay:hover {
+  border-color: var(--rose-plum-deep);
+}
+
+.leave {
+  border: none;
+  background-color: #8e2160;
+  color: var(--rose-white);
+}
+
+.leave:hover {
+  background-color: var(--rose-plum);
+}
+
+.stay:focus-visible,
+.leave:focus-visible,
+.scrollLink:focus-visible {
+  outline: 2px solid var(--rose-plum);
+  outline-offset: 3px;
+}
+
+@media screen and (max-width: 568px) {
+  .dialog.dialog {
+    padding: 2.4rem 2rem;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .stay,
+  .leave {
+    width: 100%;
+  }
+}

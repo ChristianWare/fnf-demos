@@ -10,9 +10,16 @@ interface Props {
   isOpen: boolean;
   onClose: () => void;
   children: React.ReactNode;
+  /** Extra class on the dialog box (a design's own look). */
+  dialogClassName?: string;
 }
 
-export default function Modal({ isOpen, onClose, children }: Props) {
+export default function Modal({
+  isOpen,
+  onClose,
+  children,
+  dialogClassName = "",
+}: Props) {
   const scrollRef = useRef(0);
   const htmlPrev = useRef<string>("");
   const removeTouchBlockRef = useRef<() => void>(() => {});
@@ -74,7 +81,7 @@ export default function Modal({ isOpen, onClose, children }: Props) {
       <div
         id='app-modal-dialog'
         data-lenis-prevent
-        className={`${styles.dialog} ${isOpen ? styles.open : styles.closed}`}
+        className={`${styles.dialog} ${isOpen ? styles.open : styles.closed} ${dialogClassName}`}
         onClick={stop}
         role='dialog'
         aria-modal='true'

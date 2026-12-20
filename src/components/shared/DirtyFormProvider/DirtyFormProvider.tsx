@@ -13,6 +13,7 @@ import {
 import { useRouter } from "next/navigation";
 import Modal from "@/components/shared/Modal/Modal";
 import Button from "@/components/shared/Button/Button";
+import rose from "@/designs/rose/RoseBookPage/RoseLeaveModal.module.css";
 import styles from "./DirtyFormProvider.module.css";
 
 type DirtyFormContextType = {
@@ -54,8 +55,11 @@ export function useDirtyForm(
 
 export default function DirtyFormProvider({
   children,
+  design = "classic",
 }: {
   children: React.ReactNode;
+  /** "rose": the leave-page dialog in Rosé (the Rosé booking page). */
+  design?: "classic" | "rose";
 }) {
   const [dirtyMap, setDirtyMap] = useState<
     Record<
@@ -215,65 +219,129 @@ export default function DirtyFormProvider({
     <DirtyFormContext.Provider value={{ register, unregister }}>
       {children}
 
-      <Modal isOpen={showModal} onClose={handleStay}>
-        <div className={styles.modalContent}>
-          <div className='cardTitle h5'>
-            {customMessage ? "Leave without finishing?" : "Unsaved Changes"}
-          </div>
-
-          {customMessage ? (
-            <p className='paragraph'>{customMessage}</p>
-          ) : (
-            <p className='paragraph'>
-              You made changes but <strong>did not save</strong>. These will be
-              lost if you leave this page.
+      {design === "rose" ? (
+        <Modal
+          isOpen={showModal}
+          onClose={handleStay}
+          dialogClassName={rose.dialog}
+        >
+          <div className={rose.content}>
+            <p className={rose.title}>
+              {customMessage ? "Leave without finishing?" : "Unsaved changes"}
             </p>
-          )}
 
-          <div className={styles.warningBox}>
-            <strong>⚠️ Unsaved forms:</strong>
-            <ul className={styles.warningList}>
-              {dirtyForms.map(([id, entry]) => (
-                <li key={id}>
-                  {entry.scrollTo ? (
-                    <button
-                      type='button'
-                      className={styles.scrollLink}
-                      onClick={() => handleScrollTo(entry.scrollTo!)}
-                    >
-                      {formatFormName(id)} →
-                    </button>
-                  ) : (
-                    formatFormName(id)
-                  )}
-                  {entry.changedFields && entry.changedFields.length > 0 && (
-                    <ul className={styles.changedFieldsList}>
-                      {entry.changedFields.map((field) => (
-                        <li key={field}>{field}</li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
+            {customMessage ? (
+              <p className={rose.text}>{customMessage}</p>
+            ) : (
+              <p className={rose.text}>
+                You made changes but <strong>didn&apos;t save</strong>. They
+                will be lost if you leave this page.
+              </p>
+            )}
 
-          <div className={styles.modalActions}>
-            <Button
-              type='button'
-              text='Stay on Page'
-              btnType='grayReg'
-              onClick={handleStay}
-            />
-            <Button
-              type='button'
-              text='Discard & Leave'
-              btnType='redReg'
-              onClick={handleDiscardAndLeave}
-            />
+            <div className={rose.box}>
+              <p className={rose.boxTitle}>Not saved yet</p>
+              <ul className={rose.list}>
+                {dirtyForms.map(([id, entry]) => (
+                  <li key={id}>
+                    {entry.scrollTo ? (
+                      <button
+                        type='button'
+                        className={rose.scrollLink}
+                        onClick={() => handleScrollTo(entry.scrollTo!)}
+                      >
+                        {formatFormName(id)} →
+                      </button>
+                    ) : (
+                      formatFormName(id)
+                    )}
+                    {entry.changedFields && entry.changedFields.length > 0 && (
+                      <ul className={rose.fields}>
+                        {entry.changedFields.map((field) => (
+                          <li key={field}>{field}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className={rose.actions}>
+              <button type='button' className={rose.stay} onClick={handleStay}>
+                Stay on page
+              </button>
+              <button
+                type='button'
+                className={rose.leave}
+                onClick={handleDiscardAndLeave}
+              >
+                Discard and leave
+              </button>
+            </div>
           </div>
-        </div>
-      </Modal>
+        </Modal>
+      ) : (
+        <Modal isOpen={showModal} onClose={handleStay}>
+          <div className={styles.modalContent}>
+            <div className='cardTitle h5'>
+              {customMessage ? "Leave without finishing?" : "Unsaved Changes"}
+            </div>
+
+            {customMessage ? (
+              <p className='paragraph'>{customMessage}</p>
+            ) : (
+              <p className='paragraph'>
+                You made changes but <strong>did not save</strong>. These will
+                be lost if you leave this page.
+              </p>
+            )}
+
+            <div className={styles.warningBox}>
+              <strong>⚠️ Unsaved forms:</strong>
+              <ul className={styles.warningList}>
+                {dirtyForms.map(([id, entry]) => (
+                  <li key={id}>
+                    {entry.scrollTo ? (
+                      <button
+                        type='button'
+                        className={styles.scrollLink}
+                        onClick={() => handleScrollTo(entry.scrollTo!)}
+                      >
+                        {formatFormName(id)} →
+                      </button>
+                    ) : (
+                      formatFormName(id)
+                    )}
+                    {entry.changedFields && entry.changedFields.length > 0 && (
+                      <ul className={styles.changedFieldsList}>
+                        {entry.changedFields.map((field) => (
+                          <li key={field}>{field}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className={styles.modalActions}>
+              <Button
+                type='button'
+                text='Stay on Page'
+                btnType='grayReg'
+                onClick={handleStay}
+              />
+              <Button
+                type='button'
+                text='Discard & Leave'
+                btnType='redReg'
+                onClick={handleDiscardAndLeave}
+              />
+            </div>
+          </div>
+        </Modal>
+      )}
     </DirtyFormContext.Provider>
   );
 }
