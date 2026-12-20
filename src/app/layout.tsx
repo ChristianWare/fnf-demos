@@ -90,7 +90,18 @@ const SofiaSansBold = localFont({
 // Sans for everything else. Not preloaded, so Classic pages never fetch
 // them.
 const InstrumentSerif = localFont({
-  src: "../../public/fonts/InstrumentSerif-Regular.ttf",
+  src: [
+    {
+      path: "../../public/fonts/InstrumentSerif-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/InstrumentSerif-Italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
   variable: "--InstrumentSerif",
   display: "swap",
   preload: false,

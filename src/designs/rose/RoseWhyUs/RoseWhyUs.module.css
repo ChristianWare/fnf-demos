@@ -1,0 +1,261 @@
+/* ================================
+   Rosé home "Why choose us"
+   A video on the left, a dark panel on the right that goes through the
+   reasons on its own. Stacked at 768px and below.
+   ================================ */
+
+.section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 64rem;
+  background-color: var(--rose-wine);
+  font-family: var(--rose-sans);
+  color: var(--rose-white);
+}
+
+/* ── Video ── */
+.media {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--rose-plum-deep);
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pause {
+  position: absolute;
+  right: 2rem;
+  bottom: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 0.8rem;
+  background-color: var(--rose-white);
+  color: var(--rose-plum-deep);
+  cursor: pointer;
+}
+
+.pause svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.pause .fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.pause:focus-visible {
+  outline: 2px solid var(--rose-pink);
+  outline-offset: 3px;
+}
+
+/* ── Panel ── */
+.panel {
+  display: flex;
+  padding: 2.4rem;
+}
+
+.frame {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6.4rem 3.2rem;
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+  border-radius: 0.4rem;
+  text-align: center;
+}
+
+/* Size from the h2 rule in rose.css */
+.heading {
+  margin: 2.4rem 0 0;
+  color: var(--rose-white);
+}
+
+.reason {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 42rem;
+  margin-top: 4.8rem;
+  animation: fadeIn 0.5s ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A square turned on its corner, its photo turned back upright */
+.diamond {
+  position: relative;
+  width: 10rem;
+  height: 10rem;
+  margin: 2rem 0;
+  border: 3px solid #8e2160;
+  border-radius: 2.2rem;
+  overflow: hidden;
+  transform: rotate(45deg);
+}
+
+.diamondInner {
+  position: absolute;
+  inset: -21%;
+  transform: rotate(-45deg);
+}
+
+.diamondImage {
+  object-fit: cover;
+}
+
+.title {
+  margin: 3.2rem 0 0;
+  font-family: var(--rose-serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--rose-white);
+}
+
+.text {
+  margin: 1.2rem 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
+  hyphens: none;
+}
+
+/* ── Bars: one per reason; the current one fills while it shows ── */
+.bars {
+  display: flex;
+  gap: 1.2rem;
+  margin-top: 4rem;
+}
+
+.bar {
+  position: relative;
+  width: 8.4rem;
+  height: 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* A taller tap area than the thin bar */
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: -1.2rem 0;
+}
+
+.done {
+  background-color: var(--rose-white);
+}
+
+.fillBar {
+  position: absolute;
+  inset: 0;
+  background-color: var(--rose-white);
+  transform-origin: left center;
+  animation: fill var(--step) linear both;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.bar:focus-visible {
+  outline: 2px solid var(--rose-pink);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reason {
+    animation: none;
+  }
+}
+
+/* ── 968px and smaller ── */
+@media screen and (max-width: 968px) {
+  .frame {
+    padding: 5.6rem 2.4rem;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .bar {
+    width: 6.4rem;
+  }
+}
+
+/* ── 768px and smaller: the video on top ── */
+@media screen and (max-width: 768px) {
+  .section {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .panel {
+    padding: 2.4rem 2rem;
+  }
+}
+
+/* ── 568px and smaller ── */
+@media screen and (max-width: 568px) {
+  .media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .frame {
+    padding: 4.8rem 1.6rem;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .bars {
+    gap: 0.8rem;
+  }
+
+  .bar {
+    width: 5.6rem;
+  }
+}

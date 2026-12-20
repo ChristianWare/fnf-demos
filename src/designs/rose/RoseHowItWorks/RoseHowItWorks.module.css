@@ -175,20 +175,7 @@
 .track {
   display: flex;
   width: max-content;
-  animation: slide 48s linear infinite;
-}
-
-.reverse {
-  animation-direction: reverse;
-}
-
-@keyframes slide {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+  will-change: transform;
 }
 
 .item {
@@ -225,10 +212,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .track {
-    animation: none;
-  }
-
   .image {
     transition: none;
   }

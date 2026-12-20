@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import LayoutWrapper from "@/components/shared/LayoutWrapper";
 import RosePill from "../RosePill/RosePill";
@@ -42,7 +42,8 @@ const STEPS = [
 ] as const;
 
 /** The three tilted strips under the steps: words and small round photos,
- *  scrolling sideways (the middle one the other way). */
+ *  sliding sideways (the middle one the other way). They slide one way
+ *  while the page scrolls down and turn round when it scrolls up. */
 const STRIPS = [
   {
     tone: "sky",
@@ -111,8 +112,85 @@ function CornerPlane({ className }: { className: string }) {
  * big serif words beside a tall rounded photo, then three tilted strips
  * of words and photos that scroll on their own.
  */
+/** Seconds for a strip to slide one full set of its words. */
+const LOOP_SECONDS = 48;
+/** Which way each strip slides while the page scrolls down: 1 = left. */
+const STRIP_WAY = [1, -1, 1];
+
 export default function RoseHowItWorks() {
   const [active, setActive] = useState(0);
+  const stripsRef = useRef<HTMLDivElement>(null);
+  const trackRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  // The strips slide on a clock, and the last scroll's direction decides
+  // which way: down keeps them as they are, up turns every strip round.
+  // Only while they're on screen, and not at all for "reduce motion".
+  useEffect(() => {
+    const box = stripsRef.current;
+    const tracks = trackRefs.current;
+    if (!box || tracks.some((t) => !t)) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let way = 1;
+    let lastY = window.scrollY;
+    let onScreen = false;
+    let frame = 0;
+    let last = 0;
+    const offsets = tracks.map(() => 0);
+    // Half a track is one full set of words (the track holds two).
+    let halves = tracks.map((t) => t!.scrollWidth / 2);
+
+    const tick = (now: number) => {
+      const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
+      last = now;
+      tracks.forEach((t, i) => {
+        const half = halves[i];
+        if (!half) return;
+        const speed = half / LOOP_SECONDS;
+        let o = offsets[i] + speed * dt * way * STRIP_WAY[i];
+        o = ((o % half) + half) % half;
+        offsets[i] = o;
+        t!.style.transform = `translate3d(${-o}px, 0, 0)`;
+      });
+      frame = requestAnimationFrame(tick);
+    };
+    const start = () => {
+      if (frame || reduced.matches || !onScreen) return;
+      last = 0;
+      frame = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    };
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > lastY) way = 1;
+      else if (y < lastY) way = -1;
+      lastY = y;
+    };
+    const onResize = () => {
+      halves = tracks.map((t) => t!.scrollWidth / 2);
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (onScreen) start();
+      else stop();
+    });
+    io.observe(box);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+    const onMotion = () => (reduced.matches ? stop() : start());
+    reduced.addEventListener("change", onMotion);
+    return () => {
+      stop();
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      reduced.removeEventListener("change", onMotion);
+    };
+  }, []);
 
   return (
     <section className={styles.section} aria-labelledby='rose-how-heading'>
@@ -164,14 +242,19 @@ export default function RoseHowItWorks() {
         </div>
       </LayoutWrapper>
 
-      <div className={styles.strips} aria-hidden='true'>
+      <div ref={stripsRef} className={styles.strips} aria-hidden='true'>
         {STRIPS.map((strip, n) => (
           <div
             key={strip.tone}
             className={`${styles.strip} ${styles[strip.tone]}`}
           >
-            <div className={`${styles.track} ${n === 1 ? styles.reverse : ""}`}>
-              {/* Four copies: the track slides by half, so it loops */}
+            <div
+              ref={(el) => {
+                trackRefs.current[n] = el;
+              }}
+              className={styles.track}
+            >
+              {/* Four copies: half the track is one full set, so it loops */}
               {[0, 1, 2, 3].map((copy) =>
                 strip.items.map((item) => (
                   <span key={`${copy}-${item.word}`} className={styles.item}>

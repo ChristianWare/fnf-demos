@@ -26,6 +26,8 @@ import RoseHero from "@/designs/rose/RoseHero/RoseHero";
 import RoseAboutIntro from "@/designs/rose/RoseAboutIntro/RoseAboutIntro";
 import RoseServices from "@/designs/rose/RoseServices/RoseServices";
 import RoseHowItWorks from "@/designs/rose/RoseHowItWorks/RoseHowItWorks";
+import RoseFleet from "@/designs/rose/RoseFleet/RoseFleet";
+import RoseWhyUs from "@/designs/rose/RoseWhyUs/RoseWhyUs";
 import { getDesign } from "@/lib/design";
 import styles from "./page.module.css";
 
@@ -113,9 +115,16 @@ export default async function Page() {
         )}
         {design === "rose" ? <RoseHowItWorks /> : <HowItWorks />}
         <AreasWeServe market={market} />
-        <FleetTeaser vehicles={teaser} />
+        {design === "rose" ? (
+          <>
+            <RoseFleet market={market} />
+            <RoseWhyUs />
+          </>
+        ) : (
+          <FleetTeaser vehicles={teaser} />
+        )}
         <AirportsSection />
-        <WhyChooseUs />
+        {design !== "rose" && <WhyChooseUs />}
         <Testimonials />
         <Promises />
         <FaqSection />
