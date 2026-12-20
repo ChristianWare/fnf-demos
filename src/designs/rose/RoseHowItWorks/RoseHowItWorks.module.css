@@ -1,0 +1,352 @@
+/* ================================
+   Rosé home "How it works"
+   Dark wine section: the steps beside a tall rounded photo, then three
+   tilted strips that scroll on their own.
+   ================================ */
+
+.section {
+  position: relative;
+  padding: 12rem 0 0;
+  background-color: var(--rose-wine);
+  font-family: var(--rose-sans);
+  color: var(--rose-white);
+  overflow: hidden;
+}
+
+/* ── Line drawings in the top corners ── */
+.corner {
+  position: absolute;
+  top: 8rem;
+  width: 120px;
+  height: auto;
+  fill: none;
+  stroke: #4d1b3e;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.cornerLeft {
+  left: 4%;
+}
+
+.cornerRight {
+  right: 4%;
+}
+
+/* ── Pill and heading ── */
+.top {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Size from the h2 rule in rose.css */
+.heading {
+  margin: 2.4rem 0 0;
+  color: var(--rose-white);
+}
+
+/* ── Photo and steps ── */
+.body {
+  display: grid;
+  grid-template-columns: 405px minmax(0, 505px);
+  justify-content: center;
+  align-items: center;
+  gap: 5rem;
+  margin-top: 6.4rem;
+}
+
+.photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--rose-pill);
+  overflow: hidden;
+  background-color: var(--rose-plum-deep);
+}
+
+.image {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.shown {
+  opacity: 1;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.step {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.word {
+  margin: 0;
+  font-family: var(--rose-serif);
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+
+.stepButton {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  width: 100%;
+  padding: 1.6rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stepButton:hover,
+.on {
+  color: var(--rose-white);
+}
+
+.stepButton:focus-visible {
+  outline: 2px solid var(--rose-pink);
+  outline-offset: 4px;
+}
+
+.number {
+  flex: none;
+  width: 2.4rem;
+  font-family: var(--rose-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--rose-white);
+}
+
+/* ── The tilted strips ── */
+.strips {
+  position: relative;
+  margin-top: 10rem;
+  padding: 3rem 0 7rem;
+}
+
+.strip {
+  position: relative;
+  width: 120%;
+  margin-left: -10%;
+  padding: 1.4rem 0;
+  overflow: hidden;
+}
+
+.sky {
+  background-color: #bfe3e6;
+  transform: rotate(-4deg);
+}
+
+.lilac {
+  margin-top: -2.6rem;
+  background-color: #d0cdfd;
+  transform: rotate(3deg);
+}
+
+.coral {
+  margin-top: -1.6rem;
+  background-color: #e17876;
+  transform: rotate(-2.5deg);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 48s linear infinite;
+}
+
+.reverse {
+  animation-direction: reverse;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.8rem;
+  padding-right: 2.8rem;
+}
+
+.itemWord {
+  font-family: var(--rose-serif);
+  font-size: 60px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #1a1016;
+}
+
+.badge {
+  position: relative;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.badgeImage {
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+
+  .image {
+    transition: none;
+  }
+}
+
+/* ── 1268px and smaller ── */
+@media screen and (max-width: 1268px) {
+  .body {
+    grid-template-columns: 330px minmax(0, 460px);
+    gap: 4rem;
+  }
+
+  .word {
+    font-size: 44px;
+  }
+
+  .corner {
+    width: 100px;
+  }
+}
+
+/* ── 968px and smaller: the photo above the steps ── */
+@media screen and (max-width: 968px) {
+  .section {
+    padding-top: 10rem;
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4.8rem;
+  }
+
+  .photo {
+    width: 416px;
+    max-width: 100%;
+    justify-self: center;
+  }
+
+  .word {
+    font-size: 40px;
+  }
+
+  .corner {
+    top: 7rem;
+    width: 84px;
+  }
+
+  .strips {
+    margin-top: 8rem;
+  }
+
+  .itemWord {
+    font-size: 52px;
+  }
+
+  .badge {
+    width: 62px;
+    height: 62px;
+  }
+}
+
+/* ── 768px and smaller ── */
+@media screen and (max-width: 768px) {
+  .itemWord {
+    font-size: 44px;
+  }
+
+  .badge {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+/* ── 568px and smaller ── */
+@media screen and (max-width: 568px) {
+  .section {
+    padding-top: 8rem;
+  }
+
+  .corner {
+    top: 2.4rem;
+    width: 64px;
+  }
+
+  .cornerLeft {
+    left: 3%;
+  }
+
+  .cornerRight {
+    right: 3%;
+  }
+
+  .word {
+    font-size: 34px;
+  }
+
+  .stepButton {
+    gap: 2.4rem;
+    padding: 1.4rem 0;
+  }
+
+  .strips {
+    margin-top: 6rem;
+    padding-bottom: 5rem;
+  }
+
+  .itemWord {
+    font-size: 38px;
+  }
+
+  .badge {
+    width: 46px;
+    height: 46px;
+    border-width: 2px;
+  }
+
+  .item {
+    gap: 2rem;
+    padding-right: 2rem;
+  }
+}

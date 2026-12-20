@@ -20,10 +20,10 @@ export type ServiceSlide = {
  *  (in card widths), how far it turns, and its size. */
 const PLACES: Record<number, { x: number; turn: number; scale: number }> = {
   0: { x: 0, turn: 0, scale: 1 },
-  1: { x: 1.06, turn: 14, scale: 0.97 },
-  2: { x: 1.82, turn: 22, scale: 0.9 },
+  1: { x: 1.04, turn: 16, scale: 0.97 },
+  2: { x: 1.66, turn: 26, scale: 0.88 },
 };
-const HIDDEN = { x: 2.5, turn: 28, scale: 0.85 };
+const HIDDEN = { x: 2.3, turn: 30, scale: 0.84 };
 
 /** Distance from the active card, going the short way round. */
 function offset(i: number, active: number, n: number) {

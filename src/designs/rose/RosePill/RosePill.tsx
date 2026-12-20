@@ -19,17 +19,22 @@ function Flower() {
   );
 }
 
-/** The Rosé section label: "About us", "Services"… in a white pill with a
- *  flower on each side. Spacing around it is the section's to set. */
+/** The Rosé section label: "About us", "Services"… in a pill with a flower
+ *  on each side: white, or see-through with white words on a dark section.
+ *  Spacing around it is the section's to set. */
 export default function RosePill({
   text,
+  tone = "light",
   className = "",
 }: {
   text: string;
+  tone?: "light" | "dark";
   className?: string;
 }) {
   return (
-    <p className={`${styles.pill} ${className}`}>
+    <p
+      className={`${styles.pill} ${tone === "dark" ? styles.dark : ""} ${className}`}
+    >
       <Flower />
       <span>{text}</span>
       <Flower />

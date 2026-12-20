@@ -25,6 +25,7 @@ import AreasWeServe from "@/components/AboutPage/AreasWeServe/AreasWeServe";
 import RoseHero from "@/designs/rose/RoseHero/RoseHero";
 import RoseAboutIntro from "@/designs/rose/RoseAboutIntro/RoseAboutIntro";
 import RoseServices from "@/designs/rose/RoseServices/RoseServices";
+import RoseHowItWorks from "@/designs/rose/RoseHowItWorks/RoseHowItWorks";
 import { getDesign } from "@/lib/design";
 import styles from "./page.module.css";
 
@@ -110,7 +111,7 @@ export default async function Page() {
         ) : (
           <ServicesSection market={market} brandName={brand.name} />
         )}
-        <HowItWorks />
+        {design === "rose" ? <RoseHowItWorks /> : <HowItWorks />}
         <AreasWeServe market={market} />
         <FleetTeaser vehicles={teaser} />
         <AirportsSection />
