@@ -310,7 +310,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.8rem;
-  max-width: 960px;
+  max-width: 1250px;
   margin: 6.4rem auto 0;
   padding: 0;
   list-style: none;
@@ -334,6 +334,8 @@
 .driverImage {
   object-fit: cover;
   object-position: 50% 20%;
+  border-bottom-right-radius: 10px;
+  border-bottom-left-radius: 10px;
 }
 
 .driverCard {
