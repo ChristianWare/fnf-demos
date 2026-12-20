@@ -37,7 +37,7 @@
 .viewport {
   --pad: 3rem;
   position: relative;
-  width: min(100%, calc(var(--w) * 4.6));
+  width: min(100%, calc(var(--w) * 4.8));
   /* Room above and below for the turned cards' near edges, which the
      fade would cut off; the negative margin keeps the spacing as it was */
   margin: calc(var(--pad) * -1) auto;

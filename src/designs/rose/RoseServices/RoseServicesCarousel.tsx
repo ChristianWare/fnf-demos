@@ -16,16 +16,15 @@ export type ServiceSlide = {
   position?: string;
 };
 
-/** Each step out from the middle card turns a card a little more, outer
- *  edge toward you, so the row bends round like a curved wall. The turn
- *  makes the outer cards look wider, so they sit a little closer in to
- *  keep the gaps even. Distances in card widths. */
+/** Each step out from the middle card turns a card a little more, its
+ *  inner edge toward you, so the side cards face in toward the middle.
+ *  Distances in card widths, set so the gaps look even. */
 const STEP_DEG = 12;
-const OVER = [0, 1.04, 1.92, 2.8];
+const OVER = [0, 1.08, 2.24, 3.1];
 
 const place = (d: number) => ({
   x: Math.sign(d) * OVER[Math.min(Math.abs(d), OVER.length - 1)],
-  turn: d * STEP_DEG,
+  turn: -d * STEP_DEG,
 });
 
 /** Distance from the active card, going the short way round. */
