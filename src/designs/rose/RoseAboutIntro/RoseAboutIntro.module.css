@@ -23,36 +23,8 @@
   text-align: center;
 }
 
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  margin: 0 0 2.4rem;
-  padding: 0.6rem 0.8rem;
-  border: 1px solid rgba(59, 15, 46, 0.18);
-  border-radius: var(--rose-pill);
-  background-color: var(--rose-white);
-  font-family: var(--rose-sans);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--rose-plum-deep);
-}
-
-.flower {
-  width: 14px;
-  height: 14px;
-  fill: #8e2160;
-}
-
-.flowerMiddle {
-  fill: var(--rose-pink);
-}
-
 .heading {
-  margin: 0;
+  margin: 2.4rem 0 0;
   font-family: var(--rose-serif);
   font-size: 48px;
   font-weight: 400;

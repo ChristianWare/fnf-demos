@@ -1,0 +1,27 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgba(59, 15, 46, 0.18);
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-white);
+  font-family: var(--rose-sans);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rose-plum-deep);
+}
+
+.flower {
+  width: 14px;
+  height: 14px;
+  fill: #8e2160;
+}
+
+.middle {
+  fill: var(--rose-pink);
+}

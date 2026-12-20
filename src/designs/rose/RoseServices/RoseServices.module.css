@@ -1,0 +1,254 @@
+/* ================================
+   Rosé home services: a 3D carousel of tall photo cards
+   RoseServicesCarousel.tsx sets each card's --x (in card widths), --turn
+   and --scale for its distance from the middle card.
+   ================================ */
+
+.section {
+  position: relative;
+  padding: 12rem 0;
+  background-color: var(--rose-white);
+  font-family: var(--rose-sans);
+  color: var(--rose-ink);
+  overflow: hidden;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Size from the h2 rule in rose.css */
+.heading {
+  margin: 2.4rem 0 0;
+}
+
+/* ── The carousel ── */
+.carousel {
+  --w: 272px;
+  --ratio: 17 / 25;
+  margin-top: 6.4rem;
+}
+
+.viewport {
+  position: relative;
+  width: min(100%, calc(var(--w) * 4.2));
+  margin: 0 auto;
+  perspective: 1400px;
+  touch-action: pan-y;
+  user-select: none;
+  /* The outer cards fade into the page at both edges */
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 14%,
+    #000 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 14%,
+    #000 86%,
+    transparent 100%
+  );
+}
+
+.sizer {
+  width: var(--w);
+  aspect-ratio: var(--ratio);
+  margin: 0 auto;
+  visibility: hidden;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--w);
+  aspect-ratio: var(--ratio);
+  margin-left: calc(var(--w) / -2);
+  border-radius: var(--rose-radius-sm);
+  overflow: hidden;
+  background-color: var(--rose-cream-deep);
+  transform: translateX(calc(var(--w) * var(--x))) rotateY(var(--turn))
+    scale(var(--scale));
+  transition:
+    transform 0.6s cubic-bezier(0.22, 0.7, 0.2, 1),
+    opacity 0.6s ease;
+  color: var(--rose-white);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.slide:focus-visible {
+  outline: 2px solid var(--rose-plum);
+  outline-offset: 3px;
+}
+
+.image {
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 12, 18, 0) 45%,
+    rgba(20, 12, 18, 0.8) 100%
+  );
+}
+
+.text {
+  position: absolute;
+  left: 1.6rem;
+  right: 1.6rem;
+  bottom: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--rose-white);
+}
+
+.line {
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* For screen readers: which service is in the middle */
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── Arrows and dots ── */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: 4rem;
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--rose-pink);
+  color: var(--rose-plum);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.arrow:hover {
+  background-color: var(--rose-pink-deep);
+}
+
+.arrow:focus-visible,
+.dot:focus-visible {
+  outline: 2px solid var(--rose-plum);
+  outline-offset: 2px;
+}
+
+.arrow svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--rose-pink-deep);
+  cursor: pointer;
+  transition:
+    width 0.3s ease,
+    height 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.dotOn {
+  width: 12px;
+  height: 12px;
+  background-color: #8e2160;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transition: none;
+  }
+}
+
+/* ── 968px and smaller ── */
+@media screen and (max-width: 968px) {
+  .section {
+    padding: 10rem 0;
+  }
+
+  .carousel {
+    --w: 240px;
+    margin-top: 5.6rem;
+  }
+}
+
+/* ── 568px and smaller: smaller cards, a bit shorter ── */
+@media screen and (max-width: 568px) {
+  .section {
+    padding: 8rem 0;
+  }
+
+  .carousel {
+    --w: 210px;
+    --ratio: 21 / 28;
+    margin-top: 4rem;
+  }
+
+  .viewport {
+    width: 100%;
+  }
+
+  .controls {
+    margin-top: 3.2rem;
+  }
+
+  .arrow {
+    width: 44px;
+    height: 44px;
+  }
+}

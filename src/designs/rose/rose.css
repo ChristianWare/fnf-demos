@@ -81,3 +81,37 @@
     font-size: 52px;
   }
 }
+
+/* ── h2: the size of the big numbers in the home about intro ──
+   72px, then 52px at 968px, 44px at 768px and 38px at 568px. A section
+   with its own heading size sets it in its CSS module. */
+:where([data-design="rose"]) h2,
+:where([data-design="rose"]) .h2 {
+  font-family: var(--rose-serif);
+  font-size: 72px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--rose-plum-deep);
+}
+
+@media screen and (max-width: 968px) {
+  :where([data-design="rose"]) h2,
+  :where([data-design="rose"]) .h2 {
+    font-size: 52px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  :where([data-design="rose"]) h2,
+  :where([data-design="rose"]) .h2 {
+    font-size: 44px;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  :where([data-design="rose"]) h2,
+  :where([data-design="rose"]) .h2 {
+    font-size: 38px;
+  }
+}

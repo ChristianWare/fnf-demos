@@ -3,6 +3,7 @@ import Link from "next/link";
 import LayoutWrapper from "@/components/shared/LayoutWrapper";
 import { AIRPORT_FREE_WAIT_MINUTES } from "@/lib/booking/rules";
 import type { Market, Photo } from "@/markets";
+import RosePill from "../RosePill/RosePill";
 import styles from "./RoseAboutIntro.module.css";
 
 type IconName = "clock" | "plane" | "pin" | "calendar" | "hourglass" | "map";
@@ -39,25 +40,6 @@ function Icon({ name, className }: { name: IconName; className: string }) {
       {PATHS[name].map((d) => (
         <path key={d} d={d} vectorEffect='non-scaling-stroke' />
       ))}
-    </svg>
-  );
-}
-
-/** The small flower on each side of the "About us" pill. */
-function Flower() {
-  return (
-    <svg viewBox='0 0 24 24' className={styles.flower} aria-hidden='true'>
-      {[0, 45, 90, 135, 180, 225, 270, 315].map((r) => (
-        <ellipse
-          key={r}
-          cx='12'
-          cy='6'
-          rx='2.6'
-          ry='4.2'
-          transform={`rotate(${r} 12 12)`}
-        />
-      ))}
-      <circle cx='12' cy='12' r='2.4' className={styles.flowerMiddle} />
     </svg>
   );
 }
@@ -126,11 +108,7 @@ export default function RoseAboutIntro({
     <section className={styles.section} aria-labelledby='rose-about-heading'>
       <LayoutWrapper>
         <div className={styles.top}>
-          <p className={styles.pill}>
-            <Flower />
-            <span>About us</span>
-            <Flower />
-          </p>
+          <RosePill text='About us' />
           <h2 id='rose-about-heading' className={styles.heading}>
             A locally owned black car service in {market.city}. Book at any
             hour, we track your flight, and you pay the price you saw when you

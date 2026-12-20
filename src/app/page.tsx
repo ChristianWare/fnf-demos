@@ -24,6 +24,7 @@ import FinalCta from "@/components/HomePage/FinalCta/FinalCta";
 import AreasWeServe from "@/components/AboutPage/AreasWeServe/AreasWeServe";
 import RoseHero from "@/designs/rose/RoseHero/RoseHero";
 import RoseAboutIntro from "@/designs/rose/RoseAboutIntro/RoseAboutIntro";
+import RoseServices from "@/designs/rose/RoseServices/RoseServices";
 import { getDesign } from "@/lib/design";
 import styles from "./page.module.css";
 
@@ -104,7 +105,11 @@ export default async function Page() {
         ) : (
           <AboutIntro photo={photos.home} />
         )}
-        <ServicesSection market={market} brandName={brand.name} />
+        {design === "rose" ? (
+          <RoseServices market={market} />
+        ) : (
+          <ServicesSection market={market} brandName={brand.name} />
+        )}
         <HowItWorks />
         <AreasWeServe market={market} />
         <FleetTeaser vehicles={teaser} />
