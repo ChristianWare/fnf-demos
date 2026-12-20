@@ -152,7 +152,10 @@
   font-family: var(--SofiaSansRegular);
 }
 
+/* The day's own colour (the page's span colour would hide it on the
+   selected day). */
 .num {
+  color: inherit;
   font-family: var(--SofiaSansExtraCondensedBold);
   font-size: 2.5rem;
   line-height: 1;

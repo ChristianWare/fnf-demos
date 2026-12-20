@@ -16,6 +16,20 @@ import { PlacesAutocomplete } from "@/lib/placesAutocomplete";
 
 type LatLng = { lat: number; lng: number };
 
+/** Rosé uses Google's own pins (lettered) and a plain blue route line;
+ *  Classic keeps the brand-coloured ones. */
+const plainMap = () =>
+  typeof document !== "undefined" &&
+  document.documentElement.dataset.design === "rose";
+
+/** Google's default route blue. */
+const PLAIN_ROUTE = {
+  strokeColor: "#4285F4",
+  strokeOpacity: 0.9,
+  strokeWeight: 5,
+  zIndex: 2,
+};
+
 export type RoutePickerPlace = {
   address: string;
   placeId: string;
@@ -286,6 +300,7 @@ export default function RoutePicker({
 
     const map = mapInstance.current;
     const colors = readBrandColors();
+    const plain = plainMap();
 
     // Pickup marker: the accent, with an A
     if (pickup) {
@@ -294,8 +309,9 @@ export default function RoutePicker({
       pickupMarker.current.setPosition(pickup.location);
       pickupMarker.current.setTitle(`Pickup: ${pickup.address}`);
       pickupMarker.current.setIcon(
-        brandMarkerIcon(google, "pickup", "A", colors),
+        plain ? null : brandMarkerIcon(google, "pickup", "A", colors),
       );
+      pickupMarker.current.setLabel(plain ? "A" : null);
     } else if (pickupMarker.current) {
       pickupMarker.current.setMap(null);
       pickupMarker.current = null;
@@ -308,8 +324,9 @@ export default function RoutePicker({
       dropoffMarker.current.setPosition(dropoff.location);
       dropoffMarker.current.setTitle(`Drop-off: ${dropoff.address}`);
       dropoffMarker.current.setIcon(
-        brandMarkerIcon(google, "dropoff", "B", colors),
+        plain ? null : brandMarkerIcon(google, "dropoff", "B", colors),
       );
+      dropoffMarker.current.setLabel(plain ? "B" : null);
     } else if (dropoffMarker.current) {
       dropoffMarker.current.setMap(null);
       dropoffMarker.current = null;
@@ -325,7 +342,16 @@ export default function RoutePicker({
         const marker = new google.maps.Marker({
           map,
           position: stop.location,
-          icon: brandMarkerIcon(google, "stop", String(index + 1), colors),
+          ...(plain
+            ? { label: String(index + 1) }
+            : {
+                icon: brandMarkerIcon(
+                  google,
+                  "stop",
+                  String(index + 1),
+                  colors,
+                ),
+              }),
           title: `Stop ${index + 1}: ${stop.address}`,
           zIndex: 20,
         });
@@ -434,20 +460,28 @@ export default function RoutePicker({
           if (geom?.decodePath) {
             const path = geom.decodePath(data.encodedPolyline);
 
-            // A midnight line over a soft accent edge.
-            const [edge, line] = brandRouteLines(readBrandColors());
-            routeEdge.current = new google.maps.Polyline({
-              path,
-              geodesic: true,
-              ...edge,
-            });
-            routePolyline.current = new google.maps.Polyline({
-              path,
-              geodesic: true,
-              ...line,
-            });
-
-            routeEdge.current.setMap(mapInstance.current);
+            if (plainMap()) {
+              // Rosé: one plain blue line.
+              routePolyline.current = new google.maps.Polyline({
+                path,
+                geodesic: true,
+                ...PLAIN_ROUTE,
+              });
+            } else {
+              // A midnight line over a soft accent edge.
+              const [edge, line] = brandRouteLines(readBrandColors());
+              routeEdge.current = new google.maps.Polyline({
+                path,
+                geodesic: true,
+                ...edge,
+              });
+              routePolyline.current = new google.maps.Polyline({
+                path,
+                geodesic: true,
+                ...line,
+              });
+              routeEdge.current.setMap(mapInstance.current);
+            }
             routePolyline.current.setMap(mapInstance.current);
 
             const bounds = new google.maps.LatLngBounds();
