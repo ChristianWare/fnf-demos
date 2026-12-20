@@ -6,7 +6,7 @@
 
 .section {
   position: relative;
-  padding: 12rem 0 0;
+  padding: 7rem 0 0;
   background-color: var(--rose-cream);
   font-family: var(--rose-sans);
   color: var(--rose-ink);
@@ -25,6 +25,7 @@
 /* Size from the h2 rule in rose.css */
 .heading {
   margin: 2.4rem 0 0;
+  max-width: 500px;
 }
 
 /* ── Filters ── */

@@ -201,7 +201,7 @@ export default function RoseHowItWorks() {
         <div className={styles.top}>
           <RosePill text='How it works' tone='dark' />
           <h2 id='rose-how-heading' className={styles.heading}>
-            Five steps to your ride
+            Five Steps to Your Ride
           </h2>
         </div>
 

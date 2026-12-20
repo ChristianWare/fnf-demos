@@ -37,7 +37,7 @@ export default function RoseServices({ market }: { market: Market }) {
         <div className={styles.top}>
           <RosePill text='Services' />
           <h2 id='rose-services-heading' className={styles.heading}>
-            Rides for every occasion in {market.city}
+            Rides for Every Occasion in {market.city}
           </h2>
         </div>
         <RoseServicesCarousel slides={slides} />

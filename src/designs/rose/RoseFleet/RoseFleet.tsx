@@ -48,7 +48,7 @@ export default async function RoseFleet({ market }: { market: Market }) {
         <div className={styles.top}>
           <RosePill text='Fleet' />
           <h2 id='rose-fleet-heading' className={styles.heading}>
-            The right car for every ride
+            The Right Car for Every Ride
           </h2>
         </div>
       </LayoutWrapper>
