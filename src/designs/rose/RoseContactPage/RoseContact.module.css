@@ -1,0 +1,367 @@
+/* ================================
+   Rosé contact page: heading, four cards, then the form in a wine panel
+   beside a photo
+   ================================ */
+
+.section {
+  padding: 14rem 2rem 10rem;
+  background-color: var(--rose-cream);
+  font-family: var(--rose-sans);
+  color: var(--rose-ink);
+}
+
+.section span {
+  color: inherit;
+  letter-spacing: 0;
+}
+
+.inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Size from the h2 rule in rose.css (an h1 here, at the h2's size) */
+.heading {
+  max-width: 12ch;
+  margin: 2.4rem 0 0;
+  font-family: var(--rose-serif);
+  font-size: 72px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--rose-plum-deep);
+}
+
+/* ── The four cards ── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.6rem;
+  margin: 5.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards li {
+  display: flex;
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4.8rem;
+  min-height: 18.8rem;
+  padding: 1.8rem;
+  border-radius: var(--rose-radius-sm);
+  background-color: var(--rose-white);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+a.card:hover {
+  transform: translateY(-3px);
+}
+
+a.card:focus-visible {
+  outline: 2px solid var(--rose-plum);
+  outline-offset: 3px;
+}
+
+.cardIcon {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: #8e2160;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.cardTitle {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--rose-plum-deep) !important;
+}
+
+.cardLine {
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  color: var(--rose-ink-soft) !important;
+}
+
+/* ── The form panel ── */
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.4rem;
+  margin-top: 4rem;
+  padding: 0.8rem;
+  border-radius: var(--rose-radius-sm);
+  background-color: var(--rose-wine);
+  color: var(--rose-white);
+}
+
+.photo {
+  position: relative;
+  min-height: 48rem;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  background-color: var(--rose-plum-deep);
+}
+
+.photoImg {
+  object-fit: cover;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  padding: 2.4rem 1.6rem 1.6rem 0;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.formTitle {
+  margin: 0 0 2.4rem;
+  font-family: var(--rose-serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0;
+  color: var(--rose-white);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem 1.2rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--rose-white) !important;
+}
+
+.input {
+  width: 100%;
+  height: 4.4rem;
+  padding: 0 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--rose-pill);
+  background-color: transparent;
+  font-family: var(--rose-sans);
+  font-size: 14px;
+  color: var(--rose-white);
+  color-scheme: dark;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.2s ease;
+}
+
+.input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.input:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--rose-pink);
+}
+
+select.input {
+  padding-right: 3.6rem;
+  cursor: pointer;
+}
+
+select.input option {
+  background-color: var(--rose-wine);
+  color: var(--rose-white);
+}
+
+/* The arrow on the selects */
+.selectWrap {
+  position: relative;
+  display: block;
+}
+
+.selectWrap::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1.6rem;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.7);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.textarea {
+  height: auto;
+  min-height: 12rem;
+  padding: 1.2rem 1.4rem;
+  border-radius: 1.2rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.submit {
+  height: 4.8rem;
+  margin-top: 2.4rem;
+  border: 0;
+  border-radius: var(--rose-pill);
+  background-color: #8e2160;
+  font-family: var(--rose-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rose-white);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.submit:hover:not(:disabled) {
+  background-color: var(--rose-plum);
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.submit:focus-visible {
+  outline: 2px solid var(--rose-pink);
+  outline-offset: 3px;
+}
+
+.note {
+  margin: 1.2rem 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
+
+/* ================================
+   968px: cards two by two, the photo above the form
+   ================================ */
+@media screen and (max-width: 968px) {
+  .section {
+    padding: 12rem 2.4rem 8rem;
+  }
+
+  .heading {
+    font-size: 52px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .photo {
+    min-height: 0;
+    aspect-ratio: 16 / 8;
+  }
+
+  .form {
+    padding: 2.8rem 1.6rem 1.6rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .heading {
+    font-size: 44px;
+  }
+}
+
+/* ================================
+   568px: one column
+   ================================ */
+@media screen and (max-width: 568px) {
+  .section {
+    padding: 10rem 1.6rem 6.4rem;
+  }
+
+  .heading {
+    font-size: 38px;
+  }
+
+  .cards {
+    gap: 1rem;
+    margin-top: 4rem;
+  }
+
+  .card {
+    gap: 3.2rem;
+    min-height: 16rem;
+    padding: 1.6rem;
+  }
+
+  .photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .form {
+    padding: 2.4rem 1rem 1rem;
+  }
+
+  .formTitle {
+    font-size: 28px;
+  }
+
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -92,8 +92,11 @@ function ArrowIcon() {
  * It starts see-through over the hero. Scrolling down hides it; scrolling
  * back up brings it back as a dark wine bar, so the links are always one
  * flick away.
+ *
+ * `solid`: the wine bar from the start, for pages with a light top and no
+ * hero to sit over (the contact page).
  */
-export default function RoseNav() {
+export default function RoseNav({ solid = false }: { solid?: boolean }) {
   const pathname = usePathname() ?? "/";
   const { data: session, status } = useSession();
   const roles = ((session?.user as { roles?: AppRole[] } | undefined)?.roles ??
@@ -160,7 +163,7 @@ export default function RoseNav() {
 
   return (
     <header
-      className={`${styles.header} ${scrolled ? styles.solid : ""} ${
+      className={`${styles.header} ${scrolled || solid ? styles.solid : ""} ${
         hidden && !open ? styles.hidden : ""
       }`}
     >

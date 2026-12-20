@@ -7,7 +7,13 @@ import Testimonials from "@/components/HomePage/Testimonials/Testimonials";
 import FaqSection from "@/components/HomePage/FaqSection/FaqSection";
 import FinalCta from "@/components/HomePage/FinalCta/FinalCta";
 import { getMarket } from "@/lib/market";
-import { getBrand } from "@/lib/brand";
+import { getBrand, officeCity, officeStreet } from "@/lib/brand";
+import { getDesign } from "@/lib/design";
+import { servicesFor } from "@/lib/services";
+import { getCompanySettings } from "../../../actions/admin/companySettings";
+import RoseContact from "@/designs/rose/RoseContactPage/RoseContact";
+import RoseFaq from "@/designs/rose/RoseFaq/RoseFaq";
+import RoseFinalCta from "@/designs/rose/RoseFinalCta/RoseFinalCta";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [brand, market] = await Promise.all([getBrand(), getMarket()]);
@@ -19,7 +25,31 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const market = await getMarket();
+  const [market, design] = await Promise.all([getMarket(), getDesign()]);
+
+  if (design === "rose") {
+    const [brand, settings] = await Promise.all([
+      getBrand(),
+      getCompanySettings().catch(() => null),
+    ]);
+    const street = officeStreet(settings?.officeAddress);
+    return (
+      <main>
+        <RoseContact
+          address={[
+            ...(street ? [street] : []),
+            officeCity(settings?.officeCity, market),
+          ]}
+          phone={brand.phone}
+          email={brand.email}
+          services={servicesFor(market).map((s) => s.title)}
+        />
+        <RoseFaq />
+        <RoseFinalCta />
+      </main>
+    );
+  }
+
   return (
     <main>
       {/* White page, so the nav uses dark text */}
