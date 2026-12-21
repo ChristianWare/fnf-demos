@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import styles from "./NewAccountForms.module.css";
 import { adminCreatePerson } from "../../../../actions/admin/createAccounts";
 import PasswordField from "./PasswordField";
+import { formatPhoneInput } from "@/lib/phone";
 
 type Props = { kind: "user" | "driver" };
 
@@ -65,8 +66,15 @@ export default function NewPersonForm({ kind }: Props) {
             <input
               name='phone'
               type='tel'
+              inputMode='tel'
               className='inputBorder'
               autoComplete='off'
+              placeholder='(602) 555-5555'
+              pattern='\(\d{3}\) \d{3}-\d{4}'
+              title='A 10-digit phone number, e.g. (602) 555-5555'
+              onChange={(e) => {
+                e.target.value = formatPhoneInput(e.target.value);
+              }}
             />
           </Field>
         </div>

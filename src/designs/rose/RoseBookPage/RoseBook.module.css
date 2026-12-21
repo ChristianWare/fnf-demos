@@ -144,6 +144,16 @@
   --bronze: #8e2160;
   --accent: #8e2160;
 
+  /* The 3D checkboxes (globals.css) in Rosé's berry */
+  --check-off-bg: linear-gradient(180deg, #ffffff 0%, #f3ecef 100%);
+  --check-off-border: #cdbfc6;
+  --check-on-bg: linear-gradient(180deg, #ad3a7d 0%, #7a1a52 100%);
+  --check-on-border: #631443;
+  --check-on-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(98, 20, 66, 0.4),
+    0 3px 8px rgba(98, 20, 66, 0.22);
+
   /* Type: Plus Jakarta for the text, Instrument Serif for the big
      condensed headings and numbers */
   --SofiaSansRegular: var(--PlusJakarta), system-ui, sans-serif;

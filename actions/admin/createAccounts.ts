@@ -20,6 +20,7 @@ import type {
 } from "@prisma/client";
 import { db } from "@/lib/db";
 import { getAdminUserId } from "@/lib/sessionUser";
+import { formatPhoneOrNull, phoneDigits } from "@/lib/phone";
 import { passwordRequirements } from "@/schemas/RegisterSchema";
 
 type Result = { ok: true; id: string } | { ok: false; error: string };
@@ -94,7 +95,11 @@ export async function adminCreatePerson(formData: FormData): Promise<Result> {
   if (!password.success)
     return { ok: false, error: firstIssue(password.error) };
 
-  const phone = str(formData, "phone") || null;
+  // Saved as (602) 555-5555; the field formats it as it's typed.
+  const phoneRaw = str(formData, "phone");
+  if (phoneRaw && phoneDigits(phoneRaw).length !== 10)
+    return { ok: false, error: "Enter a 10-digit phone number." };
+  const phone = formatPhoneOrNull(phoneRaw);
 
   let roles: Role[];
   if (kind === "driver") {

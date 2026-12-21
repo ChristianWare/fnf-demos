@@ -1,11 +1,14 @@
 // Empties the trash: bookings deleted more than TRASH_RETENTION_DAYS ago
 // are removed for good, except ones with a payment record (accounting
-// history stays in the trash). Runs against the current schema: the main
-// site's from its own cron, each demo's from the daily demo job.
+// history stays in the trash), and so is everything else in the Trash
+// (users, drivers, accounts, codes...). Runs against the current schema:
+// the main site's from its own cron, each demo's from the daily demo job.
 
 import { db } from "@/lib/db";
+import { TRASH_RETENTION_DAYS } from "@/lib/booking/trashRetention";
+import { ensureTrashTable } from "./ensureTable";
 
-export const TRASH_RETENTION_DAYS = 7;
+export { TRASH_RETENTION_DAYS };
 
 export async function purgeTrash() {
   const cutoff = new Date(
@@ -20,5 +23,14 @@ export async function purgeTrash() {
     where: { deletedAt: { lt: cutoff } },
   });
 
-  return { purged: purged.count, retainedWithPayments };
+  await ensureTrashTable();
+  const purgedItems = await db.trashItem.deleteMany({
+    where: { deletedAt: { lt: cutoff } },
+  });
+
+  return {
+    purged: purged.count,
+    purgedItems: purgedItems.count,
+    retainedWithPayments,
+  };
 }

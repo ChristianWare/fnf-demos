@@ -28,6 +28,7 @@ export default function AssignBookingForm({
   tipCents = 0,
   pickupAt,
   bookedVehicleCategoryName,
+  suggestedDriverId,
 }: {
   bookingId: string;
   drivers: {
@@ -53,6 +54,8 @@ export default function AssignBookingForm({
   tipCents?: number;
   pickupAt: string;
   bookedVehicleCategoryName?: string | null;
+  /** No driver yet: start with this one picked (from the driver's page). */
+  suggestedDriverId?: string | null;
 }) {
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
@@ -72,7 +75,7 @@ export default function AssignBookingForm({
   }>({});
 
   const [selectedDriverId, setSelectedDriverId] = useState<string | null>(
-    currentDriverId ?? null,
+    currentDriverId ?? suggestedDriverId ?? null,
   );
   const [selectedVehicleUnitId, setSelectedVehicleUnitId] = useState<
     string | null
@@ -136,6 +139,13 @@ export default function AssignBookingForm({
   }, [currentDriverId, currentVehicleUnitId]);
 
   function handleSave() {
+    // "No driver" on a booking that has one: that's an unassign, so ask
+    // first (the Unassign Driver modal), then save it.
+    if (hasAssignment && !selectedDriverId) {
+      setShowUnassignModal(true);
+      return;
+    }
+
     // Validate required fields
     const newErrors: { driver?: boolean; vehicle?: boolean } = {};
     if (!selectedDriverId) newErrors.driver = true;
@@ -204,7 +214,7 @@ export default function AssignBookingForm({
         setShowUnassignModal(false);
         return;
       }
-      toast.success("Driver unassigned successfully");
+      toast.success("Driver unassigned · Saved");
       setShowUnassignModal(false);
       setSelectedDriverId(null);
       setSelectedVehicleUnitId(null);
@@ -218,6 +228,17 @@ export default function AssignBookingForm({
       router.refresh();
     });
   }
+
+  // A driver picked from a link (?driver=, from the driver's page) is a
+  // one-time suggestion: take it out of the address, so coming back to the
+  // booking doesn't pick them again after they were cleared.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("driver")) return;
+    url.searchParams.delete("driver");
+    window.history.replaceState(window.history.state, "", url.toString());
+  }, []);
 
   // Let the button under Driver Pay run this save (first assignment only)
   useEffect(() => {
@@ -315,12 +336,19 @@ export default function AssignBookingForm({
             disabled={fieldsDisabled}
             className={`${styles.select} ${errors.driver ? styles.selectError : ""} selectBorder emptySmall`}
             onChange={(e) => {
-              setSelectedDriverId(e.target.value || null);
+              const next = e.target.value || null;
+              if (!next && selectedDriverId && !hasAssignment) {
+                toast.success(
+                  "Driver cleared · Nothing was saved, so this booking still has no driver",
+                );
+              }
+              setSelectedDriverId(next);
               setErrors((prev) => ({ ...prev, driver: false }));
             }}
           >
-            <option value='' disabled>
-              Select driver
+            {/* Pickable, so a driver can be cleared again before saving */}
+            <option value=''>
+              {selectedDriverId ? "No driver" : "Select driver"}
             </option>
             {drivers.map((d) => (
               <option key={d.id} value={d.id}>
@@ -357,8 +385,8 @@ export default function AssignBookingForm({
               setErrors((prev) => ({ ...prev, vehicle: false }));
             }}
           >
-            <option value='' disabled>
-              Select vehicle
+            <option value=''>
+              {selectedVehicleUnitId ? "No vehicle" : "Select vehicle"}
             </option>
             {vehicleUnits.some((u) => u.isMatchingCategory) && (
               <optgroup label='Matching Category'>

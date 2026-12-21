@@ -24,6 +24,70 @@
   margin: 0.6rem 0 1rem;
 }
 
+/* Driver page: room between its parts. */
+.spaced {
+  margin-top: 3rem;
+}
+
+/* Driver page: Driver Activity's card body, and a table with no frame of
+   its own inside a card. */
+.activityBody {
+  gap: 2.4rem;
+}
+
+.plainTable {
+  overflow-x: auto;
+}
+
+.plainTable .tr:first-child {
+  border-top: none;
+}
+
+/* Drivers list: the period controls above the reports. */
+.periodControls {
+  display: grid;
+  gap: 6px;
+}
+
+/* All Drivers: a small photo (or initials) before each name. */
+.driverCell {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid var(--stroke);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatarInitials {
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  color: var(--black);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* Prev / Page x of y / Next under a list (driver page). */
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.pagerOff {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
 .subcopy {
   margin: 0;
   opacity: 0.75;
@@ -253,8 +317,17 @@
   align-items: center;
 }
 
+/* Driver page: Driver Details spans the card, two fields a row */
+.formGrid.formGridTwo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 @media (max-width: 900px) {
   .grid2 {
+    grid-template-columns: 1fr;
+  }
+
+  .formGrid.formGridTwo {
     grid-template-columns: 1fr;
   }
   

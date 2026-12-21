@@ -1,10 +1,17 @@
 "use server";
 
+import { moveToTrash } from "@/lib/trash/trash";
 import { db } from "@/lib/db";
 import { revalidatePath } from "next/cache";
+import { getAdminUserId } from "@/lib/sessionUser";
 
 export async function deleteUser(userId: string) {
   try {
+    // Admins only.
+    if (!(await getAdminUserId())) {
+      return { ok: false, error: "Unauthorized" };
+    }
+
     if (!userId || typeof userId !== "string") {
       return { ok: false, error: "Invalid user ID" };
     }
@@ -45,12 +52,13 @@ export async function deleteUser(userId: string) {
       };
     }
 
-    // Delete the user (cascades will handle related records like accounts, sessions)
-    await db.user.delete({
-      where: { id: userId },
-    });
+    // Into the Trash (restorable for 30 days): the user and their profile,
+    // settings and sign-in links (see lib/trash).
+    const trashed = await moveToTrash("person", userId);
+    if (!trashed.ok) return { ok: false, error: trashed.error };
 
     revalidatePath("/admin/users");
+    revalidatePath("/admin/drivers");
 
     return { ok: true };
   } catch (error) {
