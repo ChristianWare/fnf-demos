@@ -6,38 +6,39 @@ import LayoutWrapper from "@/components/shared/LayoutWrapper";
 import RosePill from "../RosePill/RosePill";
 import styles from "./RoseHowItWorks.module.css";
 
-/** Five steps, one word each. The photo beside them follows the step under
- *  the pointer (or the one tapped or tabbed to). */
+/** Five steps, one word each. While the section is pinned, scrolling down
+ *  moves through them and the photo beside them follows (tapping a step
+ *  scrolls to it). */
 const STEPS = [
   {
     word: "Quote",
-    image: "/img3.webp",
-    alt: "A black SUV in a white studio",
-    focus: "50% 50%",
+    image: "/images/Suburban/pexels-gursher-gill-63702010-18633031.jpg",
+    alt: "A black Suburban with its headlights on, facing the camera",
+    focus: "50% 55%",
   },
   {
     word: "Book",
-    image: "/img6.jpg",
-    alt: "A man on his phone beside a black car",
-    focus: "50% 30%",
-  },
-  {
-    word: "Confirm",
-    image: "/img9.jpg",
-    alt: "A chauffeur's hand on the wheel, his watch showing the time",
-    focus: "50% 50%",
-  },
-  {
-    word: "Ride",
-    image: "/img8.jpg",
-    alt: "A rider with a coffee in the back of a car",
+    image: "/images/Suburban/pexels-saif-allah-dawoud-576915631-37472076.jpg",
+    alt: "A black Tahoe parked under bright lights",
     focus: "45% 50%",
   },
   {
+    word: "Confirm",
+    image: "/images/Suburban/pexels-charlotteblackcarservice-36377051.jpg",
+    alt: "A chauffeur in a suit standing beside his black Suburban",
+    focus: "74% 50%",
+  },
+  {
+    word: "Ride",
+    image: "/images/Suburban/pexels-a2pro-35342010.jpg",
+    alt: "A black SUV on an open road under a grey sky",
+    focus: "50% 50%",
+  },
+  {
     word: "Arrive",
-    image: "/img7.jpg",
-    alt: "A traveler stepping out of a black car at the airport",
-    focus: "60% 50%",
+    image: "/images/Sprinter/pexels-eddievaldes155-19871522.jpg",
+    alt: "A black Sprinter van waiting at a building's entrance",
+    focus: "50% 60%",
   },
 ] as const;
 
@@ -49,7 +50,10 @@ const STRIPS = [
     tone: "sky",
     items: [
       { word: "Airport transfers", image: "/img7.jpg" },
-      { word: "Corporate travel", image: "/img8.jpg" },
+      {
+        word: "Corporate travel",
+        image: "/images/Sprinter/pexels-charlotteblackcarservice-36377060.jpg",
+      },
     ],
   },
   {
@@ -62,8 +66,14 @@ const STRIPS = [
   {
     tone: "coral",
     items: [
-      { word: "Day trips", image: "/img2.png" },
-      { word: "Group travel", image: "/vehicles/sprinter.jpg" },
+      {
+        word: "Day trips",
+        image: "/images/Suburban/pexels-qasem-alqallaf-541520273-16586234.jpg",
+      },
+      {
+        word: "Group travel",
+        image: "/images/Sprinter/pexels-charlotteblackcarservice-36377071.jpg",
+      },
     ],
   },
 ] as const;
@@ -111,6 +121,10 @@ function CornerPlane({ className }: { className: string }) {
  * The Rosé home page's "How it works": a dark section with the steps as
  * big serif words beside a tall rounded photo, then three tilted strips
  * of words and photos that scroll on their own.
+ *
+ * The photo and steps stay pinned in place while the page scrolls through
+ * them: each step gets an equal stretch of scrolling, the photo changes
+ * with it, and after the last one the page carries on as normal.
  */
 /** Seconds for a strip to slide one full set of its words. */
 const LOOP_SECONDS = 48;
@@ -119,7 +133,57 @@ const STRIP_WAY = [1, -1, 1];
 
 export default function RoseHowItWorks() {
   const [active, setActive] = useState(0);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const fillRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const stripsRef = useRef<HTMLDivElement>(null);
+
+  // How far through the pinned stretch the page is: picks the step, and
+  // fills the line under it as you go.
+  useEffect(() => {
+    const box = scrollerRef.current;
+    if (!box) return;
+    let frame = 0;
+    const n = STEPS.length;
+    const update = () => {
+      frame = 0;
+      const rect = box.getBoundingClientRect();
+      const span = box.offsetHeight - window.innerHeight;
+      const done = span > 0 ? Math.min(1, Math.max(0, -rect.top / span)) : 0;
+      const at = Math.min(n - 1, Math.floor(done * n));
+      setActive(at);
+      fillRefs.current.forEach((el, i) => {
+        if (!el) return;
+        const part = Math.min(1, Math.max(0, done * n - i));
+        el.style.transform = `scaleX(${part})`;
+      });
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  /** Tapping a step scrolls to the middle of its stretch. */
+  const goTo = (i: number) => {
+    const box = scrollerRef.current;
+    if (!box) return setActive(i);
+    const span = box.offsetHeight - window.innerHeight;
+    const top = box.getBoundingClientRect().top + window.scrollY;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    window.scrollTo({
+      top: top + (span * (i + 0.5)) / STEPS.length,
+      behavior: reduced ? "auto" : "smooth",
+    });
+  };
   const trackRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   // The strips slide on a clock, and the last scroll's direction decides
@@ -204,43 +268,60 @@ export default function RoseHowItWorks() {
             Five Steps to Your Ride
           </h2>
         </div>
-
-        <div className={styles.body}>
-          <div className={styles.photo}>
-            {STEPS.map((s, i) => (
-              <Image
-                key={s.word}
-                src={s.image}
-                alt={i === active ? s.alt : ""}
-                fill
-                sizes='(max-width: 968px) 416px, (max-width: 1268px) 418px, 540px'
-                className={`${styles.image} ${i === active ? styles.shown : ""}`}
-                style={{ objectPosition: s.focus }}
-              />
-            ))}
-          </div>
-
-          <ol className={styles.steps}>
-            {STEPS.map((s, i) => (
-              <li key={s.word} className={styles.step}>
-                <h3 className={styles.word}>
-                  <button
-                    type='button'
-                    className={`${styles.stepButton} ${i === active ? styles.on : ""}`}
-                    onMouseEnter={() => setActive(i)}
-                    onFocus={() => setActive(i)}
-                    onClick={() => setActive(i)}
-                    aria-pressed={i === active}
-                  >
-                    <span className={styles.number}>{pad(i + 1)}</span>
-                    {s.word}
-                  </button>
-                </h3>
-              </li>
-            ))}
-          </ol>
-        </div>
       </LayoutWrapper>
+
+      {/* Tall on purpose: the pinned part inside stays on screen while the
+          page scrolls this far, one stretch per step. */}
+      <div
+        ref={scrollerRef}
+        className={styles.scroller}
+        style={{ ["--steps" as string]: STEPS.length }}
+      >
+        <div className={styles.pin}>
+          <LayoutWrapper>
+            <div className={styles.body}>
+              <div className={styles.photo}>
+                {STEPS.map((s, i) => (
+                  <Image
+                    key={s.word}
+                    src={s.image}
+                    alt={i === active ? s.alt : ""}
+                    fill
+                    sizes='(max-width: 968px) 416px, (max-width: 1268px) 418px, 540px'
+                    className={`${styles.image} ${i === active ? styles.shown : ""}`}
+                    style={{ objectPosition: s.focus }}
+                  />
+                ))}
+              </div>
+
+              <ol className={styles.steps}>
+                {STEPS.map((s, i) => (
+                  <li key={s.word} className={styles.step}>
+                    <h3 className={styles.word}>
+                      <button
+                        type='button'
+                        className={`${styles.stepButton} ${i === active ? styles.on : ""}`}
+                        onClick={() => goTo(i)}
+                        aria-current={i === active ? "step" : undefined}
+                      >
+                        <span className={styles.number}>{pad(i + 1)}</span>
+                        {s.word}
+                      </button>
+                    </h3>
+                    <span
+                      ref={(el) => {
+                        fillRefs.current[i] = el;
+                      }}
+                      className={styles.fill}
+                      aria-hidden='true'
+                    />
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </LayoutWrapper>
+        </div>
+      </div>
 
       <div ref={stripsRef} className={styles.strips} aria-hidden='true'>
         {STRIPS.map((strip, n) => (

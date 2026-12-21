@@ -9,8 +9,7 @@ import RoseNav from "../RoseNav/RoseNav";
 import RoseQuoteBar from "./RoseQuoteBar";
 import styles from "./RoseHero.module.css";
 
-/** The four photos that join the video at the end of the scroll. Stand-ins
- *  until Rosé has its own. */
+/** The four photos that join the video at the end of the scroll. */
 const SIDES = [
   {
     key: "lt",
@@ -32,9 +31,9 @@ const SIDES = [
   },
   {
     key: "rb",
-    src: "/images/other/aboutHeroiii.png",
-    alt: "A black SUV waiting at a hotel entrance",
-    focus: "50% 50%",
+    src: "/images/Yukon/pexels-charlotteblackcarservice-38815352.jpg",
+    alt: "A black Yukon with its lights on outside a house at night",
+    focus: "35% 55%",
   },
 ] as const;
 

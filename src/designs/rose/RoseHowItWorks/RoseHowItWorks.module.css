@@ -10,7 +10,9 @@
   background-color: var(--rose-wine);
   font-family: var(--rose-sans);
   color: var(--rose-white);
+  /* Clip, not hide, so the pinned steps can stick (hidden would stop it) */
   overflow: hidden;
+  overflow: clip;
 }
 
 /* ── Line drawings in the top corners ── */
@@ -52,6 +54,39 @@
   color: var(--rose-white);
 }
 
+/* ── Pinned photo and steps ──
+   The scroller is one screen tall plus a stretch per step. The pin inside
+   sticks to the screen while the page scrolls through that stretch. */
+.scroller {
+  --stretch: 55vh;
+  position: relative;
+  height: calc(100vh + var(--steps, 5) * var(--stretch));
+  margin-top: 2.4rem;
+}
+
+@supports (height: 100svh) {
+  .scroller {
+    --stretch: 55svh;
+    height: calc(100svh + var(--steps, 5) * var(--stretch));
+  }
+}
+
+.pin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  height: 100svh;
+  /* Room for the floating nav at the top */
+  padding: 9rem 0 2.4rem;
+  box-sizing: border-box;
+}
+
+.pin > * {
+  width: 100%;
+}
+
 /* ── Photo and steps ── */
 .body {
   display: grid;
@@ -59,13 +94,16 @@
   justify-content: center;
   align-items: center;
   gap: 6.4rem;
-  margin-top: 6.4rem;
 }
 
 .photo {
   position: relative;
   display: block;
-  width: 100%;
+  /* As tall as the screen allows, up to the full 4:5 photo */
+  width: auto;
+  max-width: 100%;
+  height: min(675px, calc(100vh - 14rem));
+  justify-self: center;
   aspect-ratio: 4 / 5;
   border-radius: var(--rose-pill);
   overflow: hidden;
@@ -90,7 +128,21 @@
 }
 
 .step {
+  position: relative;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* The line under a step fills as you scroll through it */
+.fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background-color: var(--rose-pink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
 }
 
 .word {
@@ -244,14 +296,29 @@
     gap: 4.8rem;
   }
 
+  .pin {
+    padding-top: 8.4rem;
+  }
+
+  /* Wide and short, so the photo and all five steps fit on one screen */
   .photo {
-    width: 416px;
-    max-width: 100%;
-    justify-self: center;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    max-height: 36vh;
+    aspect-ratio: 4 / 3;
+  }
+
+  .body {
+    gap: 2.4rem;
   }
 
   .word {
-    font-size: 40px;
+    font-size: 34px;
+  }
+
+  .stepButton {
+    padding: 1.1rem 0;
   }
 
   .corner {
@@ -305,12 +372,12 @@
   }
 
   .word {
-    font-size: 34px;
+    font-size: 28px;
   }
 
   .stepButton {
     gap: 2.4rem;
-    padding: 1.4rem 0;
+    padding: 0.9rem 0;
   }
 
   .strips {
@@ -331,5 +398,16 @@
   .item {
     gap: 2rem;
     padding-right: 2rem;
+  }
+}
+
+/* Short screens: smaller words so the steps fit beside the photo */
+@media screen and (min-width: 969px) and (max-height: 760px) {
+  .word {
+    font-size: 38px;
+  }
+
+  .stepButton {
+    padding: 1.2rem 0;
   }
 }
