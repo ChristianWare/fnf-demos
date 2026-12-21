@@ -75,7 +75,7 @@
 .card {
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   overflow: hidden;
 }
 
@@ -134,7 +134,7 @@
   text-align: center;
   padding: 1rem;
   background: rgba(0, 0, 0, 0.02);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   border: 1px solid var(--stroke);
 }
 
@@ -163,7 +163,7 @@
   padding: 0.85rem 1rem;
   background: rgba(0, 0, 0, 0.02);
   border: 1px solid var(--stroke);
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   text-decoration: none;
   font-weight: 600;
   font-size: 1.4rem;
@@ -205,7 +205,7 @@
 .kpiCard {
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 1.25rem;
   display: grid;
   gap: 1rem;
@@ -229,7 +229,7 @@
 
 /* Tables */
 .tableCard {
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   border: 1px solid var(--stroke);
   overflow: hidden;
 }
@@ -356,7 +356,7 @@
     rgba(37, 99, 235, 0.08) 100%
   );
   border: 1px solid var(--champagne);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
 }
 
 .supportContent {
@@ -411,7 +411,7 @@
 
   .tr {
     border: 1px solid var(--stroke);
-    border-radius: 12px;
+    border-radius: var(--bk-r-lg, 12px);
     padding: 12px;
     margin-bottom: 12px;
     background: var(--white);

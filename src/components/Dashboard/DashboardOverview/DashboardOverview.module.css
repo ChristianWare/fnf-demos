@@ -29,7 +29,7 @@
 
 .card {
   background: var(--white);
-  border-radius: 12px;
+  border-radius: var(--bk-r-lg, 12px);
   padding: 14px;
   border: 1px solid var(--stroke);
   display: flex;
@@ -97,7 +97,7 @@
 .assignmentBox {
   margin-top: 4px;
   padding: 12px;
-  border-radius: 12px;
+  border-radius: var(--bk-r-lg, 12px);
   background: var(--cream);
   border: 1px solid rgba(0, 0, 0, 0.08);
   display: grid;
@@ -152,7 +152,7 @@
   gap: 10px;
   align-items: start;
   padding: 1.5rem;
-  border-radius: 7px;
+  border-radius: var(--bk-r, 7px);
   background: var(--lightGrayii);
   border: 1px solid var(--stroke);
 }

@@ -2,7 +2,7 @@
   display: grid;
   gap: 1rem;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 2rem;
 }
 
@@ -97,7 +97,7 @@
   width: 100%;
   min-width: 20px;
   background: linear-gradient(180deg, var(--green) 0%, var(--green) 100%);
-  border-radius: 4px 4px 0 0;
+  border-radius: var(--bk-r, 4px) var(--bk-r, 4px) 0 0;
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -129,7 +129,7 @@
   padding: 2rem;
   text-align: center;
   background: rgba(0, 0, 0, 0.02);
-  border-radius: 5px;
+  border-radius: var(--bk-r, 5px);
 }
 
 @media screen and (max-width: 568px) {

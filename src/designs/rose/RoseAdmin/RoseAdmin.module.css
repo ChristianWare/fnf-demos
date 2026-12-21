@@ -1,6 +1,6 @@
 /* ================================
-   The admin in Rosé
-   On the admin's <main>, beside the booking tool's Rosé tokens
+   The admin (and the rider, driver and corporate dashboards) in Rosé
+   On their layout's <main>, beside the booking tool's Rosé tokens
    (RoseBook.module.css .tokens): those point the Classic colour and font
    names at Rosé's and round the corners (--bk-r…, which the admin's own
    stylesheets fall back from). Here: the rest of the names the admin
@@ -52,6 +52,35 @@
   --lightBlue: var(--rose-pink);
 }
 
+/* ── Letter spacing: normal for the small text. The Classic type is
+   tightened for its condensed font, and Plus Jakarta doesn't need it. ── */
+.admin.admin
+  :where(
+    p,
+    span,
+    div,
+    li,
+    label,
+    td,
+    th,
+    dt,
+    dd,
+    a,
+    button,
+    small,
+    strong,
+    em,
+    input,
+    select,
+    textarea
+  ) {
+  letter-spacing: normal;
+}
+
+.admin.admin :global(.underline) {
+  letter-spacing: normal !important;
+}
+
 /* ── Headings ── */
 .admin.admin :global(h1.h2),
 .admin.admin :global(h2.h2) {
@@ -96,6 +125,12 @@
 
 .admin.admin label:global(.cardTitle) {
   border-bottom: none;
+}
+
+/* Flagged titles (needs review): a line under them only */
+.admin.admin :global(.yellowBorder) {
+  border: none;
+  border-bottom: 2px solid #8e2160;
 }
 
 .admin.admin :global(.cardTitle.redBorder) {

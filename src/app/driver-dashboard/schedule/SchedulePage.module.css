@@ -29,7 +29,7 @@
   padding: 1.25rem 1rem;
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   text-align: center;
 }
 
@@ -70,7 +70,7 @@
   text-align: center;
   gap: 1rem;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   background: var(--white);
 }
 
@@ -100,7 +100,7 @@
   padding: 1rem 1.25rem;
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   text-decoration: none;
   color: inherit;
   transition:

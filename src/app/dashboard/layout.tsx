@@ -3,6 +3,10 @@ import { redirect } from "next/navigation";
 import styles from "./DashboardLayout.module.css";
 import theme from "@/components/shared/DashboardTheme/DashboardTheme.module.css";
 import Nav from "@/components/shared/Nav/Nav";
+import RoseNav from "@/designs/rose/RoseNav/RoseNav";
+import { getDesign } from "@/lib/design";
+import roseBook from "@/designs/rose/RoseBookPage/RoseBook.module.css";
+import roseAdmin from "@/designs/rose/RoseAdmin/RoseAdmin.module.css";
 import LayoutWrapper from "@/components/shared/LayoutWrapper";
 import DashboardSideNav from "@/components/Dashboard/DashboardSideNav/DashboardSideNav";
 import DashboardBottomBar from "@/components/Dashboard/DashboardBottomBar/DashboardBottomBar";
@@ -17,6 +21,9 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }) {
   const session = await auth();
+  // Rosé: the Rosé nav and the same Rosé skin as the admin.
+  const rose = (await getDesign()) === "rose";
+  const roseMain = rose ? `${roseBook.tokens} ${roseAdmin.admin}` : undefined;
 
   if (!session) redirect("/login?next=/dashboard");
 
@@ -31,8 +38,8 @@ export default async function DashboardLayout({
     : 0;
 
   return (
-    <main>
-      <Nav background='white' />
+    <main className={roseMain}>
+      {rose ? <RoseNav solid /> : <Nav background='white' />}
       <LayoutWrapper>
         <section className={styles.container}>
           <div className={styles.content}>

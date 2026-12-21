@@ -6,11 +6,36 @@
   width: 100vw;
 }
 
+/* The logo's wheel, rolling, and breathing a little */
 .thunderIcon {
-  height: 150px;
-  width: 150px;
-  animation: pulse 1.5s ease-in-out infinite;
+  height: 96px;
+  width: 96px;
+  animation:
+    roll 1.4s linear infinite,
+    breathe 1.4s ease-in-out infinite;
   color: var(--midnight);
+}
+
+@keyframes roll {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thunderIcon {
+    animation: breathe 1.4s ease-in-out infinite;
+  }
 }
 
 .headingContainer {

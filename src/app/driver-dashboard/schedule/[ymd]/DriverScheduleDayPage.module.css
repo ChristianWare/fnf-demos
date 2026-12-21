@@ -49,7 +49,7 @@
   text-align: center;
   gap: 1rem;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   background: var(--white);
 }
 
@@ -74,7 +74,7 @@
 .tripCard {
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   overflow: hidden;
 }
 

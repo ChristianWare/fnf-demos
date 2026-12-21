@@ -48,7 +48,7 @@
   padding: 1.4rem 1.6rem;
   border: 1px solid var(--stroke);
   border-left: 3px solid var(--stroke);
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   background-color: var(--white);
   color: var(--midnight);
   text-decoration: none;

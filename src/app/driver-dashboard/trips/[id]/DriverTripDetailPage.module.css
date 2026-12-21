@@ -72,7 +72,7 @@
 .requests {
   padding: 1.4rem 1.6rem;
   border-left: 3px solid var(--gold);
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   background-color: var(--ivory);
   font-size: 1.6rem;
   line-height: 1.5;
@@ -93,7 +93,7 @@
   gap: 1.6rem;
   padding: 2.4rem;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   background: var(--white);
 }
 
@@ -162,7 +162,7 @@
   padding: 1.2rem 1.4rem;
   border: 1px solid var(--stroke);
   border-left: 3px solid var(--steel);
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   background: var(--ivory);
   font-size: 1.5rem;
   line-height: 1.5;
@@ -189,7 +189,7 @@
   min-height: 48px;
   padding: 0 2rem;
   border: 1px solid var(--midnight);
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   background: var(--midnight);
   font-family: var(--SofiaSansBold);
   font-size: 16px;
@@ -238,7 +238,7 @@
   min-height: 48px;
   padding: 0 1.2rem;
   border: 1px solid var(--stroke);
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   background: var(--white);
   font-family: var(--SofiaSansRegular);
   font-size: 1.5rem;
@@ -430,7 +430,7 @@
   padding: 1.6rem 1.8rem;
   border: 1px solid var(--stroke);
   border-left: 3px solid var(--green);
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
 }
 
 .earningsMain,
@@ -466,7 +466,7 @@
   display: inline-block;
   padding: 1.2rem 2rem;
   border: 1px solid var(--stroke);
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   font-family: var(--SofiaSansRegular);
   font-size: 1.5rem;
   color: var(--slate);

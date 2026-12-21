@@ -156,13 +156,16 @@
   color: inherit;
 }
 
+/* --bk-on-accent: the words on the accent (white in Rosé); Classic keeps
+   midnight. */
 .navLink.navLinkActive {
   background-color: var(--accent);
   font-family: var(--SofiaSansBold);
+  color: var(--bk-on-accent, var(--midnight));
 }
 
 .navLinkActive .navIcon {
-  color: var(--midnight);
+  color: var(--bk-on-accent, var(--midnight));
 }
 
 .tooltip {

@@ -4,6 +4,10 @@ import { redirect } from "next/navigation";
 import styles from "./DriverDashboardLayout.module.css";
 import theme from "@/components/shared/DashboardTheme/DashboardTheme.module.css";
 import Nav from "@/components/shared/Nav/Nav";
+import RoseNav from "@/designs/rose/RoseNav/RoseNav";
+import { getDesign } from "@/lib/design";
+import roseBook from "@/designs/rose/RoseBookPage/RoseBook.module.css";
+import roseAdmin from "@/designs/rose/RoseAdmin/RoseAdmin.module.css";
 import LayoutWrapper from "@/components/shared/LayoutWrapper";
 import DriverSideNav from "@/components/Driver/DriverSideNav/DriverSideNav";
 import DriverBottomBar from "@/components/Driver/DriverBottomBar/DriverBottomBar";
@@ -52,6 +56,9 @@ export default async function DriverDashboardLayout({
   children: React.ReactNode;
 }) {
   const session = await auth();
+  // Rosé: the Rosé nav and the same Rosé skin as the admin.
+  const rose = (await getDesign()) === "rose";
+  const roseMain = rose ? `${roseBook.tokens} ${roseAdmin.admin}` : undefined;
   if (!session) redirect("/login?next=/driver-dashboard");
 
   const { roles } = await resolveViewer(session);
@@ -63,8 +70,8 @@ export default async function DriverDashboardLayout({
   if (!isDriver && !isAdmin) redirect("/");
 
   return (
-    <main>
-      <Nav background='white' />
+    <main className={roseMain}>
+      {rose ? <RoseNav solid /> : <Nav background='white' />}
       <LayoutWrapper>
         <section className={styles.container}>
           <div className={styles.content}>

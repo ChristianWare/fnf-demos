@@ -8,7 +8,7 @@
 .cardWide {
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 1rem;
   display: grid;
   gap: 3rem;
@@ -56,7 +56,7 @@
 .textarea {
   border: 1px solid var(--stroke);
   /* background: var(--cream); */
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   padding: 0.9rem 1rem;
   font-size: 1.4rem;
   color: var(--black);
@@ -88,7 +88,7 @@
   padding: 1rem;
   /* background: var(--cream); */
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
 }
 
 .tripMetaLine {
@@ -141,7 +141,7 @@
 
 .faqItem {
   border: 1px solid var(--stroke);
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   cursor: pointer;
   padding: 1rem;
 }
@@ -190,7 +190,7 @@
   gap: 0.4rem;
   padding: 1.2rem 1.4rem;
   border: 1px solid var(--stroke);
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   font-family: var(--SofiaSansBold);
   font-size: 1.6rem;
   line-height: 1.3;

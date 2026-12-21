@@ -42,7 +42,7 @@
   align-items: flex-end;
   gap: 1rem;
   padding: 1rem;
-  border-radius: 7px;
+  border-radius: var(--bk-r, 7px);
   border: 1px solid var(--stroke);
   background: rgba(255, 255, 255, 0.6);
 }
@@ -57,7 +57,7 @@
 .rangeInput {
   height: 42px;
   padding: 0 12px;
-  border-radius: 7px;
+  border-radius: var(--bk-r, 7px);
   border-bottom: 1px solid var(--stroke);
   background: rgba(255, 255, 255, 0.9);
   font-size: 1.4rem;
@@ -67,7 +67,7 @@
 .rangeSubmit {
   height: 42px;
   padding: 0 14px;
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   border: 1px solid var(--stroke);
   background: rgba(0, 0, 0, 0.92);
   color: white;
@@ -93,7 +93,7 @@
 
 /* White cards, as on the overview: colour only as an edge. */
 .kpiCard {
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   border: 1px solid var(--stroke);
   border-left: 3px solid var(--stroke);
   background: var(--white);
@@ -133,7 +133,7 @@
 
 /* Chart Card */
 .chartCard {
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   border: 1px solid var(--stroke);
   overflow: hidden;
   background: var(--white);
@@ -154,7 +154,7 @@
 
 /* Cards */
 .card {
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   border: 1px solid var(--stroke);
   overflow: hidden;
   display: flex;
@@ -304,7 +304,7 @@
 .swatch {
   width: 12px;
   height: 12px;
-  border-radius: 3px;
+  border-radius: var(--bk-r-xs, 3px);
   border-bottom: 1px solid var(--stroke);
   background: var(--lightGreen);
 }
@@ -317,7 +317,7 @@
 
 /* Tooltip */
 .tooltip {
-  border-radius: 8px;
+  border-radius: var(--bk-r, 8px);
   border: 1px solid var(--stroke);
   background: var(--white);
   padding: 0.75rem 1rem;

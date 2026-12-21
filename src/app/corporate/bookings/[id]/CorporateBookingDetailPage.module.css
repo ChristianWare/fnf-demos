@@ -57,7 +57,7 @@
 .card {
   background-color: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 2rem;
   display: grid;
   grid-template-columns: repeat(1, 1fr);
@@ -99,7 +99,7 @@
   color: var(--black);
   background: var(--cream);
   padding: 0.5rem 1rem;
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   border: 1px solid var(--stroke);
   display: inline-block;
 }
@@ -138,7 +138,7 @@
 .declineReasonBox {
   padding: 1.2rem 1.4rem;
   border-left: 3px solid var(--danger);
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   background: var(--ivory);
   font-size: 1.5rem;
   color: var(--midnight);
@@ -211,7 +211,7 @@
 .stopCharges {
   background: var(--ivory);
   border: 1px solid var(--stroke);
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   padding: 0.75rem 1rem;
   margin-top: 0.5rem;
 }
@@ -295,7 +295,7 @@
   padding: 10px 18px;
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   font-size: 1.4rem;
   font-family: var(--SofiaSansRegular);
   color: var(--midnight);
@@ -330,7 +330,7 @@
   padding: 12px 20px;
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   font-size: 1.4rem;
   font-family: var(--SofiaSansRegular);
   color: var(--midnight);
@@ -506,7 +506,7 @@
   min-height: 44px;
   padding: 0 1.6rem;
   border: 1px solid var(--midnight);
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   background-color: var(--midnight);
   font-size: 1.5rem;
   line-height: 1;

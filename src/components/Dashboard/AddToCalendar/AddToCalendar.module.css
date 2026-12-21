@@ -10,7 +10,7 @@
   min-height: 44px;
   padding: 0 1.6rem;
   border: 1px solid var(--stroke);
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   background-color: var(--white);
   font-family: var(--SofiaSansRegular);
   font-size: 1.5rem;
@@ -46,14 +46,14 @@
   min-width: 240px;
   padding: 0.6rem;
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   background-color: var(--white);
   box-shadow: 0 10px 30px rgba(11, 15, 26, 0.12);
 }
 
 .option {
   padding: 1rem 1.2rem;
-  border-radius: 4px;
+  border-radius: var(--bk-r, 4px);
   font-size: 1.5rem;
   line-height: 1.2;
   color: var(--midnight);

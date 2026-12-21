@@ -6,7 +6,7 @@
 .card {
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 1rem;
   display: grid;
   gap: 1rem;
@@ -99,7 +99,7 @@
 .secondaryBtn,
 .tertiaryBtn {
   text-decoration: none;
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 0.9rem 1rem;
   display: inline-flex;
   align-items: center;
@@ -130,7 +130,7 @@
 .empty {
   background: var(--white);
   border: 1px solid var(--stroke);
-  border-radius: 10px;
+  border-radius: var(--bk-r-lg, 10px);
   padding: 1rem;
   display: grid;
   gap: 1rem;
