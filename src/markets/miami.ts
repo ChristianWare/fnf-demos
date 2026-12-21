@@ -1,7 +1,6 @@
 // Miami: Miami-Dade, Fort Lauderdale and up to Palm Beach.
 
 import type { Market } from "./types";
-import { STAND_IN_HERO_VIDEO } from "@/lib/videos";
 
 export const MIAMI: Market = {
   id: "miami",
@@ -15,9 +14,10 @@ export const MIAMI: Market = {
   region: "South Florida",
   center: "Brickell",
 
-  // Until Miami has its own hero video and city photos, these are ones
-  // that could be anywhere.
-  video: STAND_IN_HERO_VIDEO,
+  // The home page hero video. Until Miami has its own city photos, the
+  // photos below are ones that could be anywhere.
+  video:
+    "https://res.cloudinary.com/dkxlrhwjd/video/upload/v1797890673/15863841-hd_1280_720_60fps_1_bkoelz.mp4",
 
   images: {
     hero: {

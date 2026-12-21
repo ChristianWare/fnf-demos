@@ -15,7 +15,7 @@ export const LAS_VEGAS: Market = {
   center: "the Strip",
 
   video:
-    "https://res.cloudinary.com/dkxlrhwjd/video/upload/v1795992844/las-vegas-strip-at-las-vegas-in-nevada-united-stat-2026-10-03-14-32-59-utc_1_bzb3ii.mp4",
+    "https://res.cloudinary.com/dkxlrhwjd/video/upload/v1797890894/16004055-hd_1280_720_24fps_1_awprvc.mp4",
 
   images: {
     hero: {

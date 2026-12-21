@@ -1,7 +1,6 @@
 // Houston: Downtown, the Galleria, the Medical Center and the suburbs.
 
 import type { Market } from "./types";
-import { STAND_IN_HERO_VIDEO } from "@/lib/videos";
 
 export const HOUSTON: Market = {
   id: "houston",
@@ -15,9 +14,10 @@ export const HOUSTON: Market = {
   region: "greater Houston",
   center: "Downtown",
 
-  // Until Houston has its own hero video and city photos, these are ones
-  // that could be anywhere.
-  video: STAND_IN_HERO_VIDEO,
+  // The home page hero video. Until Houston has its own city photos, the
+  // photos below are ones that could be anywhere.
+  video:
+    "https://res.cloudinary.com/dkxlrhwjd/video/upload/v1797890790/13941207_1280_720_30fps_1_tr8cu4.mp4",
 
   images: {
     hero: {

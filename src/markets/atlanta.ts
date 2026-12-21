@@ -15,7 +15,7 @@ export const ATLANTA: Market = {
   center: "Downtown",
 
   video:
-    "https://res.cloudinary.com/dkxlrhwjd/video/upload/v1795992324/atlanta-cityscape-georgia-2026-10-03-14-56-22-utc_1_iyu8az.mp4",
+    "https://res.cloudinary.com/dkxlrhwjd/video/upload/v1797891448/2818545-hd_1280_720_24fps_1_cyzgdc.mp4",
 
   images: {
     hero: {

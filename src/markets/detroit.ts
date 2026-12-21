@@ -1,7 +1,6 @@
 // Detroit: the city, Oakland County's suburbs and Ann Arbor.
 
 import type { Market } from "./types";
-import { STAND_IN_HERO_VIDEO } from "@/lib/videos";
 
 export const DETROIT: Market = {
   id: "detroit",
@@ -15,9 +14,10 @@ export const DETROIT: Market = {
   region: "metro Detroit",
   center: "Downtown",
 
-  // Until Detroit has its own hero video and city photos, these are ones
-  // that could be anywhere.
-  video: STAND_IN_HERO_VIDEO,
+  // The home page hero video. Until Detroit has its own city photos, the
+  // photos below are ones that could be anywhere.
+  video:
+    "https://res.cloudinary.com/dkxlrhwjd/video/upload/v1797890160/12881028_960_540_30fps_1_uo0bvo.mp4",
 
   images: {
     hero: {
