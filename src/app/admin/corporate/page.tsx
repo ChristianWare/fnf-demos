@@ -160,6 +160,11 @@ export default async function AdminCorporateAccountsPage({
 
           <div className={styles.headerActions}>
             <Button
+              href='/admin/corporate/new'
+              text='New corporate account'
+              btnType='blackReg'
+            />
+            <Button
               href='/admin/corporate/inquiries'
               text='View Inquiries'
               btnType='blackReg'

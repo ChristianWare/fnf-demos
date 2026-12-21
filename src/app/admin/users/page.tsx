@@ -134,6 +134,11 @@ export default async function AdminUsersPage({
 
           <div className={styles.headerActions}>
             <Button
+              href='/admin/users/new'
+              text='New user'
+              btnType='blackReg'
+            />
+            <Button
               href='/api/admin/users/export'
               text='Download CSV'
               btnType='blackReg'
