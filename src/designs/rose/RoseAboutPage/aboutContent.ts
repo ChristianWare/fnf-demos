@@ -97,7 +97,7 @@ export function historySteps(
       ],
       note: `Locally owned. ${market.copy.licensed}.`,
       photo: {
-        src: "/images/other/aboutHeroiii.png",
+        src: "/images/Suburban/pexels-soner-ozcan-1462621-17004869.jpg",
         alt: "A black SUV waiting at a hotel entrance",
       },
       box: {
@@ -124,7 +124,7 @@ export function historySteps(
       ],
       note: "Book online at any hour, or call dispatch.",
       photo: {
-        src: "/img4.jpg",
+        src: "/images/Suburban/pexels-charlotteblackcarservice-36377058.jpg",
         alt: "A chauffeur waiting beside a black car",
       },
       box: {

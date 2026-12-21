@@ -20,8 +20,8 @@ export default function RoseAboutHero({
     <section className={styles.hero} aria-labelledby='about-hero-heading'>
       <RoseNav />
       <Image
-        src='/images/other/aboutHero.jpg'
-        alt='A chauffeur holding the door of a black car'
+        src='/images/Sprinter/pexels-charlotteblackcarservice-36377060.jpg'
+        alt='A black Sprinter van outside a glass office tower'
         fill
         priority
         sizes='100vw'

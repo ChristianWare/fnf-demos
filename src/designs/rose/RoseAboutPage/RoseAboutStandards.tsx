@@ -18,8 +18,8 @@ const STANDARDS = [
     title: "Spotless cars",
     text: "Every vehicle is detailed before every ride.",
     photo: {
-      src: "/images/other/aboutHeroiii.png",
-      alt: "A clean black SUV at a hotel entrance",
+      src: "/images/Suburban/pexels-a2pro-11091622.jpg",
+      alt: "A spotless black Suburban against a white wall",
     },
   },
   {

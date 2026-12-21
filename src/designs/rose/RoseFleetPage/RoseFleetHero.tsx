@@ -6,12 +6,18 @@ import styles from "./RoseFleetPage.module.css";
 
 type Shot = { src: string; size: "small" | "large" };
 
-// The same photos as the Classic fleet hero: narrow and wide in turn.
+// Fleet photos, narrow and wide in turn.
 const SHOTS: Shot[] = [
-  { src: "/vehicles/sub.jpg", size: "small" },
-  { src: "/vehicles/yukon.jpg", size: "large" },
+  { src: "/images/Suburban/pexels-a2pro-35004985.jpg", size: "small" },
+  {
+    src: "/images/Yukon/pexels-princess-2150885580-38093762.jpg",
+    size: "large",
+  },
   { src: "/vehicles/cadi.webp", size: "small" },
-  { src: "/vehicles/sprinterii.png", size: "large" },
+  {
+    src: "/images/Sprinter/pexels-charlotteblackcarservice-36377063.jpg",
+    size: "large",
+  },
   { src: "/vehicles/limo.jpg", size: "small" },
   { src: "/vehicles/partyBus.jpg", size: "large" },
   { src: "/vehicles/sprinteriii.jpg", size: "small" },

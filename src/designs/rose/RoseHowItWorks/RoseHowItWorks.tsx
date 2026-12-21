@@ -24,9 +24,9 @@ const STEPS = [
   },
   {
     word: "Confirm",
-    image: "/images/Suburban/pexels-charlotteblackcarservice-36377051.jpg",
-    alt: "A chauffeur in a suit standing beside his black Suburban",
-    focus: "74% 50%",
+    image: "/images/Yukon/pexels-ahrphotography-20716071.jpg",
+    alt: "Close up on the grille and headlight of a black Yukon",
+    focus: "96% 50%",
   },
   {
     word: "Ride",

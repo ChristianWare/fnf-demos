@@ -10,8 +10,8 @@ import styles from "./RoseAboutPage.module.css";
 const PHOTOS = [
   {
     key: "lo",
-    src: "/images/img12.jpg",
-    alt: "A chauffeur opening the rear door",
+    src: "/images/Suburban/pexels-charlotteblackcarservice-36377051.jpg",
+    alt: "A chauffeur in a suit standing beside his black Suburban",
   },
   {
     key: "lt",
@@ -35,8 +35,8 @@ const PHOTOS = [
   },
   {
     key: "ro",
-    src: "/images/other/aboutHeroiii.png",
-    alt: "A black SUV waiting at a hotel entrance",
+    src: "/images/Sprinter/pexels-charlotteblackcarservice-36377062.jpg",
+    alt: "A black Sprinter van on a city road",
   },
 ] as const;
 

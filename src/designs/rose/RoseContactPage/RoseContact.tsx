@@ -122,9 +122,10 @@ export default function RoseContact({
         <div className={styles.panel}>
           <div className={styles.photo}>
             <Image
-              src='/images/img12.jpg'
-              alt='A chauffeur opening the rear door of a car'
+              src='/images/other/pexels-charlotteblackcarservice-36498953.jpg'
+              alt='A chauffeur in a suit beside his car, hand on the door'
               fill
+              style={{ objectPosition: "82% 50%" }}
               sizes='(max-width: 968px) 100vw, 45vw'
               className={styles.photoImg}
             />
