@@ -4,12 +4,16 @@
  *
  * ✅ UPDATED: Vehicle base fare now acts as a minimum floor, not additive.
  * ✅ Includes support for extra stops AND service fees.
+ * Extra stops are priced per service (its "Extra stop" add-on, passed as
+ * stopFeeCents), and the add-ons a customer chose are added after the
+ * minimum fare (src/lib/booking/addons.ts).
  */
 
 import { ServicePricingStrategy } from "@prisma/client";
 import { SITE } from "@/config/site";
 
-// ✅ Flat fee per extra stop (in cents)
+// The usual price of an extra stop, for places that show a sample price.
+// A booking uses its service's own "Extra stop" add-on (stopFeeCents).
 // Per-stop charge, set per client in SITE.booking (src/config/site.ts).
 export const EXTRA_STOP_FEE_CENTS = SITE.booking.extraStopFeeCents;
 
@@ -32,6 +36,11 @@ export interface CalcQuoteInput {
 
   // Extra stops
   stopCount?: number; // Number of extra stops (0 = direct route)
+  /** Each stop's price: the service's "Extra stop" add-on. */
+  stopFeeCents?: number;
+
+  /** The chosen add-ons' total (Meet & Greet…), added after the minimum. */
+  addonsCents?: number;
 
   // ✅ Service fees
   fees?: FeeInput[];
@@ -73,6 +82,8 @@ export interface CalcQuoteResult {
     // Service fees
     fees: FeeInput[];
     totalFeesCents: number;
+    // Chosen add-ons
+    addonsCents: number;
     // Totals
     subtotalCents: number;
     minFareCents: number;
@@ -96,6 +107,8 @@ export function calcQuoteCents(input: CalcQuoteInput): CalcQuoteResult {
     durationMinutes,
     hoursRequested,
     stopCount = 0,
+    stopFeeCents = EXTRA_STOP_FEE_CENTS,
+    addonsCents = 0,
     fees = [],
     vehicleMinHours,
     serviceMinHours = 0,
@@ -128,7 +141,7 @@ export function calcQuoteCents(input: CalcQuoteInput): CalcQuoteResult {
   let billedHrs: number | undefined;
 
   // Calculate stop surcharge (flat fee per stop)
-  const stopSurchargeCents = stopCount * EXTRA_STOP_FEE_CENTS;
+  const stopSurchargeCents = stopCount * Math.max(0, stopFeeCents);
   const stopWaitTimeMinutes = stopCount * STOP_WAIT_TIME_MINUTES;
 
   // Calculate total service fees
@@ -212,6 +225,10 @@ export function calcQuoteCents(input: CalcQuoteInput): CalcQuoteResult {
     minFareApplied = true;
   }
 
+  // Add-ons the customer chose, on top of the ride (and its minimum).
+  const addons = Math.max(0, addonsCents);
+  subtotalCents += addons;
+
   return {
     totalCents: subtotalCents,
     requestedHours: requestedHrs,
@@ -225,6 +242,7 @@ export function calcQuoteCents(input: CalcQuoteInput): CalcQuoteResult {
       stopWaitTimeMinutes,
       fees,
       totalFeesCents,
+      addonsCents: addons,
       subtotalCents,
       minFareCents,
       minFareApplied,

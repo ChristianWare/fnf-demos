@@ -2,6 +2,7 @@
 import type { PrismaClient } from "@prisma/client";
 import { prismaBase, prismaForSchema } from "@/lib/platform/prismaBase";
 import { forcedSchema, getDemoContext } from "@/lib/platform/context";
+import { upgradeDemoSchema } from "@/lib/platform/schemaUpgrades";
 
 /**
  * Soft-delete guard for bookings.
@@ -120,14 +121,21 @@ const noDemo = new Proxy({} as Db, {
   },
 });
 
+/** A demo's client, with its tables brought up to date first. */
+async function demoClient(schema: string): Promise<Db> {
+  const client = prismaForSchema(schema);
+  await upgradeDemoSchema(client, schema);
+  return softDeleting(client);
+}
+
 /** The client for the current request. */
 export async function currentDb(): Promise<Db> {
   const schema = forcedSchema();
-  if (schema) return softDeleting(prismaForSchema(schema));
+  if (schema) return demoClient(schema);
   const ctx = await getDemoContext();
   if (ctx.kind === "main") return softDeleting(prismaBase);
   if (ctx.kind === "demo" && ctx.demo.status === "live") {
-    return softDeleting(prismaForSchema(ctx.demo.schemaName));
+    return demoClient(ctx.demo.schemaName);
   }
   return noDemo;
 }

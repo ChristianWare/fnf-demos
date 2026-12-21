@@ -1,0 +1,102 @@
+// Each demo's tables were built from the Prisma schema of the day it was
+// made (src/lib/platform/provision.ts). What was added since is brought in
+// here, the first time a demo is used after a deploy (once per demo per
+// server process), before anything reads it. New demos and the main site
+// (npm run db:push) already have it all, so it's one quick check.
+//
+// So far: service add-ons (the ServiceAddon table, three BookingAddon
+// columns). A demo that gets the table here also gets the default add-ons
+// (src/lib/booking/addonDefaults.ts), so its extra stops keep working.
+
+import type { PrismaClient } from "@prisma/client";
+import { missingDefaultAddons } from "@/lib/booking/addonDefaults";
+
+const upgraded = new Map<PrismaClient, Promise<void>>();
+
+export function upgradeDemoSchema(
+  client: PrismaClient,
+  schema: string,
+): Promise<void> {
+  let job = upgraded.get(client);
+  if (!job) {
+    job = run(client, schema).catch((err) => {
+      // Try again on the next request (the demo may be mid-build, or the
+      // database busy). Reads of the new parts fail meanwhile.
+      upgraded.delete(client);
+      console.error(`Demo schema upgrade failed (${schema}):`, err);
+    });
+    upgraded.set(client, job);
+  }
+  return job;
+}
+
+async function run(client: PrismaClient, schema: string) {
+  const q = (name: string) => `"${schema}"."${name}"`;
+
+  const [state] = await client.$queryRawUnsafe<
+    { has_table: boolean; has_columns: boolean }[]
+  >(
+    `SELECT to_regclass($1) IS NOT NULL AS has_table,
+            EXISTS (
+              SELECT 1 FROM information_schema.columns
+              WHERE table_schema = $2 AND table_name = 'BookingAddon'
+                AND column_name = 'waived'
+            ) AS has_columns`,
+    q("ServiceAddon"),
+    schema,
+  );
+  if (state?.has_table && state?.has_columns) return;
+
+  await client.$transaction(
+    async (tx) => {
+      // One upgrade at a time per demo (another server may be on it too),
+      // and every step is safe to repeat.
+      await tx.$executeRawUnsafe(
+        `SELECT pg_advisory_xact_lock(hashtext($1))`,
+        `${schema}:addons`,
+      );
+      await tx.$executeRawUnsafe(
+        `ALTER TABLE ${q("BookingAddon")}
+           ADD COLUMN IF NOT EXISTS "serviceAddonId" TEXT,
+           ADD COLUMN IF NOT EXISTS "toDriver" BOOLEAN NOT NULL DEFAULT false,
+           ADD COLUMN IF NOT EXISTS "waived" BOOLEAN NOT NULL DEFAULT false`,
+      );
+
+      await tx.$executeRawUnsafe(
+        `CREATE TABLE IF NOT EXISTS ${q("ServiceAddon")} (
+           "id" TEXT NOT NULL,
+           "serviceTypeId" TEXT NOT NULL,
+           "type" ${q("AddonType")} NOT NULL,
+           "label" TEXT NOT NULL,
+           "description" TEXT,
+           "priceCents" INTEGER NOT NULL,
+           "perItem" BOOLEAN NOT NULL DEFAULT false,
+           "maxQuantity" INTEGER NOT NULL DEFAULT 1,
+           "toDriver" BOOLEAN NOT NULL DEFAULT false,
+           "active" BOOLEAN NOT NULL DEFAULT true,
+           "sortOrder" INTEGER NOT NULL DEFAULT 0,
+           "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+           "updatedAt" TIMESTAMP(3) NOT NULL,
+           CONSTRAINT "ServiceAddon_pkey" PRIMARY KEY ("id"),
+           CONSTRAINT "ServiceAddon_serviceTypeId_fkey"
+             FOREIGN KEY ("serviceTypeId") REFERENCES ${q("ServiceType")}("id")
+             ON DELETE CASCADE ON UPDATE CASCADE
+         )`,
+      );
+      await tx.$executeRawUnsafe(
+        `CREATE INDEX IF NOT EXISTS "ServiceAddon_serviceTypeId_idx"
+           ON ${q("ServiceAddon")}("serviceTypeId")`,
+      );
+
+      // A demo new to add-ons gets its extra stop price and Meet & Greet
+      // (only once: never on top of add-ons it already has).
+      if ((await tx.serviceAddon.count()) > 0) return;
+      const services = await tx.serviceType.findMany({
+        select: { id: true, pricingStrategy: true, airportLeg: true },
+      });
+      const rows = services.flatMap((s) => missingDefaultAddons(s));
+      if (rows.length) await tx.serviceAddon.createMany({ data: rows });
+    },
+    { maxWait: 10_000, timeout: 30_000 },
+  );
+}

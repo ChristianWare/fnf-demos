@@ -1579,6 +1579,9 @@ export async function duplicateBooking(formData: FormData) {
         quantity: addon.quantity,
         unitPriceCents: addon.unitPriceCents,
         totalPriceCents: addon.totalPriceCents,
+        serviceAddonId: addon.serviceAddonId,
+        toDriver: addon.toDriver,
+        waived: addon.waived,
         notes: addon.notes,
       })),
     });

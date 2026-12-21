@@ -70,6 +70,20 @@ export default async function AdminNewBookingPage() {
             lng: true,
           },
         },
+        addons: {
+          where: { active: true },
+          orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
+          select: {
+            id: true,
+            type: true,
+            label: true,
+            description: true,
+            priceCents: true,
+            perItem: true,
+            maxQuantity: true,
+            toDriver: true,
+          },
+        },
         fees: {
           where: { active: true },
           orderBy: { sortOrder: "asc" },
@@ -172,6 +186,7 @@ export default async function AdminNewBookingPage() {
         lng: decToNumber(a.lng),
       })),
       fees: s.fees ?? [],
+      addons: s.addons ?? [],
     })),
     await getMarket(),
   );

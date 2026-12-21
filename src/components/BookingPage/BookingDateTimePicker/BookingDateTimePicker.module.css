@@ -339,3 +339,11 @@
     right: 4px;
   }
 }
+
+/* "Pickup time" not filled in: outlined in red, hugging the words */
+.labelError {
+  align-self: flex-start;
+  width: fit-content;
+  padding: 0.6rem 1rem;
+  border-radius: 5px;
+}

@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // src/app/admin/bookings/[id]/page.tsx
+import BookingAddonsClient from "./BookingAddonsClient";
+import { addonBreakdownLines, addonsTotalCents } from "@/lib/booking/addons";
 import {
   paymentStatusTip,
   statusBadge,
@@ -440,6 +442,7 @@ export default async function AdminBookingDetailPage({
         orderBy: { createdAt: "asc" },
         select: { id: true, label: true, amountCents: true },
       },
+      addons: { orderBy: { createdAt: "asc" } },
     },
   });
 
@@ -791,6 +794,12 @@ export default async function AdminBookingDetailPage({
   const hasStops = booking.stops && booking.stops.length > 0;
   const stopCount = booking.stops?.length ?? 0;
   const stopSurchargeCents = booking.stopSurchargeCents ?? stopCount * EXTRA_STOP_FEE_CENTS;
+  // Each stop's price as booked (set per service in the admin).
+  const perStopCents =
+    stopCount > 0 ? Math.round(stopSurchargeCents / stopCount) : 0;
+  // Add-ons chosen (Meet & Greet…); waived ones are $0.
+  const addonLines = addonBreakdownLines(booking.addons);
+  const addonsCents = addonsTotalCents(booking.addons);
   const totalWaitTimeMinutes =
     booking.stops?.reduce((sum, s) => sum + (s.waitTimeMinutes ?? 5), 0) ?? 0;
   const stopsForMap =
@@ -884,8 +893,12 @@ export default async function AdminBookingDetailPage({
       bookingConfirmation: groupInvoiceNumber,
     };
   } else if (isPaid || amountPaidCents > 0) {
-    const baseFareCents =
-      booking.subtotalCents - (booking.stopSurchargeCents ?? stopCount * EXTRA_STOP_FEE_CENTS);
+    const baseFareCents = Math.max(
+      0,
+      booking.subtotalCents -
+        (booking.stopSurchargeCents ?? stopCount * EXTRA_STOP_FEE_CENTS) -
+        addonsCents,
+    );
     const invoiceLineItems: InvoiceLineItem[] = [
       {
         description: `${booking.serviceType?.name ?? "Transportation"} - ${booking.vehicle?.name ?? "Vehicle"}`,
@@ -894,9 +907,11 @@ export default async function AdminBookingDetailPage({
     ];
     if (stopCount > 0 && stopSurchargeCents > 0)
       invoiceLineItems.push({
-        description: `Extra Stop${stopCount > 1 ? "s" : ""} (${stopCount} \u00d7 $15.00)`,
+        description: `Extra Stop${stopCount > 1 ? "s" : ""} (${stopCount} \u00d7 $${(perStopCents / 100).toFixed(2)})`,
         amount: stopSurchargeCents,
       });
+    for (const l of addonLines)
+      invoiceLineItems.push({ description: l.label, amount: l.amountCents });
     if (booking.feesCents > 0)
       invoiceLineItems.push({
         description: "Service Fee",
@@ -1196,7 +1211,8 @@ export default async function AdminBookingDetailPage({
                 <div className={styles.stopCharges}>
                   <div className={styles.stopChargeRow}>
                     <span>
-                      Stop surcharge ({stopCount} {`\u00d7`} $15)
+                      Stop surcharge ({stopCount} {`\u00d7`}{" "}
+                      {formatMoney(perStopCents, booking.currency)})
                     </span>
                     <span className={styles.stopChargeAmount}>
                       {formatMoney(stopSurchargeCents, booking.currency)}
@@ -1213,6 +1229,26 @@ export default async function AdminBookingDetailPage({
             <>
               <KeyVal k='Pickup' v={booking.pickupAddress} />
               <KeyVal k='Dropoff' v={booking.dropoffAddress} />
+            </>
+          )}
+          {booking.addons.length > 0 && (
+            <>
+              <div className={styles.sectionDivider} />
+              <div className={styles.feesSection}>
+                <div className='cardTitle h5' style={{ marginBottom: 10 }}>
+                  Add-ons
+                </div>
+                <BookingAddonsClient
+                  addons={booking.addons}
+                  canChange={
+                    !isTrashed &&
+                    !isPaid &&
+                    !["COMPLETED", "CANCELLED", "REFUNDED"].includes(
+                      booking.status,
+                    )
+                  }
+                />
+              </div>
             </>
           )}
           {hasFees && (
@@ -1387,10 +1423,11 @@ export default async function AdminBookingDetailPage({
               hoursRequested={decimalToNumber(booking.hoursRequested)}
               stopCount={stopCount}
               stopSurchargeCents={stopSurchargeCents}
+              addons={addonLines}
               totalCents={booking.totalCents}
               currency={booking.currency}
               vehicleCategoryName={booking.vehicle?.name ?? null}
-              feesCents={booking.feesCents ?? 0}
+              feesCents={booking.feesCents || totalFeesCents}
             />
           )}
           <br />

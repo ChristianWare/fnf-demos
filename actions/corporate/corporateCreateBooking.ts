@@ -5,7 +5,9 @@
 import { db } from "@/lib/db";
 import { noteDemoBooking } from "@/lib/platform/activity";
 import { auth } from "../../auth";
-import { calcQuoteCents, EXTRA_STOP_FEE_CENTS } from "@/lib/pricing/calcQuote";
+import { calcQuoteCents } from "@/lib/pricing/calcQuote";
+import type { AddonPick } from "@/lib/booking/addons";
+import { isExtrasError, resolveRideExtras } from "@/lib/booking/addonsServer";
 import { BookingStatus, ServicePricingStrategy } from "@prisma/client";
 import { sendAdminNotificationsForBookingEvent } from "@/lib/notifications/queue";
 import { getCompanySettings } from "../../actions/admin/companySettings";
@@ -61,6 +63,8 @@ type CorporateCreateBookingInput = {
 
   // Event type (hourly bookings)
   eventType?: string | null;
+  /** Add-ons chosen for this ride (Meet & Greet…). */
+  addons?: AddonPick[] | null;
 
   // Passenger
   corporatePassengerId?: string | null;
@@ -234,6 +238,14 @@ export async function corporateCreateBooking(
   );
   const stopCount = validStops.length;
 
+  // Extra stops and add-ons, priced from the service's settings.
+  const extras = await resolveRideExtras({
+    serviceTypeId: service.id,
+    stopCount,
+    picks: input.addons,
+  });
+  if (isExtrasError(extras)) return { error: extras.error };
+
   // ─── Calculate quote ───
   const quote = calcQuoteCents({
     pricingStrategy: service.pricingStrategy,
@@ -241,6 +253,8 @@ export async function corporateCreateBooking(
     durationMinutes,
     hoursRequested,
     stopCount,
+    stopFeeCents: extras.stopFeeCents,
+    addonsCents: extras.addonsCents,
     fees: (service.fees ?? []).map((f) => ({
       label: f.label,
       amountCents: f.amountCents,
@@ -278,7 +292,7 @@ export async function corporateCreateBooking(
     ? new Date(input.flightScheduledAt)
     : null;
 
-  const stopSurchargeCents = stopCount * EXTRA_STOP_FEE_CENTS;
+  const stopSurchargeCents = extras.stopSurchargeCents;
 
   // ─── Create booking ───
   const booking = await db.booking.create({
@@ -347,6 +361,9 @@ export async function corporateCreateBooking(
           waitTimeMinutes: 5,
         })),
       },
+
+      // The add-ons chosen, priced.
+      addons: extras.addonsCreate,
 
       // Create fee snapshots
       fees:

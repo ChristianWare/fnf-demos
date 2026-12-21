@@ -105,6 +105,20 @@ export default async function BookPage({
         },
       },
 
+      addons: {
+        where: { active: true },
+        orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
+        select: {
+          id: true,
+          type: true,
+          label: true,
+          description: true,
+          priceCents: true,
+          perItem: true,
+          maxQuantity: true,
+          toDriver: true,
+        },
+      },
       // ✅ NEW: Include fees
       fees: {
         where: { active: true },
@@ -131,6 +145,7 @@ export default async function BookPage({
       })),
       // ✅ NEW: Include fees (already plain objects, no conversion needed)
       fees: s.fees ?? [],
+      addons: s.addons ?? [],
     })),
     market,
   );

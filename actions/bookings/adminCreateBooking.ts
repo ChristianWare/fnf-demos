@@ -4,7 +4,9 @@
 import { db } from "@/lib/db";
 import { noteDemoBooking } from "@/lib/platform/activity";
 import { auth } from "../../auth";
-import { calcQuoteCents, EXTRA_STOP_FEE_CENTS } from "@/lib/pricing/calcQuote";
+import { calcQuoteCents } from "@/lib/pricing/calcQuote";
+import type { AddonPick } from "@/lib/booking/addons";
+import { isExtrasError, resolveRideExtras } from "@/lib/booking/addonsServer";
 import { BookingStatus, ServicePricingStrategy } from "@prisma/client";
 import { sendAdminNotificationsForBookingEvent } from "@/lib/notifications/queue";
 import { getCompanySettings } from "../../actions/admin/companySettings";
@@ -65,6 +67,8 @@ type AdminCreateBookingInput = {
 
   // Event type (hourly bookings)
   eventType?: string | null;
+  /** Add-ons chosen for this ride (Meet & Greet…). */
+  addons?: AddonPick[] | null;
 
   // Optional incoming status
   status?: AdminCreateBookingStatus;
@@ -91,7 +95,6 @@ type AdminCreateBookingInput = {
 function isValidEmail(v: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 }
-
 
 function isAllowedStatus(v: any): v is AdminCreateBookingStatus {
   return ADMIN_CREATE_STATUSES.includes(v);
@@ -281,6 +284,15 @@ export async function adminCreateBooking(input: AdminCreateBookingInput) {
   );
   const stopCount = validStops.length;
 
+  // Extra stops and add-ons, priced from the service's settings.
+  const extras = await resolveRideExtras({
+    serviceTypeId: service.id,
+    stopCount,
+    picks: input.addons,
+    allowWaive: true,
+  });
+  if (isExtrasError(extras)) return { error: extras.error };
+
   // --- quote ---
   const quote = calcQuoteCents({
     pricingStrategy: service.pricingStrategy,
@@ -288,6 +300,8 @@ export async function adminCreateBooking(input: AdminCreateBookingInput) {
     durationMinutes,
     hoursRequested,
     stopCount,
+    stopFeeCents: extras.stopFeeCents,
+    addonsCents: extras.addonsCents,
     fees: (service.fees ?? []).map((f) => ({
       label: f.label,
       amountCents: f.amountCents,
@@ -326,7 +340,7 @@ export async function adminCreateBooking(input: AdminCreateBookingInput) {
     : null;
 
   // Calculate stop surcharge for storage
-  const stopSurchargeCents = stopCount * EXTRA_STOP_FEE_CENTS;
+  const stopSurchargeCents = extras.stopSurchargeCents;
 
   // --- create booking ---
   const booking = await db.booking.create({
@@ -403,6 +417,9 @@ export async function adminCreateBooking(input: AdminCreateBookingInput) {
           waitTimeMinutes: 5,
         })),
       },
+
+      // The add-ons chosen, priced.
+      addons: extras.addonsCreate,
 
       // Create fee snapshots as nested records
       fees:

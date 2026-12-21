@@ -97,6 +97,20 @@ export default async function CorporateNewBookingPage({
           where: { active: true },
           orderBy: { sortOrder: "asc" },
         },
+        addons: {
+          where: { active: true },
+          orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
+          select: {
+            id: true,
+            type: true,
+            label: true,
+            description: true,
+            priceCents: true,
+            perItem: true,
+            maxQuantity: true,
+            toDriver: true,
+          },
+        },
       },
       orderBy: { sortOrder: "asc" },
     }),
@@ -209,6 +223,7 @@ export default async function CorporateNewBookingPage({
         label: f.label,
         amountCents: f.amountCents,
       })),
+      addons: s.addons ?? [],
     })),
     await getMarket(),
   );

@@ -91,6 +91,8 @@ export default function BookingDateTimePicker({
   onVisibleMonthChange,
   timeZone,
   minTime,
+  dateError = false,
+  timeError = false,
   dateInvalid = false,
   timeInvalid = false,
 }: {
@@ -103,11 +105,17 @@ export default function BookingDateTimePicker({
   onVisibleMonthChange?: (month: string) => void;
   timeZone: string;
   minTime?: string; // "HH:MM": earlier times are disabled
+  /** No date chosen (booking tools that mark errors themselves). */
+  dateError?: boolean;
+  /** No time chosen: "Pickup time" is outlined in red. */
+  timeError?: boolean;
   /** Required and still empty: a red border around the days. */
   dateInvalid?: boolean;
   /** Required and still empty: red borders on the time selects. */
   timeInvalid?: boolean;
 }) {
+  const dateBad = dateInvalid || dateError;
+  const timeBad = timeInvalid || timeError;
   const todayYMD = useMemo(() => ymdInTz(new Date(), timeZone), [timeZone]);
   const blockedSet = useMemo(() => new Set(blockedDates ?? []), [blockedDates]);
 
@@ -253,7 +261,8 @@ export default function BookingDateTimePicker({
       </div>
 
       <div
-        className={`${styles.grid}${dateInvalid ? ` ${styles.gridInvalid}` : ""}`}
+        className={`${styles.grid}${dateBad ? ` ${styles.gridInvalid}` : ""}`}
+        data-field-error={dateBad ? "" : undefined}
       >
         {WEEKDAYS.map((d) => (
           <span key={d} className={styles.dow} aria-hidden='true'>
@@ -314,10 +323,14 @@ export default function BookingDateTimePicker({
       </div>
 
       <div className={styles.time}>
-        <p className={styles.subLabel}>Pickup time</p>
+        <p
+          className={`${styles.subLabel}${timeBad ? ` redBorder ${styles.labelError}` : ""}`}
+        >
+          Pickup time
+        </p>
         <div className={styles.timeRow}>
           <select
-            className={`${styles.select}${timeInvalid && !selectedHH ? ` ${styles.selectInvalid}` : ""}`}
+            className={`${styles.select}${timeBad && !selectedHH ? ` ${styles.selectInvalid}` : ""}`}
             value={selectedHH}
             onChange={onHourChange}
             aria-label='Hour'
@@ -330,7 +343,7 @@ export default function BookingDateTimePicker({
             ))}
           </select>
           <select
-            className={`${styles.select}${timeInvalid && !selectedMM ? ` ${styles.selectInvalid}` : ""}`}
+            className={`${styles.select}${timeBad && !selectedMM ? ` ${styles.selectInvalid}` : ""}`}
             value={selectedMM}
             onChange={onMinuteChange}
             aria-label='Minutes'

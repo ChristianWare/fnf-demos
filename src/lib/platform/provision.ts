@@ -22,6 +22,7 @@ import { marketById, type Market } from "@/markets";
 import { designById } from "@/designs";
 import { forgetSchema, isDemoSchema, prismaBase } from "./prismaBase";
 import { runInDemo } from "./context";
+import { missingDefaultAddons } from "@/lib/booking/addonDefaults";
 import { seedSampleBookings } from "./sampleBookings";
 import {
   deleteDemoRow,
@@ -222,7 +223,15 @@ async function seed(
       sortOrder: 4,
     },
   ];
-  for (const s of services) await db.serviceType.create({ data: s });
+  for (const s of services) {
+    const made = await db.serviceType.create({
+      data: s,
+      select: { id: true, pricingStrategy: true, airportLeg: true },
+    });
+    // Extra stop price and Meet & Greet (Admin → Services → Add-ons).
+    const addons = missingDefaultAddons(made);
+    if (addons.length) await db.serviceAddon.createMany({ data: addons });
+  }
 
   // Sample rates, linked to the website's fleet pages.
   const vehicles = [

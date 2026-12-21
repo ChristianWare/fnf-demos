@@ -27,6 +27,7 @@ import Plane from "@/components/shared/icons/Plane/Plane";
 import RedoIcon from "@/components/shared/icons/RedoIcon/RedoIcon";
 import { relativeFromNow } from "@/lib/relativeTime";
 import { SITE } from "@/config/site";
+import { addonBreakdownLines } from "@/lib/booking/addons";
 import { formatPhone, phoneTel } from "@/lib/phone";
 
 export const metadata = { title: "Booking Details | Corporate" };
@@ -163,6 +164,7 @@ export default async function CorporateBookingDetailPage({
       stops: {
         orderBy: { stopOrder: "asc" },
       },
+      addons: { orderBy: { createdAt: "asc" } },
       corporateAccount: {
         select: {
           id: true,
@@ -550,7 +552,14 @@ export default async function CorporateBookingDetailPage({
 
               <div className={styles.stopCharges}>
                 <div className={styles.stopChargeRow}>
-                  <span>Stop surcharge ({stopCount} × $15)</span>
+                  <span>
+                    Stop surcharge ({stopCount} ×{" "}
+                    {formatMoney(
+                      Math.round(stopSurchargeCents / stopCount),
+                      booking.currency,
+                    )}
+                    )
+                  </span>
                   <span className={styles.stopChargeAmount}>
                     {formatMoney(stopSurchargeCents, booking.currency)}
                   </span>
@@ -579,6 +588,14 @@ export default async function CorporateBookingDetailPage({
           k="Passengers / luggage"
           v={`${booking.passengers} / ${booking.luggage}`}
         />
+
+        {addonBreakdownLines(booking.addons).map((l, i) => (
+          <KeyVal
+            key={`addon-${i}`}
+            k={l.label}
+            v={formatMoney(l.amountCents, booking.currency)}
+          />
+        ))}
 
         {hasRouteCoordinates && (
           <>

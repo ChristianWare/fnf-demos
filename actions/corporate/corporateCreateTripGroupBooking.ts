@@ -7,7 +7,13 @@
 import { db } from "@/lib/db";
 import { noteDemoBooking } from "@/lib/platform/activity";
 import { auth } from "../../auth";
-import { calcQuoteCents, EXTRA_STOP_FEE_CENTS } from "@/lib/pricing/calcQuote";
+import { calcQuoteCents } from "@/lib/pricing/calcQuote";
+import type { AddonPick } from "@/lib/booking/addons";
+import {
+  isExtrasError,
+  resolveRideExtras,
+  type RideExtras,
+} from "@/lib/booking/addonsServer";
 import { BookingStatus, ServicePricingStrategy } from "@prisma/client";
 import { sendAdminNotificationsForBookingEvent } from "@/lib/notifications/queue";
 import { getCompanySettings } from "../../actions/admin/companySettings";
@@ -61,6 +67,8 @@ type LegInput = {
   flightTerminal?: string | null;
 
   eventType?: string | null;
+  /** Add-ons chosen for this ride (Meet & Greet…). */
+  addons?: AddonPick[] | null;
 
   costCenter?: string | null;
   projectCode?: string | null;
@@ -179,6 +187,7 @@ export async function corporateCreateTripGroupBooking(
     pickupAtDate: Date;
     flightScheduledAt: Date | null;
     stopSurchargeCents: number;
+    extras: RideExtras;
     finalSubtotalCents: number;
     finalTotalCents: number;
     appliedDiscountCents: number;
@@ -268,6 +277,14 @@ export async function corporateCreateTripGroupBooking(
     );
     const stopCount = validStops.length;
 
+    // Extra stops and add-ons, priced from the service's settings.
+    const extras = await resolveRideExtras({
+      serviceTypeId: service.id,
+      stopCount,
+      picks: leg.addons,
+    });
+    if (isExtrasError(extras)) return { error: `${legLabel}: ${extras.error}` };
+
     // Calculate quote
     const quote = calcQuoteCents({
       pricingStrategy: service.pricingStrategy,
@@ -275,6 +292,8 @@ export async function corporateCreateTripGroupBooking(
       durationMinutes,
       hoursRequested,
       stopCount,
+      stopFeeCents: extras.stopFeeCents,
+      addonsCents: extras.addonsCents,
       fees: (service.fees ?? []).map((f: any) => ({
         label: f.label,
         amountCents: f.amountCents,
@@ -298,7 +317,7 @@ export async function corporateCreateTripGroupBooking(
       ? new Date(leg.flightScheduledAt)
       : null;
 
-    const stopSurchargeCents = stopCount * EXTRA_STOP_FEE_CENTS;
+    const stopSurchargeCents = extras.stopSurchargeCents;
 
     // Apply corporate discount per leg
     let finalSubtotalCents = quote.breakdown.subtotalCents;
@@ -322,6 +341,7 @@ export async function corporateCreateTripGroupBooking(
       pickupAtDate,
       flightScheduledAt,
       stopSurchargeCents,
+      extras,
       finalSubtotalCents,
       finalTotalCents,
       appliedDiscountCents,
@@ -427,6 +447,9 @@ export async function corporateCreateTripGroupBooking(
               waitTimeMinutes: 5,
             })),
           },
+
+          // The add-ons chosen, priced.
+          addons: d.extras.addonsCreate,
 
           // Create fee snapshots
           fees:

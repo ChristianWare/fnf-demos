@@ -23,6 +23,8 @@ export default function BookingDateTimeWithBlackouts({
   disablePast = true,
   timeZone,
   minTime,
+  dateError,
+  timeError,
   dateInvalid,
   timeInvalid,
 }: {
@@ -33,6 +35,8 @@ export default function BookingDateTimeWithBlackouts({
   disablePast?: boolean;
   timeZone: string;
   minTime?: string | null;
+  dateError?: boolean;
+  timeError?: boolean;
   dateInvalid?: boolean;
   timeInvalid?: boolean;
 }) {
@@ -75,6 +79,8 @@ export default function BookingDateTimeWithBlackouts({
       onVisibleMonthChange={setVisibleMonth}
       timeZone={timeZone}
       minTime={minTime ?? undefined}
+      dateError={dateError}
+      timeError={timeError}
       dateInvalid={dateInvalid}
       timeInvalid={timeInvalid}
     />

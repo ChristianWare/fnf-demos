@@ -8,6 +8,7 @@ import type { InvoiceData, InvoiceLineItem } from "@/lib/invoice/types";
 import { formatInvoiceDate, formatTripDateTime } from "@/lib/invoice/types";
 import { SITE } from "@/config/site";
 import { formatDueDate } from "@/lib/booking/dueDates";
+import { addonBreakdownLines, addonsTotalCents } from "@/lib/booking/addons";
 import { EXTRA_STOP_FEE_CENTS } from "@/lib/pricing/calcQuote";
 import { createResend, emailFrom } from "@/lib/email/delivery";
 
@@ -554,6 +555,7 @@ export async function buildInvoiceDataForBooking(bookingId: string): Promise<{
           stripePaymentIntentId: true,
         },
       },
+      addons: true,
       stops: {
         orderBy: { stopOrder: "asc" as const },
         select: { address: true, stopOrder: true },
@@ -710,8 +712,13 @@ export async function buildInvoiceDataForBooking(bookingId: string): Promise<{
     const codeDiscountCents = (booking as any).discountCodeId
       ? ((booking as any).discountCents ?? 0)
       : 0;
-    const baseFareCents =
-      booking.subtotalCents + codeDiscountCents - stopSurchargeCents;
+    const baseFareCents = Math.max(
+      0,
+      booking.subtotalCents +
+        codeDiscountCents -
+        stopSurchargeCents -
+        addonsTotalCents((booking as any).addons),
+    );
 
     const lineItems: InvoiceLineItem[] = [
       {
@@ -728,9 +735,13 @@ export async function buildInvoiceDataForBooking(bookingId: string): Promise<{
 
     if (stopCount > 0 && stopSurchargeCents > 0) {
       lineItems.push({
-        description: `Extra Stop${stopCount > 1 ? "s" : ""} (${stopCount} × $15.00)`,
+        description: `Extra Stop${stopCount > 1 ? "s" : ""} (${stopCount} × $${(stopSurchargeCents / stopCount / 100).toFixed(2)})`,
         amount: stopSurchargeCents,
       });
+    }
+    // Add-ons (Meet & Greet…), waived ones at $0.
+    for (const l of addonBreakdownLines((booking as any).addons)) {
+      lineItems.push({ description: l.label, amount: l.amountCents });
     }
     if (booking.feesCents > 0) {
       lineItems.push({ description: "Service Fee", amount: booking.feesCents });
