@@ -6,6 +6,7 @@
 // directions: to the pickup, or to the drop-off once the passenger is in
 // the car. With nothing assigned, it says so and gives dispatch's number.
 
+import { StatusTip } from "@/components/admin/RideBadges/RideBadges";
 import ArrowButton from "@/components/shared/ArrowButton/ArrowButton";
 import Location from "@/components/shared/icons/Location/Location";
 import Phone from "@/components/shared/icons/Phone/Phone";
@@ -191,9 +192,11 @@ export default function DriverNextTrip({
         <h2 className='cardTitle h4'>Next trip</h2>
         <div className={styles.tags}>
           <span className={styles.timePill}>{pickup.rel}</span>
-          <span className={`badge badge_${tone}`}>
-            {prettyStatus(trip.status)}
-          </span>
+          <StatusTip status={trip.status} audience='driver'>
+            <span className={`badge badge_${tone}`}>
+              {prettyStatus(trip.status)}
+            </span>
+          </StatusTip>
         </div>
       </header>
 

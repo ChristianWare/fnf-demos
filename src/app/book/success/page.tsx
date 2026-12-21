@@ -3,6 +3,7 @@
 // same panel as the booking page's "How booking works". Under them, the
 // estimate PDF and (for guests) an account to keep the ride in. Then the FAQ.
 
+import { StatusTip } from "@/components/admin/RideBadges/RideBadges";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "@/components/shared/Nav/Nav";
@@ -96,7 +97,9 @@ export default async function BookSuccessPage(props: {
                     <dt className={styles.detailLabel}>Status</dt>
                     <dd className={styles.detailValue}>
                       <span className={styles.statusDot} aria-hidden='true' />
-                      Waiting for review
+                      <StatusTip status='PENDING_REVIEW' audience='rider'>
+                        <span>Waiting for review</span>
+                      </StatusTip>
                     </dd>
                   </div>
                 </dl>

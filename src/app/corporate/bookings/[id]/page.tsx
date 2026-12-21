@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // src/app/corporate/bookings/[id]/page.tsx
+import { StatusTip } from "@/components/admin/RideBadges/RideBadges";
 import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -323,9 +324,11 @@ export default async function CorporateBookingDetailPage({
         <div className={styles.summary}>
           <div className={styles.summaryTags}>
             {rel ? <span className={styles.relPill}>{rel}</span> : null}
-            <span className={`badge badge_${currentStatusTone}`}>
-              {currentStatusLabel}
-            </span>
+            <StatusTip status={currentStatus} audience='rider'>
+              <span className={`badge badge_${currentStatusTone}`}>
+                {currentStatusLabel}
+              </span>
+            </StatusTip>
             <span className="badge badge_neutral">Corporate billing</span>
           </div>
           <h1 className={styles.summaryTime}>{pickupTime}</h1>

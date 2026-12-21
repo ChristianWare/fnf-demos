@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusTip } from "@/components/admin/RideBadges/RideBadges";
 import styles from "./AdminRecentBookingRequests.module.css";
 import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
@@ -421,11 +422,13 @@ export default function AdminRecentBookingRequests({
                         tabIndex={-1}
                       />
                       <div className={styles.cellInner}>
-                        <span
-                          className={`${styles.badge} ${styles[`badge_${tone}`]}`}
-                        >
-                          {prettyStatus(b.status)}
-                        </span>
+                        <StatusTip status={b.status}>
+                          <span
+                            className={`${styles.badge} ${styles[`badge_${tone}`]}`}
+                          >
+                            {prettyStatus(b.status)}
+                          </span>
+                        </StatusTip>
                       </div>
                     </td>
 

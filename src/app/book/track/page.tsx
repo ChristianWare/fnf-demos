@@ -4,6 +4,7 @@
 // (for guests) an account card. A finished, cancelled or declined trip has
 // no progress, so its trip details take the right column instead.
 
+import { StatusTip } from "@/components/admin/RideBadges/RideBadges";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BookingStatus } from "@prisma/client";
@@ -450,7 +451,9 @@ export default async function TrackPage({
                     className={`${styles.statusDot} ${styles[statusDisplay.tone]}`}
                     aria-hidden='true'
                   />
-                  {statusDisplay.label}
+                  <StatusTip status={status} audience='rider'>
+                    <span>{statusDisplay.label}</span>
+                  </StatusTip>
                 </dd>
               </div>
             </dl>

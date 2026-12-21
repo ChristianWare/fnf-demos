@@ -1,0 +1,149 @@
+/* Quiet by default: one thin bar */
+.key {
+  margin: 0 0 1.6rem;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  width: 100%;
+  padding: 1.1rem 1.6rem;
+  border: none;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.hint {
+  margin-right: auto;
+  font-size: 1.3rem;
+  color: var(--black400, #7f7f7f);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--paragraph);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.head:hover .toggle {
+  color: var(--black);
+}
+
+.head:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: -2px;
+}
+
+.chevron {
+  transition: transform 0.15s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* The table: one status per row */
+.body {
+  padding: 0 1.6rem 1.6rem;
+}
+
+.table {
+  width: 100%;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+.table thead th {
+  padding: 1rem 1.6rem;
+  background: var(--cream);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--black400, #7f7f7f);
+}
+
+.groupRow th {
+  padding: 1.2rem 1.6rem 0.8rem;
+  border-top: 1px solid var(--stroke);
+  background: #faf9f7;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.table td {
+  padding: 1.2rem 1.6rem;
+  border-top: 1px solid var(--stroke);
+  font-size: 1.4rem;
+  line-height: 1.45;
+  color: var(--paragraph);
+  vertical-align: middle;
+}
+
+.colBadge {
+  width: 22rem;
+}
+
+.colBadge :global(.badge) {
+  white-space: nowrap;
+}
+
+.note {
+  margin: 1.2rem 0 0;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--paragraph);
+}
+
+@media (max-width: 768px) {
+  .hint {
+    display: none;
+  }
+
+  .title {
+    margin-right: auto;
+  }
+
+  .body {
+    padding: 0 1rem 1.2rem;
+  }
+
+  .table td,
+  .table thead th,
+  .groupRow th {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+
+  .colBadge {
+    width: 15rem;
+  }
+}

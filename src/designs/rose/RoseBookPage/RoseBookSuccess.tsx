@@ -1,3 +1,4 @@
+import { StatusTip } from "@/components/admin/RideBadges/RideBadges";
 import Link from "next/link";
 import {
   DEFAULT_STEPS,
@@ -72,7 +73,9 @@ export default function RoseBookSuccess({
                   <dt className={styles.detailLabel}>Status</dt>
                   <dd className={styles.detailValue}>
                     <span className={styles.statusDot} aria-hidden='true' />
-                    Waiting for review
+                    <StatusTip status='PENDING_REVIEW' audience='rider'>
+                      <span>Waiting for review</span>
+                    </StatusTip>
                   </dd>
                 </div>
               </dl>

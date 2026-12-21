@@ -16,6 +16,7 @@ import { BookingStatus } from "@prisma/client";
 import { sendBookingDeclinedEmail } from "@/lib/email/sendBookingDeclinedEmail";
 import { sendDriverAssignedEmail } from "@/lib/email/sendDriverAssignedEmail";
 import { generateCorporateInvoiceForBooking } from "../../src/lib/corporate/generateCorporateInvoice";
+import { statusAfterPayment } from "@/lib/booking/statusAfterPayment";
 
 type AppRole = "USER" | "ADMIN" | "DRIVER";
 
@@ -1986,6 +1987,7 @@ export async function recordCashPayment(formData: FormData) {
       guestName: true,
       stopSurchargeCents: true,
       user: { select: { name: true, email: true } },
+      assignment: { select: { id: true } },
       payment: {
         select: {
           id: true,
@@ -1997,6 +1999,12 @@ export async function recordCashPayment(formData: FormData) {
     },
   });
   if (!booking) return { error: "Booking not found." };
+  // Confirmed, or "Driver assigned" when a driver is on it (a ride that's
+  // underway or over keeps its status).
+  const paidStatus = statusAfterPayment(
+    booking.status,
+    Boolean(booking.assignment),
+  );
   const totalCents = booking.totalCents;
   if (totalCents <= 0)
     return { error: "Set a price before recording payment." };
@@ -2007,7 +2015,14 @@ export async function recordCashPayment(formData: FormData) {
         id: true,
         currency: true,
         totalCents: true,
-        bookings: { select: { id: true, status: true, totalCents: true } },
+        bookings: {
+          select: {
+            id: true,
+            status: true,
+            totalCents: true,
+            assignment: { select: { id: true } },
+          },
+        },
       },
     });
     if (!group) return { error: "Trip group not found." };
@@ -2028,7 +2043,7 @@ export async function recordCashPayment(formData: FormData) {
       db.bookingStatusEvent.create({
         data: {
           bookingId,
-          status: "CONFIRMED",
+          status: paidStatus,
           eventType: "PAYMENT_RECEIVED",
           metadata: {
             method: "cash",
@@ -2052,7 +2067,12 @@ export async function recordCashPayment(formData: FormData) {
         tx.push(
           db.booking.update({
             where: { id: sibling.id },
-            data: { status: "CONFIRMED" },
+            data: {
+              status: statusAfterPayment(
+                sibling.status,
+                Boolean(sibling.assignment),
+              ),
+            },
           }),
         );
     }
@@ -2109,12 +2129,12 @@ export async function recordCashPayment(formData: FormData) {
     }),
     db.booking.update({
       where: { id: bookingId },
-      data: { status: "CONFIRMED" },
+      data: { status: paidStatus },
     }),
     db.bookingStatusEvent.create({
       data: {
         bookingId,
-        status: "CONFIRMED",
+        status: paidStatus,
         eventType: "PAYMENT_RECEIVED",
         metadata: {
           method: "cash",
