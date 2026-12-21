@@ -26,6 +26,7 @@ import FlightStatusCard from "@/components/admin/FlightStatusCard/FlightStatusCa
 import ApproveRouteClient from "./ApproveRouteClient";
 import ApprovePriceClient from "./ApprovePriceClient";
 import DriverPayForm from "@/components/admin/DriverPayForm/DriverPayForm";
+import { AssignmentPayProvider } from "@/components/admin/AssignmentPay/AssignmentPayContext";
 import InvoiceSection from "@/app/dashboard/trips/[id]/InvoiceSection";
 import { getCorporateInvoiceData } from "../../../../../actions/corporate/getCorporateInvoiceData";
 import type { InvoiceData, InvoiceLineItem } from "@/lib/invoice/types";
@@ -1396,7 +1397,7 @@ export default async function AdminBookingDetailPage({
       isComplete: assignIsComplete,
       sectionId: "assign-section",
       content: (
-        <>
+        <AssignmentPayProvider>
           {drivers.length === 0 ? (
             <div className={styles.muted}>
               No drivers yet. Create users and assign DRIVER role in{" "}
@@ -1466,7 +1467,7 @@ export default async function AdminBookingDetailPage({
             tipCents={tipCents}
             hasDriver={hasDriver}
           />
-        </>
+        </AssignmentPayProvider>
       ),
     },
 
