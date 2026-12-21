@@ -147,12 +147,15 @@
 }
 
 @media (hover: hover) {
+  /* Words and icon white on the accent in Rosé (--bk-on-accent);
+     Classic keeps its colours. */
   .navLink:hover {
     background-color: var(--accent);
+    color: var(--bk-on-accent, var(--midnight));
   }
 
   .navLink:hover .navIcon {
-    color: var(--midnight);
+    color: var(--bk-on-accent, var(--midnight));
   }
 
   .actionBtn:hover {
