@@ -2,11 +2,16 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/config/site";
 import { getBrand } from "@/lib/brand";
 import { getMarket } from "@/lib/market";
+import { getDesign } from "@/lib/design";
 
 // Served at /manifest.webmanifest — Next.js injects the <link rel="manifest"> tag.
 // The name is the operator's (Admin → Company Settings).
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
-  const [{ name }, market] = await Promise.all([getBrand(), getMarket()]);
+  const [{ name }, market, design] = await Promise.all([
+    getBrand(),
+    getMarket(),
+    getDesign(),
+  ]);
   return {
     name,
     short_name: name.length > 12 ? name.split(" ")[0] : name,
@@ -17,8 +22,9 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     theme_color: SITE.themeColor,
     orientation: "portrait-primary",
     icons: [
-      { src: "/icons/pwa-192x192.png", sizes: "192x192", type: "image/png", purpose: "maskable" },
-      { src: "/icons/pwa-512x512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      // The logo's wheel, in this design's colors.
+      { src: `/icons/pwa-${design}-192x192.png`, sizes: "192x192", type: "image/png", purpose: "maskable" },
+      { src: `/icons/pwa-${design}-512x512.png`, sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
       { name: "Admin Dashboard", url: "/admin", description: "Open admin dashboard" },

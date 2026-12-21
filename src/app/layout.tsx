@@ -144,7 +144,11 @@ export const dynamic = "force-dynamic";
 // and description are the market's, so a demo's tab and link previews show
 // the prospect's business in their city.
 export async function generateMetadata(): Promise<Metadata> {
-  const [brand, market] = await Promise.all([getBrand(), getMarket()]);
+  const [brand, market, design] = await Promise.all([
+    getBrand(),
+    getMarket(),
+    getDesign(),
+  ]);
   const tagline = `Black Car Service in ${market.city}`;
   const description = market.copy.hero.subhead;
   return {
@@ -153,6 +157,24 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s | ${brand.name}`,
     },
     description,
+    // The wheel from the logo, in this design's colors (public/icons).
+    // public/favicon.ico (Classic's) answers browsers that ask for it.
+    icons: {
+      icon: [
+        { url: `/icons/wheel-${design}.svg`, type: "image/svg+xml" },
+        {
+          url: `/icons/wheel-${design}-32.png`,
+          sizes: "32x32",
+          type: "image/png",
+        },
+      ],
+      shortcut: `/icons/wheel-${design}.ico`,
+      apple: {
+        url: `/icons/wheel-${design}-apple.png`,
+        sizes: "180x180",
+        type: "image/png",
+      },
+    },
     // Demos are private previews: never in search results.
     robots: { index: false, follow: false },
     openGraph: {
@@ -220,7 +242,7 @@ export default async function RootLayout({
           content='black-translucent'
         />
         <meta name='apple-mobile-web-app-title' content={brand.name} />
-        {/* Icons: src/app/favicon.ico, icon.svg and apple-icon.png. */}
+        {/* Icons: generateMetadata above (the logo's wheel, per design). */}
       </head>
       <body
         className={`${CreatoDisplayExtraBold.variable} ${CreatoDisplayBold.variable} ${CreatoDisplayMedium.variable} ${CreatoDisplayRegular.variable} ${IBMPlex.variable} ${SofiaSansExtraCondensedBold.variable} ${SofiaSansRegular.variable} ${SofiaSansLight.variable} ${SofiaSansBold.variable} ${SofiaSansExtraCondensedExtraBold.variable} ${InstrumentSerif.variable} ${PlusJakarta.variable} ${PlusJakartaBold.variable}`}
