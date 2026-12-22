@@ -63,7 +63,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <ServiceDetail data={data} mark={market.stateCode} />
+      <ServiceDetail data={data} />
       {design === "rose" ? (
         // Rosé: how it works, its own FAQ (this service's questions), blog
         // and closing CTA

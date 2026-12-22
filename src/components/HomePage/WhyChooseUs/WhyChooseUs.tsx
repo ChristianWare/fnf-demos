@@ -6,7 +6,7 @@ import Button from "@/components/shared/Button/Button";
 import { useMarket } from "@/components/Providers/MarketProvider";
 import { useBrand } from "@/components/Providers/BrandProvider";
 import { AIRPORT_FREE_WAIT_MINUTES } from "@/lib/booking/rules";
-import { VIDEOS } from "@/lib/videos";
+import { cloudinaryPoster, cloudinaryVideo } from "@/lib/videos";
 import styles from "./WhyChooseUs.module.css";
 
 // The proof points under the copy: a label and a short badge. Only what
@@ -73,12 +73,13 @@ export default function WhyChooseUs() {
       className={styles.section}
       aria-labelledby='why-heading'
     >
-      {/* Background video: fixed to the screen, seen through the section */}
+      {/* Background video: the market's home hero video (src/markets),
+          fixed to the screen, seen through the section */}
       <video
         ref={videoRef}
         className={styles.video}
-        src={VIDEOS.whyChooseUs.src}
-        poster={VIDEOS.whyChooseUs.poster}
+        src={cloudinaryVideo(market.video)}
+        poster={cloudinaryPoster(market.video)}
         muted
         loop
         playsInline
@@ -94,7 +95,7 @@ export default function WhyChooseUs() {
             Why {brand.name}
           </p>
           <h2 id='why-heading' className={`${styles.heading} h2`}>
-            Why Choose Us for Your Transportation Needs?
+            Why choose us?
           </h2>
           <p className={`${styles.copy} mediumParagrapgh`}>
             Professional, licensed chauffeurs who know{" "}

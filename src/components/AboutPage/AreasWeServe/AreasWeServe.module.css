@@ -102,11 +102,6 @@
   margin-top: 3.2rem;
 }
 
-.year {
-  margin: 0;
-  color: var(--white);
-}
-
 /* ================================
    Right: moving photo columns
    ================================ */
@@ -223,10 +218,6 @@
 
   .main {
     padding-right: 0;
-  }
-
-  .year {
-    margin-top: 2rem;
   }
 
   .gallery {

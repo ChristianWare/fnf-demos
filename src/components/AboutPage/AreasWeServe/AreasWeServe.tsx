@@ -80,7 +80,7 @@ export default function AreasWeServe({ market }: { market: Market }) {
             <div className={styles.main}>
               <div>
                 <h2 id='areas-heading' className={`${styles.heading} h3`}>
-                  From {market.city} to anywhere in {market.state}
+                  From {market.city} to anywhere else you need to go
                 </h2>
                 <p className={styles.intro}>
                   Home base is {market.city}, but we pick up across{" "}
@@ -107,8 +107,6 @@ export default function AreasWeServe({ market }: { market: Market }) {
                   />
                 </div>
               </div>
-
-              <p className={`${styles.year} h2`}>{market.stateCode}©</p>
             </div>
           </div>
         </LayoutWrapper>

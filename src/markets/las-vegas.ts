@@ -39,6 +39,10 @@ export const LAS_VEGAS: Market = {
   airports: [
     {
       code: "LAS",
+      photo: {
+        src: "/images/other/vegasAirport.jpg",
+        alt: "Harry Reid International Airport at night",
+      },
       name: "Harry Reid International Airport",
       shortName: "Harry Reid",
       kind: "commercial",

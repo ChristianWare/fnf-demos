@@ -8,26 +8,41 @@ import type { Market } from "@/markets";
 import styles from "./Testimonials.module.css";
 
 type Testimonial = {
+  /** The button in the list: the kind of ride. */
+  label: string;
   name: string;
   initials: string;
   role: string;
-  service: string;
   quote: string;
 };
 
-// Placeholders that hold the operator's real Google reviews, word for
-// word, once they're pasted in. A preview never puts made-up words in a
-// real business's riders' mouths.
-const PLACEHOLDER =
-  "[Review placeholder — shows the operator's real Google reviews]";
+// Short sample reviews, one line each, so a preview shows how the section
+// reads. They're labelled as samples on the page: a preview never passes
+// made-up words off as a real business's real riders. The operator's own
+// Google reviews replace them, word for word.
+const SAMPLES = [
+  {
+    label: "Airport transfer",
+    quote:
+      "Our flight landed late and our chauffeur was already waiting at baggage claim.",
+  },
+  {
+    label: "Wedding",
+    quote: "The car was spotless and our whole wedding day ran right on time.",
+  },
+  {
+    label: "Corporate account",
+    quote:
+      "Booking rides for our clients takes a minute, and every driver is early.",
+  },
+];
 
 const testimonials = (market: Market): Testimonial[] =>
-  ["Airport transfer", "Wedding", "Corporate account"].map((service, i) => ({
-    name: `Google review 0${i + 1}`,
-    initials: "G",
-    role: `Rider, ${market.city}`,
-    service,
-    quote: PLACEHOLDER,
+  SAMPLES.map((s) => ({
+    ...s,
+    name: "Sample review",
+    initials: "S",
+    role: `Your real Google reviews go here · ${market.city}`,
   }));
 
 function Stars() {
@@ -71,12 +86,12 @@ export default function Testimonials() {
 
           <div className={styles.header}>
             <h2 id='testimonials-heading' className={styles.heading}>
-              Testimonials from Previous Clients
+              Testimonies
             </h2>
             <div className={styles.headerRight}>
               <p className={styles.intro}>
-                Early flights, big days and busy offices. Here&apos;s what our
-                riders across {market.region} tell us.
+                Early flights, big days and busy offices, across {market.region}
+                .
               </p>
               <div className={styles.headerBtn}>
                 <Button
@@ -94,14 +109,14 @@ export default function Testimonials() {
         <div className={styles.body}>
           <ul className={styles.names} aria-label='Choose a review'>
             {TESTIMONIALS.map((item, i) => (
-              <li key={item.name}>
+              <li key={item.label}>
                 <button
                   type='button'
                   className={`${styles.nameBtn} ${i === active ? styles.nameActive : ""}`}
                   aria-pressed={i === active}
                   onClick={() => setActive(i)}
                 >
-                  <span className={styles.nameText}>{item.name}</span>
+                  <span className={styles.nameText}>{item.label}</span>
                   <svg
                     className={styles.nameArrow}
                     viewBox='0 0 24 24'
@@ -135,7 +150,7 @@ export default function Testimonials() {
                 <span className={styles.authorName}>{t.name}</span>
                 <span className={styles.authorRole}>{t.role}</span>
               </span>
-              <span className={styles.service}>{t.service}</span>
+              <span className={styles.service}>{t.label}</span>
             </figcaption>
           </figure>
         </div>

@@ -7,14 +7,7 @@ import styles from "./ServiceDetail.module.css";
 /** Hero + sticky summary card + overview, approach, steps, what's
  *  included, who it's for and gallery. Words come from the market
  *  (serviceDetailsFor(market)). */
-export default function ServiceDetail({
-  data,
-  mark,
-}: {
-  data: Data;
-  /** The big mark beside the heading: the market's state ("AZ©"). */
-  mark: string;
-}) {
+export default function ServiceDetail({ data }: { data: Data }) {
   return (
     <>
       {/* ── Hero ── */}
@@ -29,9 +22,6 @@ export default function ServiceDetail({
               </h1>
               <p className={styles.intro}>{data.intro}</p>
             </div>
-            <p className={`${styles.year} h1`} aria-hidden='true'>
-              {mark}©
-            </p>
           </div>
 
           <div className={styles.heroImage}>

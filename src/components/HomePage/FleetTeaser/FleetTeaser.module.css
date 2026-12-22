@@ -46,6 +46,7 @@
 
 .stage {
   --f: 500px; /* final diamond size; JS fits it to the screen */
+  --cy: 0px; /* the cluster's centre, up from the screen's centre (JS) */
   position: sticky;
   top: 0;
   height: 100vh;
@@ -66,7 +67,7 @@
 }
 
 .hLine {
-  top: 50%;
+  top: calc(50% + var(--cy));
   left: 0;
   right: 0;
   height: 1px;
@@ -74,7 +75,7 @@
 
 .plus {
   position: absolute;
-  top: 50%;
+  top: calc(50% + var(--cy));
   left: 50%;
   transform: translate(-50%, -50%);
   font-family: var(--CreatoDisplayRegular);
@@ -178,10 +179,11 @@
   object-fit: contain;
 }
 
+/* Words scale with the diamond: 22px at full size, smaller on laptops */
 .name {
-  margin-top: 1.2rem;
+  margin-top: calc(var(--f) * 0.024);
   font-family: var(--CreatoDisplayMedium);
-  font-size: 22px;
+  font-size: clamp(15px, calc(var(--f) * 0.044), 22px);
   line-height: 1.1;
   letter-spacing: -0.4px;
   color: var(--black);
@@ -195,28 +197,37 @@
 
 .detailsName {
   font-family: var(--CreatoDisplayMedium);
-  font-size: 22px;
+  font-size: clamp(15px, calc(var(--f) * 0.044), 22px);
   line-height: 1.1;
   letter-spacing: -0.4px;
   color: var(--yellow);
 }
 
 .blurb {
-  margin-top: 1rem;
+  margin-top: calc(var(--f) * 0.02);
   font-family: var(--CreatoDisplayMedium);
-  font-size: 15px;
+  font-size: clamp(12px, calc(var(--f) * 0.03), 15px);
   line-height: 1.35;
   color: var(--black300);
 }
 
 .specs {
-  margin-top: 1.4rem;
+  margin-top: calc(var(--f) * 0.028);
   font-family: var(--IBMPlex);
   font-size: 11px;
   line-height: 1;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--white);
+}
+
+/* Small diamonds: a wider description, no specs line */
+.stage[data-size="s"] .details {
+  max-width: calc(var(--f) * 0.58);
+}
+
+.stage[data-size="s"] .specs {
+  display: none;
 }
 
 /* ── Hover / keyboard focus: black card with the description ── */
@@ -352,15 +363,6 @@
 
   .track {
     height: 240vh;
-  }
-
-  .name,
-  .detailsName {
-    font-size: 17px;
-  }
-
-  .blurb {
-    font-size: 12px;
   }
 
   .specs {

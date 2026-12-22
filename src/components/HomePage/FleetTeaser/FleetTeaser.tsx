@@ -41,6 +41,7 @@ export default function FleetTeaser({
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const ctaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -61,6 +62,8 @@ export default function FleetTeaser({
       if (stacked.matches) {
         cards.forEach((c) => c && (c.style.transform = ""));
         stage.style.removeProperty("--f");
+        stage.style.removeProperty("--cy");
+        delete stage.dataset.size;
         return;
       }
 
@@ -77,14 +80,25 @@ export default function FleetTeaser({
         : clamp((startTop - rect.top) / (startTop - endTop));
       const t = easeInOut(p);
 
-      // Final size: 500 (320 on tablets), smaller if the screen is too short
-      // to fit all four diamonds plus the CTA bar.
+      // The diamonds fill the space between the top of the screen and the
+      // CTA bar, centred in it. Final size: up to 500 (320 on tablets),
+      // smaller if that space is too short or too narrow.
+      const cta = ctaRef.current;
+      const ctaSpace = cta
+        ? cta.offsetHeight + parseFloat(getComputedStyle(cta).bottom) + 20
+        : 130;
+      const topRoom = 24;
+      const room = H - topRoom - ctaSpace;
       const maxF = tablet.matches ? 320 : 500;
-      const ctaRoom = 130;
-      const fitH = (H - ctaRoom * 2 - GAP * Math.SQRT2) / 2;
+      const fitH = (room - GAP * Math.SQRT2) / 2;
       const fitW = (W - 32 - GAP * Math.SQRT2) / 2;
       const F = Math.max(160, Math.min(maxF, fitH, fitW));
+      // How far the cluster's centre sits above the screen's centre.
+      const cy = topRoom + room / 2 - H / 2;
       stage.style.setProperty("--f", `${F}px`);
+      stage.style.setProperty("--cy", `${cy}px`);
+      // Small diamonds drop the description's line of specs.
+      stage.dataset.size = F < 340 ? "s" : "l";
 
       const scale = lerp(START_SIZE / F, 1, t);
       const o = F / 2 + GAP / Math.SQRT2; // centre offset when they meet
@@ -105,7 +119,7 @@ export default function FleetTeaser({
       cards.forEach((c, i) => {
         if (!c) return;
         const x = lerp(from[i][0], to[i][0], t);
-        const y = lerp(from[i][1], to[i][1], t);
+        const y = lerp(from[i][1], to[i][1] + cy, t);
         c.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) scale(${scale})`;
       });
     };
@@ -193,7 +207,7 @@ export default function FleetTeaser({
           </ul>
 
           {/* ── CTA bar ── */}
-          <div className={styles.ctaWrap}>
+          <div className={styles.ctaWrap} ref={ctaRef}>
             <div className={styles.cta}>
               <div className={styles.ctaLeft}>
                 <div className={styles.thumbs} aria-hidden='true'>

@@ -74,7 +74,6 @@ export default function WhoWeDrive() {
         </div>
 
         <div className={styles.meta}>
-          <span className={styles.metaText}>{market.stateCode}©</span>
           <span className={styles.metaText}>{market.label}</span>
         </div>
 

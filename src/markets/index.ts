@@ -55,14 +55,26 @@ export const STORY_PHOTO = {
   alt: "Man in a suit stepping into a car",
 };
 
-/** Chauffeur photos for airports without a photo of their own. */
+/** Real airport photos (curbside, terminal, apron) for airports without
+ *  a photo of their own. None shows a named airport, so any market can
+ *  use them, and four in a row are all different. */
 const AIRPORT_STAND_INS: Photo[] = [
-  { src: "/img7.jpg", alt: "Rider stepping out of a black SUV at a terminal" },
   {
-    src: "/img6.jpg",
-    alt: "Chauffeur waiting beside a black car on the tarmac",
+    src: "/images/airports/terminal-curb.jpg",
+    alt: "Cars lined up at an airport terminal's curb",
   },
-  { src: "/img9.jpg", alt: "Chauffeur's hand on the steering wheel" },
+  {
+    src: "/images/airports/jet-door.jpg",
+    alt: "A traveler stepping into a black car beside a jet",
+  },
+  {
+    src: "/images/airports/terminal-luggage.jpg",
+    alt: "Travelers with a suitcase and passport in a terminal",
+  },
+  {
+    src: "/images/airports/jet-stairs.jpg",
+    alt: "A passenger in a black car beside a jet's stairs",
+  },
 ];
 
 /** The airport's own photo, or a stand-in picked by where the photo sits

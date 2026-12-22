@@ -134,7 +134,7 @@ export default function ServicesSection({
   brandName: string;
 }) {
   const { top: TOP, bottom: BOTTOM } = cards(market);
-  const MARQUEE_TEXT = `Our Services © ${market.city}`;
+  const MARQUEE_TEXT = `Our Services · ${market.city}`;
   return (
     <section className={styles.section} aria-labelledby='services-heading'>
       {/* ── Marquee (decorative; the real heading is below) ── */}

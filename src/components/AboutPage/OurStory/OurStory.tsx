@@ -75,7 +75,7 @@ export default function OurStory({
               Based in {basedIn}
             </span>
             <h2 id='story-heading' className={`${styles.heading} h2`}>
-              Built for <span className={styles.nowrap}>{market.city}©</span>
+              Built for <span className={styles.nowrap}>{market.city}</span>
             </h2>
           </div>
 
