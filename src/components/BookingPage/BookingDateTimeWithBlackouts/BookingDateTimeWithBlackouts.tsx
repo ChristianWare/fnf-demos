@@ -1,7 +1,11 @@
 "use client";
 
+// The booking tool's pickup date and time, with the month's fully booked
+// days. Only the Rosé /book uses this tool now (Classic has Nier's,
+// src/designs/nier), so it shows Rosé's calendar (RoseDatePicker).
+
 import { useEffect, useMemo, useState } from "react";
-import BookingDateTimePicker from "@/components/BookingPage/BookingDateTimePicker/BookingDateTimePicker";
+import RoseDatePicker from "@/designs/rose/RoseDatePicker/RoseDatePicker";
 
 function monthFromYmd(ymd: string) {
   if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return null;
@@ -69,7 +73,7 @@ export default function BookingDateTimeWithBlackouts({
   }, [visibleMonth]);
 
   return (
-    <BookingDateTimePicker
+    <RoseDatePicker
       date={date}
       time={time}
       onChangeDate={onChangeDate}

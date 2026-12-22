@@ -1,0 +1,571 @@
+/* The Rosé booking tool's calendar: the Classic (Nier) calendar's layout in
+   Rosé's colours, type and corners. Colours by name in rose.css. */
+
+/* "Date" and "Time" in the serif, as the tool's other section titles */
+.sectionLabel {
+  font-family: var(--rose-serif) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  color: var(--rose-plum-deep) !important;
+}
+
+.wrap {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 3rem;
+}
+
+.header {
+  display: grid;
+  gap: 12px;
+}
+
+.topRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.controlsRow {
+  display: grid;
+  gap: 10px;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.controlsDesktop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.controlsMobile {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.monthLabel {
+  font-weight: 700;
+  font-family: var(--rose-sans);
+}
+
+.btn {
+  padding: 8px 12px;
+  border-radius: var(--rose-radius-sm);
+  background: transparent;
+  color: var(--rose-ink-soft);
+  border: 1px solid var(--stroke);
+  cursor: pointer;
+  text-decoration: none;
+  appearance: none;
+  line-height: 1;
+  font-family: var(--rose-sans);
+  white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* .btn:hover {
+  background: var(--rose-cream);
+  color: var(--black);
+} */
+
+.primary {
+  background: var(--rose-plum);
+  color: var(--rose-white);
+}
+
+.primary:hover {
+  background: var(--rose-plum-deep);
+}
+
+.iconBtn {
+  width: 42px;
+  height: 40px;
+  border-radius: var(--rose-radius-sm);
+  background: transparent;
+  color: var(--rose-ink);
+  border: 1px solid var(--stroke);
+  cursor: pointer;
+  font-family: var(--rose-sans);
+  font-size: 22px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.monthPicker {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: var(--rose-radius-sm);
+  border: 1px solid rgba(59, 15, 46, 0.18);
+  background: var(--rose-white);
+  font-family: var(--rose-sans);
+  line-height: 1;
+}
+
+.todayBtn {
+  padding: 10px 12px;
+}
+
+.gridHead {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  padding: 10px 10px 0 10px;
+  background: transparent;
+}
+
+.dowCell {
+  background-color: var(--rose-cream-deep);
+  padding: 8px;
+  text-align: center;
+  font-family: var(--rose-sans);
+  font-weight: 600;
+  border-radius: var(--rose-radius-sm);
+}
+
+.gridDays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  padding: 10px;
+}
+
+.dayCell {
+  border: 2px solid var(--stroke);
+  border-radius: var(--rose-radius-sm);
+  min-height: 52px;
+  padding: 10px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  cursor: pointer;
+  transition:
+    transform 0.08s ease,
+    background 0.12s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* .dayCell:hover {
+  background: var(--rose-white);
+  color: var(--black) !important;
+} */
+
+.dayNum {
+  font-family: var(--rose-sans);
+  font-weight: 700;
+  color: var(--rose-ink);
+  font-size: 14px;
+}
+
+/* .dayCell:hover .dayNum {
+  color: var(--black);
+} */
+
+.dayCellOther {
+  background: #f6f1f3;
+  border-color: #e6dde1;
+}
+
+.dayCellOther .dayNum {
+  color: #8b7e85;
+}
+
+.today {
+  background: var(--rose-pink);
+  border-color: var(--rose-pink-deep);
+  outline: 2px solid #4e94ec33;
+  outline-offset: 0;
+}
+
+.selected {
+  background: var(--black);
+}
+
+.selected .dayNum {
+  color: var(--cream);
+}
+
+.pastDay {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* .pastDay:hover {
+  background: transparent;
+} */
+
+.blackout::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(59, 15, 46, 0.08),
+    rgba(59, 15, 46, 0.08) 6px,
+    rgba(59, 15, 46, 0.02) 6px,
+    rgba(59, 15, 46, 0.02) 12px
+  );
+  z-index: 1;
+}
+
+.blackoutBadge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 2px solid rgba(59, 15, 46, 0.28);
+  background: var(--rose-white);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  line-height: 1;
+  z-index: 3;
+}
+
+.mobileLegend {
+  display: none;
+  gap: 10px;
+  padding: 0 10px 10px 10px;
+  flex-wrap: wrap;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--rose-sans);
+  font-size: 12px;
+  color: var(--rose-ink-soft);
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 15, 46, 0.2);
+}
+
+.legendToday {
+  background: var(--rose-pink);
+  border-color: var(--rose-pink-deep);
+}
+
+.legendSelected {
+  background: var(--rose-plum);
+  border-color: var(--rose-plum);
+}
+
+.legendPast {
+  background: #e6dde1;
+  border-color: #cdbfc6;
+}
+
+.timeBlock {
+  display: grid;
+  gap: 10px;
+}
+
+.timeTrigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px;
+  border-radius: var(--rose-radius-sm);
+  border: 2px solid var(--stroke);
+  background: var(--rose-white);
+  cursor: pointer;
+  font-family: var(--rose-sans);
+}
+
+.timeValue {
+  font-weight: 700;
+  color: var(--rose-plum);
+}
+
+.timeIcon {
+  opacity: 0.85;
+}
+
+.timeOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(59, 15, 46, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overscroll-behavior: contain;
+}
+
+.timePanel {
+  width: min(520px, 100%);
+  border-radius: var(--rose-radius);
+  border: 2px solid var(--stroke);
+  background: var(--white);
+  overflow: hidden;
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  max-height: calc(100vh - 32px);
+}
+
+.timePanelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.timePanelTitle {
+  font-family: var(--rose-sans);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--rose-plum);
+}
+
+.closeBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--rose-radius-sm);
+  border: 2px solid var(--stroke);
+  background: var(--rose-white);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-family: var(--rose-sans);
+}
+
+.quickRow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.quickChip {
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--stroke);
+  background: var(--rose-white);
+  cursor: pointer;
+  font-family: var(--rose-sans);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.timeColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.timeCol {
+  display: grid;
+  gap: 8px;
+}
+
+.colLabel {
+  font-family: var(--rose-sans);
+  font-weight: 700;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.pinnedChip {
+  width: 100%;
+  padding: 10px 10px;
+  border-radius: var(--rose-radius-sm);
+  border: 2px solid var(--rose-plum);
+  background: var(--rose-plum);
+  color: var(--rose-white);
+  cursor: pointer;
+  font-family: var(--rose-sans);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1;
+}
+
+.colList {
+  border: 2px solid var(--stroke);
+  border-radius: var(--rose-radius-sm);
+  background: var(--rose-white);
+  overflow: auto;
+  max-height: 240px;
+  padding: 8px;
+  display: grid;
+  gap: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.colItem {
+  padding: 10px 10px;
+  border-radius: var(--rose-radius-sm);
+  border: 2px solid var(--stroke);
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--rose-sans);
+  font-weight: 700;
+  text-align: center;
+}
+
+.colItemActive {
+  background: var(--rose-plum);
+  border-color: var(--rose-plum);
+  color: var(--rose-white);
+}
+
+.previewRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 2px solid var(--stroke);
+  border-radius: var(--rose-radius-sm);
+  background: var(--rose-white);
+  padding: 10px 12px;
+}
+
+.previewLabel {
+  font-family: var(--rose-sans);
+  font-weight: 700;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.previewValue {
+  font-family: var(--rose-sans);
+  font-weight: 700;
+}
+
+.timeFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.footerBtn {
+  padding: 10px 12px;
+  border-radius: var(--rose-radius-sm);
+  border: 2px solid var(--stroke);
+  background: var(--rose-white);
+  cursor: pointer;
+  font-family: var(--rose-sans);
+  font-weight: 700;
+}
+
+.footerPrimary {
+  background: var(--rose-plum);
+  border-color: var(--rose-plum);
+  color: var(--rose-white);
+}
+
+@media screen and (max-width: 568px) {
+  .topRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .controlsDesktop {
+    display: none;
+  }
+
+  .controlsMobile {
+    display: flex;
+  }
+
+  /* .gridHead {
+    display: none;
+  } */
+
+  .gridDays {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    padding: 10px;
+  }
+
+  .dayCell {
+    min-height: 44px;
+    padding: 8px;
+    border-radius: var(--rose-radius-sm);
+  }
+
+  .dayNum {
+    font-size: 13px;
+  }
+
+  .mobileLegend {
+    display: flex;
+  }
+
+  .timeOverlay {
+    align-items: center;
+    padding: 16px;
+  }
+
+  .timePanel {
+    width: 100%;
+    border-radius: var(--rose-radius);
+    border-left: 2px solid var(--stroke);
+    border-right: 2px solid var(--stroke);
+    border-bottom: 2px solid var(--stroke);
+    padding: 14px;
+    max-height: calc(100vh - 32px);
+  }
+
+  .colList {
+    max-height: 220px;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .iconBtn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .dayCell {
+    min-height: 40px;
+    padding: 7px;
+  }
+}
+
+/* "Date" or "Time" not filled in: outlined in red */
+.labelError {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: var(--rose-radius-sm);
+}

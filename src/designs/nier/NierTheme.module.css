@@ -1315,3 +1315,17 @@
     line-height: 1.2;
   }
 }
+
+/* Everything in Inter, as on Nier's site: the demo site's own classes
+   (.cardTitle and others) name Creato Display, and a class outweighs the
+   rules above. */
+:where(.theme) * {
+  font-family: var(--inter) !important;
+}
+
+/* The field cards' titles (Service, Pickup, Dropoff…): Nier's heading
+   tracking eased so the words don't crowd. Last, so it holds at every
+   width. */
+:where(.theme) :global(.cardTitle) {
+  letter-spacing: -0.3px;
+}
