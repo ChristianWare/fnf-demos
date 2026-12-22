@@ -81,13 +81,41 @@
   text-transform: none;
 }
 
-/* Small caps labels and table heads: the site's IBM Plex labels */
-.dash.dash :global(.label),
-.dash.dash th {
+/* Small caps labels: the site's IBM Plex labels */
+.dash.dash :global(.label) {
   font-family: var(--IBMPlex);
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.02em;
+}
+
+/* ── Lists (bookings, users, vehicles, balances, invoices…) ──
+   Every list in the admin and the dashboards is a <table>. Inside one,
+   the text runs a step heavier, as on Nier's: the regular text in
+   Creato's medium face and the bold text in its bold face, so a row's
+   main details (dates, names, services) stand out and the lines under
+   them (emails, "in 2d") stay a step lighter. The font names are
+   repointed here, so each cell keeps the weight its own stylesheet
+   picked. */
+.dash.dash table {
+  --CreatoDisplayRegular: var(--CreatoDisplayMedium);
+  --SofiaSansRegular: var(--CreatoDisplayMedium), system-ui, sans-serif;
+  --SofiaSansLight: var(--CreatoDisplayMedium), system-ui, sans-serif;
+  --SofiaSansBold: var(--CreatoDisplayBold), system-ui, sans-serif;
+
+  font-family: var(--CreatoDisplayMedium);
+  letter-spacing: normal;
+}
+
+/* Column heads: bold small caps in grey, spaced out */
+.dash.dash th {
+  font-family: var(--CreatoDisplayBold);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+  opacity: 1;
 }
 
 /* Page titles */
