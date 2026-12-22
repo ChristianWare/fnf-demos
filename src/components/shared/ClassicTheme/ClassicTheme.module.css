@@ -59,6 +59,13 @@
   --pb-create: var(--black);
   --pb-create-edge: var(--black);
 
+  /* The original faces, kept under other names: the detail rules below
+     repoint the Creato names to the bold face, and notes inside them
+     still need the regular one. Custom properties are worked out here,
+     so these keep the real faces wherever they're read. */
+  --face-regular: var(--CreatoDisplayRegular);
+  --face-medium: var(--CreatoDisplayMedium);
+
   /* Corners: the site's small radii */
   --bk-r: 4px;
   --bk-r-xs: 3px;
@@ -129,4 +136,42 @@
   font-size: 36px;
   line-height: 1.1;
   letter-spacing: -0.02em !important;
+}
+
+/* ── Detail pages (a booking, a trip, a user, a driver, a vehicle…) ──
+   The details are a small label (.emptyTitle, or an …infoLabel) and the
+   value after it. The values go in Creato Display Bold, as in the lists:
+   whatever follows a label, and the value classes the detail pages use
+   (…Value, …infoValue, …routeAddress, …keyVal). Their notes ("~5 min
+   wait") stay regular. */
+.dash.dash :global(.emptyTitle) ~ :not(:global(.emptyTitle)),
+.dash.dash
+  :where(
+    [class*="Value"],
+    [class*="infoValue"],
+    [class*="routeAddress"],
+    [class*="keyVal"]
+  ) {
+  --CreatoDisplayRegular: var(--CreatoDisplayBold);
+  --CreatoDisplayMedium: var(--CreatoDisplayBold);
+  --SofiaSansRegular: var(--CreatoDisplayBold), system-ui, sans-serif;
+  --SofiaSansLight: var(--CreatoDisplayBold), system-ui, sans-serif;
+  --SofiaSansBold: var(--CreatoDisplayBold), system-ui, sans-serif;
+
+  font-family: var(--CreatoDisplayBold);
+  letter-spacing: normal;
+}
+
+.dash.dash :global(.emptyTitle) ~ :global(.miniNote),
+.dash.dash :global(.emptyTitle) ~ * :global(.miniNote) {
+  font-family: var(--face-regular);
+}
+
+/* Values in navy at full strength, not the grey, faded small print */
+.dash.dash :global(.emptyTitle) ~ :global(.emptySmall),
+.dash.dash :global(.emptyTitle) ~ * :global(.emptySmall),
+.dash.dash :global(.emptyTitle) ~ :global(.subheading),
+.dash.dash :global(.emptyTitle) ~ * :global(.subheading) {
+  opacity: 1;
+  color: var(--black);
 }
