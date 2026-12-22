@@ -18,7 +18,7 @@
   font-family: var(--SofiaSansExtraCondensedExtraBold);
   font-size: 2.5rem;
   line-height: 0.95em;
-  text-transform: uppercase;
+  text-transform: var(--bk-caps, uppercase);
   color: var(--midnight);
 }
 

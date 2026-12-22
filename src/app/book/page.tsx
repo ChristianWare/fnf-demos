@@ -16,6 +16,7 @@ import { SITE } from "@/config/site";
 import { getDesign } from "@/lib/design";
 import RoseBookIntro from "@/designs/rose/RoseBookPage/RoseBookIntro";
 import roseBook from "@/designs/rose/RoseBookPage/RoseBook.module.css";
+import classic from "@/components/shared/ClassicTheme/ClassicTheme.module.css";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -218,7 +219,8 @@ export default async function BookPage({
 
   return (
     <DirtyFormProvider>
-      <main>
+      {/* The booking tool in the site's Classic look (ClassicTheme) */}
+      <main className={classic.tokens}>
         <Nav variant='dark' />
         <BookingPageIntro phone={phone} phoneTel={phoneTel} />
         {wizard}

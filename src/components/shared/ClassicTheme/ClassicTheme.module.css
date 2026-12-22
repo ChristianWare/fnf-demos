@@ -1,0 +1,100 @@
+/* ================================
+   The booking tool and the admin in Classic, dressed like the public site
+   They were built in another look (Sofia Sans condensed caps, beige
+   panels, gold and red). Their stylesheets use these colour and font
+   names, so here the names point at the public site's instead: Creato
+   Display, white and light grey, navy, and the topbar's yellow for small
+   highlights. The same way Rosé dresses them (RoseBook.module.css
+   .tokens). Nothing in the tools' code changes.
+
+   .tokens goes on the page's <main> (/book, /book/success, /book/track,
+   the admin). .dash adds the admin's shared classes (.cardTitle…), which
+   the dashboard theme sets in condensed caps.
+   ================================ */
+
+.tokens {
+  /* Colours */
+  --ivory: #f5f5f4;
+  --cream: #efefef;
+  --champagne: #e4e4e2;
+  --stroke: #e4e4e2;
+  --bronze: var(--black);
+  --gold: var(--yellow);
+  --accent: var(--black);
+  --accent600: var(--darkBlueii);
+  --accent100: #efefef;
+  --lighterBlue: #f5f5f4;
+  --lightBlue: #efefef;
+
+  /* Type: the site's Creato Display everywhere the tools used Sofia Sans */
+  --SofiaSansRegular: var(--CreatoDisplayRegular), system-ui, sans-serif;
+  --SofiaSansLight: var(--CreatoDisplayRegular), system-ui, sans-serif;
+  --SofiaSansBold: var(--CreatoDisplayMedium), system-ui, sans-serif;
+  --SofiaSansExtraCondensedBold:
+    var(--CreatoDisplayMedium), system-ui, sans-serif;
+  --SofiaSansExtraCondensedExtraBold:
+    var(--CreatoDisplayMedium), system-ui, sans-serif;
+
+  /* Headings in sentence case, a little smaller: Creato is wider than the
+     condensed face they were sized for */
+  --bk-caps: none;
+  --bk-head-grow: 0.85;
+  --bk-page-bg: var(--white);
+
+  /* Fields focus in navy, as the contact form's do */
+  --bk-focus: var(--black);
+  --bk-focus-ring: rgba(28, 35, 51, 0.1);
+
+  /* The accent is navy now, so the words on it are white */
+  --bk-on-accent: var(--white);
+  --bk-accent-hover: var(--darkBlueii);
+
+  /* The green "create" buttons (New booking, New service…) in the
+     site's navy */
+  --pb-create: var(--black);
+  --pb-create-edge: var(--black);
+
+  /* Corners: the site's small radii */
+  --bk-r: 4px;
+  --bk-r-xs: 3px;
+  --bk-r-lg: 6px;
+  --bk-btn-r: 3px;
+  --bk-btn-box-r: 50%;
+}
+
+/* ── The admin's shared classes ──
+   Doubled class names so these win over the dashboard theme whatever
+   order the sheets load in. */
+
+/* Card titles: the site's section headings, not condensed caps */
+.dash.dash :global(.cardTitle) {
+  border-bottom-width: 1px;
+  border-bottom-color: rgba(0, 0, 0, 0.12);
+  font-family: var(--CreatoDisplayMedium);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+/* Small caps labels and table heads: the site's IBM Plex labels */
+.dash.dash :global(.label),
+.dash.dash th {
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* Page titles */
+.dash.dash :global(h1.h2),
+.dash.dash :global(h2.h2) {
+  letter-spacing: -0.02em;
+}
+
+/* The section headings inside the admin's booking tool (<h2 class=
+   "underline">): the h4 size, not the marketing h2 */
+.dash.dash :global(h2.underline) {
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -0.02em !important;
+}

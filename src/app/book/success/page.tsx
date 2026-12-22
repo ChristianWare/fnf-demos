@@ -17,6 +17,7 @@ import { getCompanySettings } from "../../../../actions/admin/companySettings";
 import SuccessClient from "./SuccessClient";
 import EstimateDownload from "./EstimateDownload";
 import { getDesign } from "@/lib/design";
+import classic from "@/components/shared/ClassicTheme/ClassicTheme.module.css";
 import RoseBookSuccess from "@/designs/rose/RoseBookPage/RoseBookSuccess";
 import RoseFaq from "@/designs/rose/RoseFaq/RoseFaq";
 import styles from "./BookSuccess.module.css";
@@ -66,7 +67,7 @@ export default async function BookSuccessPage(props: {
   }
 
   return (
-    <main>
+    <main className={classic.tokens}>
       <Nav />
       <SuccessClient />
 

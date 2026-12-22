@@ -13,6 +13,7 @@ import { getDesign } from "@/lib/design";
 import RoseNav from "@/designs/rose/RoseNav/RoseNav";
 import roseBook from "@/designs/rose/RoseBookPage/RoseBook.module.css";
 import roseAdmin from "@/designs/rose/RoseAdmin/RoseAdmin.module.css";
+import classic from "@/components/shared/ClassicTheme/ClassicTheme.module.css";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -47,7 +48,11 @@ export default async function AdminLayout({
 
   return (
     <main
-      className={rose ? `${roseBook.tokens} ${roseAdmin.admin}` : undefined}
+      className={
+        rose
+          ? `${roseBook.tokens} ${roseAdmin.admin}`
+          : `${classic.tokens} ${classic.dash}`
+      }
     >
       {rose ? <RoseNav solid /> : <Nav background='white' />}
       <LayoutWrapper>

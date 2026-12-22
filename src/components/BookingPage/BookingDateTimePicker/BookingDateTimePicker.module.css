@@ -184,8 +184,8 @@
 
 .dayOpen:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(201, 162, 74, 0.35);
-  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--bk-focus-ring, rgba(201, 162, 74, 0.35));
+  border-color: var(--bk-focus, var(--gold));
 }
 
 .dayBooked {
@@ -268,8 +268,8 @@
 
 .select:focus {
   outline: none;
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(201, 162, 74, 0.25);
+  border-color: var(--bk-focus, var(--gold));
+  box-shadow: 0 0 0 3px var(--bk-focus-ring, rgba(201, 162, 74, 0.25));
 }
 
 /* No time picked after "Next". */
