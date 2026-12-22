@@ -7,8 +7,8 @@
    highlights. The same way Rosé dresses them (RoseBook.module.css
    .tokens). Nothing in the tools' code changes.
 
-   .tokens goes on the page's <main> (/book, /book/success, /book/track,
-   the admin). .dash adds the admin's shared classes (.cardTitle…), which
+   .tokens goes on the page's <main> (/book, /book/success, the admin and
+   the rider, driver and corporate dashboards). .dash adds the admin's shared classes (.cardTitle…), which
    the dashboard theme sets in condensed caps.
    ================================ */
 
@@ -40,6 +40,11 @@
   --bk-caps: none;
   --bk-head-grow: 0.85;
   --bk-page-bg: var(--white);
+
+  /* The dashboards' side and bottom navs: heavier than body text, and
+     bold for the current page */
+  --nav-font: var(--CreatoDisplayMedium), system-ui, sans-serif;
+  --nav-font-active: var(--CreatoDisplayBold), system-ui, sans-serif;
 
   /* Fields focus in navy, as the contact form's do */
   --bk-focus: var(--black);

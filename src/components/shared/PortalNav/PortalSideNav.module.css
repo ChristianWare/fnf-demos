@@ -65,8 +65,12 @@
   width: 100%;
   padding: 0.9rem 1.2rem;
   border-radius: var(--bk-r, 4px);
+  /* --nav-font: heavier in Classic (ClassicTheme). letter-spacing: the
+     list around it (globals.css ul) tightens text by 0.8px. */
+  font-family: var(--nav-font, var(--SofiaSansRegular));
   font-size: 1.6rem;
   line-height: 1.2;
+  letter-spacing: normal;
   color: var(--midnight);
   text-decoration: none;
   white-space: nowrap;
@@ -94,13 +98,16 @@
 
 .title {
   flex: 1;
+  /* Spans are navy by default (globals.css); take the link's colour, so
+     the current page reads on the accent. */
+  color: inherit;
 }
 
 /* --bk-on-accent: the words on the accent (white in Rosé); Classic keeps
    its colour. */
 .navLinkActive {
   background-color: var(--accent);
-  font-family: var(--SofiaSansBold);
+  font-family: var(--nav-font-active, var(--SofiaSansBold));
   color: var(--bk-on-accent, inherit);
 }
 
@@ -129,9 +136,10 @@
   border: 1px solid var(--stroke);
   border-radius: var(--bk-r, 4px);
   background-color: var(--white);
-  font-family: var(--SofiaSansRegular);
+  font-family: var(--nav-font, var(--SofiaSansRegular));
   font-size: 1.5rem;
   line-height: 1;
+  letter-spacing: normal;
   color: var(--midnight);
   text-decoration: none;
   white-space: nowrap;

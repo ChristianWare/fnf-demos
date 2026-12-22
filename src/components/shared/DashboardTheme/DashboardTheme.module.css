@@ -65,6 +65,16 @@
   color: var(--midnight);
 }
 
+/* .underline (globals.css) tightens its text by 1px for big headings;
+   the small caps titles need their own spacing back. */
+.theme :global(.emptyTitle.underline) {
+  letter-spacing: 0.06em !important;
+}
+
+.theme :global(.emptyTitleSmall.underline) {
+  letter-spacing: normal !important;
+}
+
 .theme :global(.emptyTitleSmall) {
   font-family: var(--SofiaSansBold);
   font-weight: normal;
