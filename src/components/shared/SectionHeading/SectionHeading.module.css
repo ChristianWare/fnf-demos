@@ -6,7 +6,7 @@
 }
 
 .dot {
-  background-color: var(--accent);
+  background-color: var(--warning);
   width: 12px;
   height: 12px;
   border-radius: 2px;
