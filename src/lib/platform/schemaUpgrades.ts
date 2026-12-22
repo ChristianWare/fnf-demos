@@ -4,12 +4,18 @@
 // server process), before anything reads it. New demos and the main site
 // (npm run db:push) already have it all, so it's one quick check.
 //
-// So far: service add-ons (the ServiceAddon table, three BookingAddon
-// columns). A demo that gets the table here also gets the default add-ons
-// (src/lib/booking/addonDefaults.ts), so its extra stops keep working.
+// So far:
+// - Service add-ons (the ServiceAddon table, three BookingAddon columns).
+//   A demo that gets the table here also gets the default add-ons
+//   (src/lib/booking/addonDefaults.ts), so its extra stops keep working.
+// - The shared logins (src/lib/platform/demoLogins.ts): a demo's own
+//   admin@<address>.example, driver@… and rider@… become admin@email.com,
+//   driver@email.com and rider@email.com, all with the shared password.
 
 import type { PrismaClient } from "@prisma/client";
+import bcrypt from "bcryptjs";
 import { missingDefaultAddons } from "@/lib/booking/addonDefaults";
+import { DEMO_LOGINS } from "@/lib/platform/demoLogins";
 
 const upgraded = new Map<PrismaClient, Promise<void>>();
 
@@ -31,6 +37,11 @@ export function upgradeDemoSchema(
 }
 
 async function run(client: PrismaClient, schema: string) {
+  await addons(client, schema);
+  await sharedLogins(client, schema);
+}
+
+async function addons(client: PrismaClient, schema: string) {
   const q = (name: string) => `"${schema}"."${name}"`;
 
   const [state] = await client.$queryRawUnsafe<
@@ -99,4 +110,31 @@ async function run(client: PrismaClient, schema: string) {
     },
     { maxWait: 10_000, timeout: 30_000 },
   );
+}
+
+let passwordHash: Promise<string> | null = null;
+
+async function sharedLogins(client: PrismaClient, schema: string) {
+  const users = `"${schema}"."User"`;
+  const [state] = await client.$queryRawUnsafe<{ done: boolean }[]>(
+    `SELECT EXISTS (SELECT 1 FROM ${users} WHERE email = $1) AS done`,
+    DEMO_LOGINS.admin,
+  );
+  if (state?.done) return;
+
+  passwordHash ??= bcrypt.hash(DEMO_LOGINS.password, 10);
+  const hash = await passwordHash;
+
+  // Only the three logins the demo was made with; anyone the prospect
+  // added keeps their own. Safe to repeat: a name that's taken is skipped.
+  for (const who of ["admin", "driver", "rider"] as const) {
+    await client.$executeRawUnsafe(
+      `UPDATE ${users} SET email = $1, password = $2
+        WHERE email LIKE $3
+          AND NOT EXISTS (SELECT 1 FROM ${users} WHERE email = $1)`,
+      DEMO_LOGINS[who],
+      hash,
+      `${who}@%.example`,
+    );
+  }
 }

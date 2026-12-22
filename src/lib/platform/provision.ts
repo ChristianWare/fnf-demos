@@ -11,8 +11,8 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { randomBytes } from "node:crypto";
 import bcrypt from "bcryptjs";
+import { DEMO_LOGINS } from "@/lib/platform/demoLogins";
 import { AirportLeg, Role, ServicePricingStrategy } from "@prisma/client";
 import { db } from "@/lib/db";
 import { cloudinary } from "@/lib/cloudinary";
@@ -143,14 +143,6 @@ async function deletePhotos(demoId: string) {
 }
 
 // ── Starting data ──
-
-/** Easy to read out on a call: no 0/O or 1/l. */
-function newPassword() {
-  const alphabet = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  return [...randomBytes(12)]
-    .map((b) => alphabet[b % alphabet.length])
-    .join("");
-}
 
 async function seed(
   demo: DemoRecord,
@@ -337,8 +329,6 @@ export async function createDemo(input: NewDemo) {
   const days = Math.min(Math.max(Math.round(input.days) || 30, 1), 90);
 
   const { id, schemaName } = newDemoId();
-  const loginPassword = newPassword();
-  const login = (who: string) => `${who}@${slug}.example`;
   await insertDemo({
     id,
     ref: input.ref.trim().slice(0, 100),
@@ -352,10 +342,11 @@ export async function createDemo(input: NewDemo) {
     phone: input.phone.trim(),
     heroUrl: null,
     aboutUrl: null,
-    adminEmail: login("admin"),
-    driverEmail: login("driver"),
-    riderEmail: login("rider"),
-    loginPassword,
+    // The same logins on every demo (src/lib/platform/demoLogins.ts).
+    adminEmail: DEMO_LOGINS.admin,
+    driverEmail: DEMO_LOGINS.driver,
+    riderEmail: DEMO_LOGINS.rider,
+    loginPassword: DEMO_LOGINS.password,
     expiresAt: new Date(Date.now() + days * 86_400_000),
   });
 

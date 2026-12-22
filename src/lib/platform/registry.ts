@@ -8,6 +8,7 @@
 
 import { randomBytes } from "node:crypto";
 import { prismaBase } from "./prismaBase";
+import { DEMO_LOGINS } from "./demoLogins";
 
 export type DemoStatus = "creating" | "live" | "expired" | "deleted" | "failed";
 
@@ -85,6 +86,15 @@ const DDL = [
   `CREATE INDEX IF NOT EXISTS demo_events_demo ON platform.demo_events (demo_id, at DESC)`,
   // Added later: demos made before it are Classic.
   `ALTER TABLE platform.demos ADD COLUMN IF NOT EXISTS design text NOT NULL DEFAULT 'classic'`,
+  // Added later: every demo shares one set of logins (demoLogins.ts).
+  // Demos made before it had their own; each demo's users are switched
+  // over the first time it's used (schemaUpgrades.ts).
+  `UPDATE platform.demos
+     SET admin_email = '${DEMO_LOGINS.admin}',
+         driver_email = '${DEMO_LOGINS.driver}',
+         rider_email = '${DEMO_LOGINS.rider}',
+         login_password = '${DEMO_LOGINS.password}'
+   WHERE admin_email <> '${DEMO_LOGINS.admin}'`,
 ];
 
 let ready: Promise<void> | null = null;
