@@ -249,6 +249,7 @@ export default function HomeBookingWidget({
   source,
   glass = false,
   showAuthLinks = true,
+  addresses = true,
 }: {
   serviceTypes: WidgetServiceTypeDTO[];
   vehicles: WidgetVehicleDTO[];
@@ -264,6 +265,9 @@ export default function HomeBookingWidget({
   glass?: boolean;
   /** Show the Log In / Create Account links in the header. */
   showAuthLinks?: boolean;
+  /** Show the pickup and drop-off address fields. Off in the home hero:
+   *  the addresses are filled in on /book. */
+  addresses?: boolean;
 }) {
   const router = useRouter();
   const plausible = usePlausible();
@@ -975,7 +979,7 @@ export default function HomeBookingWidget({
           </div>
 
           {/* ── Pickup address ── */}
-          {!usesPickupAirport && (
+          {addresses && !usesPickupAirport && (
             <div className={styles.field}>
               <label className='cardTitle h6'>Pickup</label>
               <input
@@ -989,7 +993,7 @@ export default function HomeBookingWidget({
           )}
 
           {/* ── Dropoff address ── */}
-          {!usesDropoffAirport && (
+          {addresses && !usesDropoffAirport && (
             <div className={styles.field}>
               <label className='cardTitle h6'>Dropoff</label>
               <input

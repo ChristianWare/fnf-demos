@@ -1,0 +1,1317 @@
+/* Nier Transportation's site look (its globals.css), kept inside .theme:
+   its colours, Inter, heading sizes and the shared classes its booking
+   tool uses (.input, .cardTitle, .miniNote…). For the Classic booking
+   page (src/designs/nier), so it looks and works like Nier's. The
+   :where() keeps each rule as light as it is on Nier's site, so the
+   tool's own styles still win where they should. */
+
+.theme {
+  --black: #000000;
+  --black400: #666666;
+  --black300: #b2b2b2;
+  --white: #ffffff;
+  --cream: #eae9e6;
+  --paragraph: #676767;
+  --accent: #d0311e;
+  --accent600: #b21a15;
+  --accent100: #f9d8d5;
+  --lightGray: #e0e0e0;
+  --lightGrayii: #eae7e7;
+  --stroke: #d8d6d2;
+  --strokeii: #a7a6a2;
+  --blue: #2563eb;
+  --lighterBlue: linear-gradient(135deg, #3b82f614 0%, #2563eb1f 100%);
+  --lightBlue: #2563eb33;
+  --green: rgb(22, 163, 74);
+  --lightGreen: #16a34a4d;
+  --lighterGreen: #bfe8cc;
+  --lightestGreen: #4e94ec33;
+  --darkGreen: #0b7547;
+  --darkPurple: #6b0080;
+  --red: #dc2626;
+  --darkRed: #8b1a1a;
+  --yellow: #ffca44;
+  --warning: #f59e0b;
+  --warning300: #ffedd5;
+  --lightYellow: #fff8d9;
+  --darkYellow: #745000;
+  --stickyTop: 20vh;
+  --cardGap: 1rem;
+  --cardMinH: clamp(300px, 20vh, 480px);
+  --cardStep: 28vh;
+  --fadeDur: 340ms;
+}
+
+:where(.theme),
+:where(.theme) * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  line-height: 110%;
+  scroll-behavior: smooth;
+  scroll-margin-top: 90px;
+  /* 
+  
+  */
+  /* scroll-margin-top: 440px; */
+  -webkit-tap-highlight-color: transparent;
+  font-family: var(--inter);
+  /* overscroll-behavior: none; */
+}
+
+:where(.theme) {
+  font-size: 1.6rem;
+}
+
+:where(.theme) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.theme) h1,
+:where(.theme) h2,
+:where(.theme) h3,
+:where(.theme) h4,
+:where(.theme) h5,
+:where(.theme) h6,
+:where(.theme) span {
+  color: var(--black);
+  font-family: var(--inter);
+  /* hyphens: auto; */
+}
+
+:where(.theme) h1,
+:where(.theme) :global(.h1) {
+  font-size: 5.4rem;
+  font-weight: 500;
+  line-height: 1.1em;
+  letter-spacing: -2.2px;
+}
+
+:where(.theme) h2,
+:where(.theme) :global(.h2) {
+  font-size: 4rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -2.2px;
+}
+
+:where(.theme) h3,
+:where(.theme) :global(.h3) {
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 1.2em;
+  letter-spacing: -1.6px;
+}
+
+:where(.theme) h4,
+:where(.theme) :global(.h4) {
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 1.2em;
+  letter-spacing: -1.3px;
+}
+
+:where(.theme) h5,
+:where(.theme) :global(.h5) {
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+:where(.theme) h6,
+:where(.theme) :global(.h6) {
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+:where(.theme) button {
+  border: none;
+  background-color: transparent;
+  outline: none;
+}
+
+:where(.theme) p,
+:where(.theme) ul,
+:where(.theme) input,
+:where(.theme) textarea {
+  hyphens: auto;
+  font-size: 1.6rem;
+  line-height: 1.5em;
+  font-weight: 500;
+  letter-spacing: -0.8px;
+  hyphens: auto;
+  color: var(--black);
+}
+
+:where(.theme) textarea {
+  letter-spacing: normal;
+}
+
+:where(.theme) input:focus,
+:where(.theme) textarea:focus,
+:where(.theme) select:focus {
+  outline: none;
+}
+
+/* ── Checkboxes: a raised box that presses in, red with a white tick when
+   on. :where() keeps this at zero weight, so a page's own checkbox styles
+   (sizes, hidden inputs behind custom switches) still win. The --check-*
+   values are shared with the drawn checkboxes (Bookings, My trips). ── */
+.theme {
+  --check-off-bg: linear-gradient(180deg, #ffffff 0%, #ebe9e4 100%);
+  --check-on-bg: linear-gradient(180deg, #e65a43 0%, #c4280f 100%);
+  --check-off-border: #c7c3bc;
+  --check-on-border: #a8200b;
+  --check-off-shadow:
+    inset 0 1px 0 #ffffff, inset 0 -1px 2px rgba(0, 0, 0, 0.05),
+    0 1px 1px rgba(0, 0, 0, 0.14), 0 2px 5px rgba(0, 0, 0, 0.08);
+  --check-on-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(150, 28, 10, 0.4),
+    0 3px 8px rgba(150, 28, 10, 0.22);
+  --check-pressed-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.18), 0 0 1px rgba(0, 0, 0, 0.12);
+  --check-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.6 8.4l2.9 2.9 5.9-6.6' fill='none' stroke='white' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --check-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' fill='none' stroke='white' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+:where(.theme) :where(input[type="checkbox"]) {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin: 0;
+  border: 1px solid var(--check-off-border);
+  border-radius: 5px;
+  background: var(--check-off-bg);
+  box-shadow: var(--check-off-shadow);
+  vertical-align: middle;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.12s ease;
+}
+
+:where(.theme) :where(input[type="checkbox"]):checked,
+:where(.theme) :where(input[type="checkbox"]):indeterminate {
+  border-color: var(--check-on-border);
+  background:
+    var(--check-tick) center / 78% no-repeat,
+    var(--check-on-bg);
+  box-shadow: var(--check-on-shadow);
+}
+
+:where(.theme) :where(input[type="checkbox"]):indeterminate {
+  background:
+    var(--check-dash) center / 78% no-repeat,
+    var(--check-on-bg);
+}
+
+:where(.theme) :where(input[type="checkbox"]):active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: var(--check-pressed-shadow);
+}
+
+:where(.theme) :where(input[type="checkbox"]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+:where(.theme) :where(input[type="checkbox"]):disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  :where(.theme)
+    :where(input[type="checkbox"]):hover:not(:disabled):not(:active) {
+    transform: translateY(-1px);
+    border-color: #b3aea6;
+  }
+
+  :where(.theme)
+    :where(input[type="checkbox"]):checked:hover:not(:disabled):not(:active) {
+    border-color: var(--check-on-border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.theme) :where(input[type="checkbox"]) {
+    transition: none;
+  }
+}
+
+:where(.theme) :global(.stat) {
+  font-size: 8rem;
+  font-weight: 900;
+  letter-spacing: -3px;
+}
+
+/* .toastFont {
+  font-family: var(--ABCSocialLight);
+} */
+
+/* ::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+  background: var(--secondary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+::selection {
+  background: var(--secondary);
+}
+::-moz-selection {
+  background: var(--secondary);
+} */
+
+/* ::selection {
+  background: var(--orange);
+  color: var(--black);
+}
+::-moz-selection {
+  background: var(--orange);
+  color: var(--black);
+} */
+
+@media screen and (max-width: 1268px) {
+  :where(.theme) h1,
+  :where(.theme) :global(.h1) {
+    font-size: 4.8rem;
+  }
+  :where(.theme) h2,
+  :where(.theme) :global(.h2) {
+    font-size: 3.8rem;
+  }
+}
+
+@media screen and (max-width: 968px) {
+  :where(.theme) p {
+    font-size: 113.7%;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  :where(.theme) h1,
+  :where(.theme) :global(.h1) {
+    font-size: 4.2rem;
+  }
+
+  :where(.theme) h2,
+  :where(.theme) :global(.h2) {
+    font-size: 3.4rem;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  :where(.theme) h1,
+  :where(.theme) :global(.h1) {
+    letter-spacing: -1px;
+    font-size: 42px;
+  }
+
+  :where(.theme) h2,
+  :where(.theme) :global(.h2) {
+    letter-spacing: -1px;
+    font-size: 30px;
+    /* line-height: 1em; */
+  }
+
+  :where(.theme) h3,
+  :where(.theme) :global(.h3) {
+    font-size: 2.8rem;
+    letter-spacing: -0.5px;
+  }
+
+  :where(.theme) h1,
+  :where(.theme) h2,
+  :where(.theme) :global(.h2),
+  :where(.theme) h3,
+  :where(.theme) :global(.h3),
+  :where(.theme) h4,
+  :where(.theme) :global(.h4),
+  :where(.theme) h5,
+  :where(.theme) :global(.h5),
+  :where(.theme) h6,
+  :where(.theme) :global(.h6) {
+    text-transform: uppercase;
+    font-weight: 700 !important;
+  }
+
+  :where(.theme) :global(.h4) {
+    letter-spacing: -0.5px;
+  }
+
+  :where(.theme) p {
+    font-size: 16px;
+  }
+
+  :where(.theme) :global(.stat) {
+    font-size: 7.5rem;
+    letter-spacing: -2px;
+  }
+
+  :where(.theme) :global(.badge) {
+    overflow: ellipsis;
+  }
+}
+
+/* .toastFont {
+} */
+
+/* Only use in production */
+/* @media screen and (max-width: 480px) {
+  h1 {
+    letter-spacing: -2.5px;
+  }
+  h2 {
+    letter-spacing: -1.5px;
+    line-height: 120%;
+  }
+} */
+
+/* .toastFont {
+  font-family: var(--roboto);
+} */
+
+/* dashboard styles */
+
+:where(.theme) :global(.container) {
+  display: grid;
+  gap: 3rem;
+  width: 100%;
+}
+
+:where(.theme) :global(.header) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+:where(.theme) :global(.heading) {
+  border-bottom: 2px solid var(--stroke);
+  width: 100%;
+  padding-bottom: 1rem;
+  /* text-transform: capitalize; */
+}
+
+:where(.theme) :global(.tabs) {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+:where(.theme) :global(.tab) {
+  text-decoration: none;
+  border: 1px solid var(--stroke);
+  background: var(--cream);
+  color: var(--black);
+  border-radius: 5px;
+  padding: 0.7rem 1rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:where(.theme) :global(.tabActive) {
+  background: var(--black);
+  color: var(--white) !important;
+  border-color: var(--black);
+}
+
+:where(.theme) :global(.count) {
+  background: rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--stroke);
+  color: inherit;
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  font-size: 1.4rem;
+}
+
+:where(.theme) :global(.tabActive) :global(.count) {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+:where(.theme) :global(.empty) {
+  background: var(--white);
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+:where(.theme) :global(.cardTitle) {
+  margin: 0;
+  background-color: var(--cream);
+  padding: 1rem;
+  border-radius: 5px;
+  text-transform: capitalize;
+  width: 100%;
+}
+
+:where(.theme) :global(.emptyTitle) {
+  font-weight: 900;
+  font-size: 1.6rem;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  width: 100%;
+}
+
+:where(.theme) :global(.emptyTitleSmall) {
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+
+:where(.theme) :global(.emptyCopy),
+:where(.theme) :global(.val) {
+  font-size: 1.4rem;
+  color: var(--paragraph);
+  letter-spacing: -0.5px;
+}
+
+:where(.theme) :global(.emptySmall),
+:where(.theme) th {
+  opacity: 0.75;
+  font-size: 14px;
+  letter-spacing: -0.09px;
+}
+
+:where(.theme) :global(.miniNote) {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--paragraph);
+  opacity: 0.85;
+  letter-spacing: normal;
+}
+
+:where(.theme) :global(.actionsRow) {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+:where(.theme) :global(.btnContainer) {
+  margin-top: 2rem;
+}
+
+:where(.theme) :global(.banner) {
+  border: 1px solid var(--stroke);
+  border-radius: 5px;
+  padding: 0.9rem 1rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+:where(.theme) :global(.bannerOk) {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--darkGreen);
+}
+
+:where(.theme) :global(.bannerError) {
+  background: rgba(255, 0, 0, 0.08);
+  color: var(--darkRed);
+}
+
+:where(.theme) :global(.label) {
+  display: grid;
+  gap: 1rem;
+  font-size: 1.4rem;
+  color: var(--paragraph);
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+/* Buttons and badges */
+
+:where(.theme) :global(.pill) {
+  font-size: 1.4rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  font-size: 1.4rem;
+  line-height: 1.5;
+  font-weight: 700;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+:where(.theme) :global(.pillGood) {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--darkGreen);
+}
+
+:where(.theme) :global(.pillWarn) {
+  background: rgba(255, 200, 9, 0.25);
+  color: var(--darkYellow);
+}
+
+:where(.theme) :global(.pillBad) {
+  background: rgba(255, 9, 9, 0.25);
+  color: var(--accent);
+}
+
+:where(.theme) :global(.badge) {
+  font-size: 1.4rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  white-space: nowrap;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  width: fit-content;
+  text-transform: uppercase;
+  line-height: 1;
+  word-break: break-all;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:where(.theme) :global(.badge_neutral) {
+  background: rgba(0, 0, 0, 0.04);
+  background-color: var(--lightGray);
+}
+
+:where(.theme) :global(.badge_warn) {
+  background: rgba(255, 200, 9, 0.04);
+  background-color: var(--yellow);
+  color: var(--darkYellow);
+}
+
+:where(.theme) :global(.badge_good) {
+  background: rgba(22, 163, 74, 0.3);
+  color: var(--darkGreen);
+}
+
+:where(.theme) :global(.badge_accent) {
+  background: rgba(255, 200, 9, 0.25);
+  color: var(--darkYellow);
+}
+
+:where(.theme) :global(.badge_purple) {
+  background: rgba(128, 0, 128, 0.25);
+  color: var(--darkPurple);
+}
+
+:where(.theme) :global(.badge_bad) {
+  background: rgba(255, 0, 0, 0.08);
+  color: var(--red);
+  color: var(--darkRed);
+}
+
+:where(.theme) :global(.primaryBtn),
+:where(.theme) :global(.secondaryBtn),
+:where(.theme) :global(.tertiaryBtn),
+:where(.theme) :global(.warningBtn),
+:where(.theme) :global(.dangerBtn),
+:where(.theme) :global(.neutralBtn),
+:where(.theme) :global(.goodBtn),
+:where(.theme) :global(.blueBtn),
+:where(.theme) :global(.goodBtnii) {
+  text-decoration: none;
+  border-radius: 5px;
+  padding: 0.9rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: capitalize;
+  white-space: nowrap;
+  border: 1px solid var(--stroke);
+  cursor: pointer;
+  transition: all 0.2s ease-in;
+}
+
+:where(.theme) :global(.primaryBtn) {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+
+:where(.theme) :global(.primaryBtn):hover {
+  background: var(--black400);
+  border-color: var(--black);
+}
+
+:where(.theme) :global(.secondaryBtn) {
+  background: var(--cream);
+  color: var(--black);
+}
+
+:where(.theme) :global(.tertiaryBtn) {
+  background: transparent;
+  color: var(--black);
+}
+
+:where(.theme) :global(.blueBtn) {
+  background: var(--blue);
+  color: var(--white);
+  border: 1px solid var(--blue);
+}
+
+:where(.theme) :global(.tertiaryBtn):disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+:where(.theme) :global(.dangerBtn) {
+  background: var(--darkRed);
+  color: var(--cream);
+  border: 1px solid rgba(255, 0, 0, 0.28);
+}
+
+:where(.theme) :global(.warningBtn) {
+  background: var(--yellow);
+  color: var(--darkYellow);
+  border: 1px solid var(--darkYellow);
+}
+
+:where(.theme) :global(.neutralBtn) {
+  background: var(--lightGray);
+  color: var(--black400);
+  border: 1px solid var(--stroke);
+}
+
+:where(.theme) :global(.dangerBtn):hover {
+  background: var(--accent600);
+}
+
+:where(.theme) :global(.goodBtn) {
+  background: var(--lightGreen);
+  color: var(--darkGreen);
+  border: 1px solid rgba(22, 163, 74, 0.28);
+}
+
+:where(.theme) :global(.goodBtnii) {
+  background: var(--green);
+  color: var(--white);
+  border: 1px solid rgba(22, 163, 74, 0.28);
+}
+
+:where(.theme) :global(.backBtn) {
+  color: var(--blue);
+  border-bottom: 1px solid var(--blue);
+  width: fit-content;
+  padding-bottom: 0.1rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+}
+
+:where(.theme) :global(.backArrow) {
+  transform: rotate(-90deg);
+}
+
+:where(.theme) :global(.redBorder) {
+  border: 1px solid var(--accent);
+}
+
+:where(.theme) :global(.yellowBorder) {
+  border: 1px solid var(--yellow);
+}
+
+:where(.theme) :global(.underline) {
+  border-bottom: 2px solid var(--stroke);
+  padding-bottom: 1rem;
+}
+
+:where(.theme) :global(.countPill) {
+  border: 1px solid var(--strokeii);
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0.7rem;
+  padding-left: 0.7rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:where(.theme) :global(.countPillWhiteText) {
+  color: var(--white);
+}
+
+:where(.theme) :global(.input) {
+  padding: 0.75rem 0rem;
+  border: none;
+  border-bottom: 3px solid var(--stroke);
+  background: white;
+  font-size: 1.6rem;
+  color: var(--black);
+  font-weight: 500;
+  width: 100%;
+}
+
+:where(.theme) :global(.input)::placeholder {
+  opacity: 0.4;
+}
+
+:where(.theme) :global(.inputBorder) {
+  padding: 0.75rem 1rem;
+  border-radius: 7px;
+  border: 3px solid var(--stroke);
+  background: white;
+  color: var(--paragraph);
+}
+
+:where(.theme) :global(.inputBorder)::placeholder {
+  opacity: 0.4;
+}
+
+:where(.theme) :global(.select) {
+  width: 100%;
+  border: 1px solid var(--stroke);
+  background: var(--white);
+  color: var(--paragraph);
+  font-size: 1.6rem;
+  font-weight: 500;
+  border-radius: 5px;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:where(.theme) :global(.selectBorder) {
+  width: 100%;
+  border: 1px solid var(--black400);
+  background: var(--white);
+  color: var(--black);
+  font-size: 1.6rem;
+  font-weight: 500;
+  border-radius: 7px;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3e%3cpath d='M6 9l6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 1.5em 1.5em;
+  padding-right: 4.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 7px;
+  border: 3px solid var(--stroke);
+}
+
+:where(.theme) :global(.box) {
+  border: 2px solid var(--stroke);
+  border-radius: 10px;
+  padding: 2rem;
+}
+
+:where(.theme) :global(.pac-container) {
+  z-index: 999999 !important;
+}
+
+:where(.theme) :global(.bgWhite) {
+  background-color: var(--white);
+}
+
+:where(.theme) :global(.cellStrong) {
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+:where(.theme) :global(.kpiValue) {
+  letter-spacing: -0.02em;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+:where(.theme) :global(.colorRed) {
+  color: var(--accent600);
+}
+
+:where(.theme) :global(.fw700) {
+  font-weight: 700;
+}
+
+:where(.theme) :global(.uppercase) {
+  text-transform: uppercase;
+}
+
+:where(.theme) :global(.rangeSubmitBtn) {
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  background: rgba(0, 0, 0, 0.92);
+  color: white;
+  cursor: pointer;
+}
+
+:where(.theme) :global(.subheading) {
+  color: var(--paragraph);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+:where(.theme) :global(.select) {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  font-size: 1.4rem;
+  border-radius: 5px;
+}
+
+:where(.theme) :global(.card-highlight) {
+  animation: cardGlow 0.3s ease-out forwards;
+  box-shadow:
+    0 0 0 3px rgba(34, 197, 94, 0.5),
+    0 0 20px rgba(34, 197, 94, 0.3) !important;
+  border-color: #22c55e !important;
+}
+
+/* Fade out animation */
+:where(.theme) :global(.card-highlight-fade) {
+  animation: cardGlowFade 0.3s ease-out forwards;
+}
+
+:where(.theme) :global(.card-highlight) {
+  box-shadow:
+    0 0 0 3px rgba(34, 197, 94, 0.5),
+    0 0 20px rgba(34, 197, 94, 0.3);
+  border-color: #22c55e !important;
+  transition:
+    box-shadow 0.3s ease-out,
+    border-color 0.3s ease-out;
+}
+
+/* Smooth fade out - uses transition instead of abrupt animation */
+:where(.theme) :global(.card-highlight-fade) {
+  box-shadow:
+    0 0 0 0 rgba(34, 197, 94, 0),
+    0 0 0 rgba(34, 197, 94, 0);
+  border-color: var(--stroke) !important;
+  transition:
+    box-shadow 0.3s ease-out,
+    border-color 0.3s ease-out;
+}
+
+@keyframes cardGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    border-color: var(--stroke);
+  }
+  100% {
+    box-shadow:
+      0 0 0 3px rgba(34, 197, 94, 0.5),
+      0 0 20px rgba(34, 197, 94, 0.3);
+    border-color: #22c55e;
+  }
+}
+
+@keyframes cardGlowFade {
+  0% {
+    box-shadow:
+      0 0 0 3px rgba(34, 197, 94, 0.5),
+      0 0 20px rgba(34, 197, 94, 0.3);
+    border-color: #22c55e;
+  }
+  100% {
+    box-shadow: none;
+    border-color: var(--stroke);
+  }
+}
+
+/* ============================================
+   Wizard Field Highlight Animation
+   ============================================ */
+
+:where(.theme) :global(.wizard-field-highlight) {
+  border-radius: 10px;
+  outline: 4px solid var(--lightestGreen);
+  background-color: var(--lighterGreen);
+  transition:
+    outline-color 1s ease,
+    background-color 1s ease;
+}
+
+:where(.theme) :global(.wizard-field-highlight-fade) {
+  outline-color: transparent;
+  background-color: transparent;
+}
+
+:where(.theme) :global(.rotateArrow) {
+  transform: rotate(90deg);
+}
+
+:where(.theme) :global(.sectionDivider) {
+  height: 1px;
+  background: var(--stroke);
+  margin: 1rem 0;
+  width: 100%;
+}
+
+/* ── Prevent iOS auto-zoom on input focus ── */
+@media screen and (max-width: 768px) {
+  :where(.theme) input,
+  :where(.theme) select,
+  :where(.theme) textarea,
+  :where(.theme) :global(.input),
+  :where(.theme) :global(.inputBorder),
+  :where(.theme) :global(.select),
+  :where(.theme) :global(.selectBorder) {
+    font-size: 16px !important;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  :where(.theme) h1,
+  :where(.theme) :global(.h1) {
+    letter-spacing: -1.5px;
+    font-size: 35px;
+  }
+}
+
+/* While a page loads (see NavProgress), the admin content fades slightly. */
+:where(.theme) [data-refresh-area] {
+  transition: opacity 0.2s ease;
+}
+
+/* Phones: every h1 in capitals, whatever its own styles say, and the
+   cream card titles (.cardTitle) in capitals with tight tracking.
+   Dashboards keep their own card titles (DashboardTheme). */
+@media screen and (max-width: 568px) {
+  :where(.theme) h1,
+  :where(.theme) :global(.h1) {
+    text-transform: uppercase !important;
+  }
+
+  :where(.theme) :global(.cardTitle) {
+    text-transform: uppercase;
+    letter-spacing: -0.2px;
+  }
+}
+
+/* ── Against the demo site's own styles ──
+   The demo site sets its headings and paragraphs in Creato Display, at
+   other sizes, and names its own font for --interTight. Inside .theme
+   they go back to Nier's: Inter, and Nier's heading sizes at every width
+   (written out at each width where the demo site changes them). */
+.theme {
+  --interTight: var(--inter);
+}
+
+:where(.theme)
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    span,
+    a,
+    li,
+    label,
+    button,
+    input,
+    select,
+    textarea,
+    th,
+    td,
+    strong,
+    small
+  ) {
+  font-family: var(--inter);
+}
+
+@media screen and (max-width: 1468px) {
+  :where(.theme) h1,
+  :where(.theme) :global(.h1) {
+    font-size: 5.4rem;
+    letter-spacing: -2.2px;
+    line-height: 1.1em;
+  }
+
+  :where(.theme) h2,
+  :where(.theme) :global(.h2) {
+    font-size: 4rem;
+    letter-spacing: -2.2px;
+    line-height: 1.2;
+  }
+
+  :where(.theme) h3,
+  :where(.theme) :global(.h3) {
+    font-size: 3rem;
+    letter-spacing: -1.6px;
+    line-height: 1.2em;
+  }
+
+  :where(.theme) h4,
+  :where(.theme) :global(.h4) {
+    font-size: 2.4rem;
+    letter-spacing: -1.3px;
+    line-height: 1.2em;
+  }
+
+  :where(.theme) h5,
+  :where(.theme) :global(.h5) {
+    font-size: 2rem;
+    letter-spacing: -1px;
+    line-height: 1.2;
+  }
+
+  :where(.theme) h6,
+  :where(.theme) :global(.h6) {
+    font-size: 1.8rem;
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+  }
+}
+
+@media screen and (max-width: 1268px) {
+  :where(.theme) h1,
+  :where(.theme) :global(.h1) {
+    font-size: 4.8rem;
+    letter-spacing: -2.2px;
+    line-height: 1.1em;
+  }
+
+  :where(.theme) h2,
+  :where(.theme) :global(.h2) {
+    font-size: 3.8rem;
+    letter-spacing: -2.2px;
+    line-height: 1.2;
+  }
+
+  :where(.theme) h3,
+  :where(.theme) :global(.h3) {
+    font-size: 3rem;
+    letter-spacing: -1.6px;
+    line-height: 1.2em;
+  }
+
+  :where(.theme) h4,
+  :where(.theme) :global(.h4) {
+    font-size: 2.4rem;
+    letter-spacing: -1.3px;
+    line-height: 1.2em;
+  }
+
+  :where(.theme) h5,
+  :where(.theme) :global(.h5) {
+    font-size: 2rem;
+    letter-spacing: -1px;
+    line-height: 1.2;
+  }
+
+  :where(.theme) h6,
+  :where(.theme) :global(.h6) {
+    font-size: 1.8rem;
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+  }
+}
+
+@media screen and (max-width: 968px) {
+  :where(.theme) h1,
+  :where(.theme) :global(.h1) {
+    font-size: 4.8rem;
+    letter-spacing: -2.2px;
+    line-height: 1.1em;
+  }
+
+  :where(.theme) h2,
+  :where(.theme) :global(.h2) {
+    font-size: 3.8rem;
+    letter-spacing: -2.2px;
+    line-height: 1.2;
+  }
+
+  :where(.theme) h3,
+  :where(.theme) :global(.h3) {
+    font-size: 3rem;
+    letter-spacing: -1.6px;
+    line-height: 1.2em;
+  }
+
+  :where(.theme) h4,
+  :where(.theme) :global(.h4) {
+    font-size: 2.4rem;
+    letter-spacing: -1.3px;
+    line-height: 1.2em;
+  }
+
+  :where(.theme) h5,
+  :where(.theme) :global(.h5) {
+    font-size: 2rem;
+    letter-spacing: -1px;
+    line-height: 1.2;
+  }
+
+  :where(.theme) h6,
+  :where(.theme) :global(.h6) {
+    font-size: 1.8rem;
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  :where(.theme) h1,
+  :where(.theme) :global(.h1) {
+    font-size: 4.2rem;
+    letter-spacing: -2.2px;
+    line-height: 1.1em;
+  }
+
+  :where(.theme) h2,
+  :where(.theme) :global(.h2) {
+    font-size: 3.4rem;
+    letter-spacing: -2.2px;
+    line-height: 1.2;
+  }
+
+  :where(.theme) h3,
+  :where(.theme) :global(.h3) {
+    font-size: 3rem;
+    letter-spacing: -1.6px;
+    line-height: 1.2em;
+  }
+
+  :where(.theme) h4,
+  :where(.theme) :global(.h4) {
+    font-size: 2.4rem;
+    letter-spacing: -1.3px;
+    line-height: 1.2em;
+  }
+
+  :where(.theme) h5,
+  :where(.theme) :global(.h5) {
+    font-size: 2rem;
+    letter-spacing: -1px;
+    line-height: 1.2;
+  }
+
+  :where(.theme) h6,
+  :where(.theme) :global(.h6) {
+    font-size: 1.8rem;
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  :where(.theme) h1,
+  :where(.theme) :global(.h1) {
+    font-size: 42px;
+    letter-spacing: -1px;
+    line-height: 1.1em;
+  }
+
+  :where(.theme) h2,
+  :where(.theme) :global(.h2) {
+    font-size: 30px;
+    letter-spacing: -1px;
+    line-height: 1.2;
+  }
+
+  :where(.theme) h3,
+  :where(.theme) :global(.h3) {
+    font-size: 2.8rem;
+    letter-spacing: -0.5px;
+    line-height: 1.2em;
+  }
+
+  :where(.theme) h4,
+  :where(.theme) :global(.h4) {
+    font-size: 2.4rem;
+    letter-spacing: -1.3px;
+    line-height: 1.2em;
+  }
+
+  :where(.theme) h5,
+  :where(.theme) :global(.h5) {
+    font-size: 2rem;
+    letter-spacing: -1px;
+    line-height: 1.2;
+  }
+
+  :where(.theme) h6,
+  :where(.theme) :global(.h6) {
+    font-size: 1.8rem;
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  :where(.theme) h1,
+  :where(.theme) :global(.h1) {
+    font-size: 35px;
+    letter-spacing: -1.5px;
+    line-height: 1.1em;
+  }
+
+  :where(.theme) h2,
+  :where(.theme) :global(.h2) {
+    font-size: 30px;
+    letter-spacing: -1px;
+    line-height: 1.2;
+  }
+
+  :where(.theme) h3,
+  :where(.theme) :global(.h3) {
+    font-size: 2.8rem;
+    letter-spacing: -0.5px;
+    line-height: 1.2em;
+  }
+
+  :where(.theme) h4,
+  :where(.theme) :global(.h4) {
+    font-size: 2.4rem;
+    letter-spacing: -1.3px;
+    line-height: 1.2em;
+  }
+
+  :where(.theme) h5,
+  :where(.theme) :global(.h5) {
+    font-size: 2rem;
+    letter-spacing: -1px;
+    line-height: 1.2;
+  }
+
+  :where(.theme) h6,
+  :where(.theme) :global(.h6) {
+    font-size: 1.8rem;
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+  }
+}

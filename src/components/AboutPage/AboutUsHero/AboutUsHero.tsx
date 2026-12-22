@@ -5,7 +5,7 @@ import Button from "@/components/shared/Button/Button";
 import CornerArrow from "@/components/shared/icons/CornerArrow/CornerArrow";
 import Nav from "@/components/shared/Nav/Nav";
 import HeroClock from "@/components/HomePage/Hero/HeroClock";
-import { VIDEOS } from "@/lib/videos";
+import { cloudinaryPoster, cloudinaryVideo } from "@/lib/videos";
 import type { Market } from "@/markets";
 import styles from "./AboutUsHero.module.css";
 
@@ -33,11 +33,11 @@ export default function AboutUsHero({
       {/* Transparent nav over the video */}
       <Nav variant='overlay' />
 
-      {/* Background video */}
+      {/* Background video: the market's home hero video (src/markets) */}
       <video
         className={styles.video}
-        src={VIDEOS.about.src}
-        poster={VIDEOS.about.poster}
+        src={cloudinaryVideo(market.video)}
+        poster={cloudinaryPoster(market.video)}
         autoPlay
         muted
         loop

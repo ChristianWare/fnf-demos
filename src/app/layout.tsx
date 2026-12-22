@@ -160,6 +160,48 @@ const InterExtraBold = localFont({
   preload: false,
 });
 
+// Inter as one family with its weights, as Nier's site sets it, for the
+// booking page in Classic (src/designs/nier). Not preloaded: only that
+// page uses it.
+const Inter = localFont({
+  variable: "--inter",
+  display: "swap",
+  preload: false,
+  // Written out: font options must be literals.
+  src: [
+    {
+      path: "./fonts/inter-latin-300-normal.woff2",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "./fonts/inter-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/inter-latin-500-normal.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/inter-latin-600-normal.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/inter-latin-800-normal.woff2",
+      weight: "800",
+      style: "normal",
+    },
+    {
+      path: "./fonts/inter-latin-900-normal.woff2",
+      weight: "900",
+      style: "normal",
+    },
+  ],
+});
+
 // Plus Jakarta Sans Bold as its own family, at the normal weight, so the
 // Rosé booking page can swap it in for Sofia Sans Bold (the booking
 // tool's labels name the bold family rather than a weight).
@@ -279,7 +321,7 @@ export default async function RootLayout({
         {/* Icons: generateMetadata above (the logo's wheel, per design). */}
       </head>
       <body
-        className={`${CreatoDisplayExtraBold.variable} ${CreatoDisplayBold.variable} ${CreatoDisplayMedium.variable} ${CreatoDisplayRegular.variable} ${IBMPlex.variable} ${SofiaSansExtraCondensedBold.variable} ${SofiaSansRegular.variable} ${SofiaSansLight.variable} ${SofiaSansBold.variable} ${SofiaSansExtraCondensedExtraBold.variable} ${InstrumentSerif.variable} ${PlusJakarta.variable} ${PlusJakartaBold.variable} ${InterRegular.variable} ${InterMedium.variable} ${InterSemiBold.variable} ${InterExtraBold.variable}`}
+        className={`${CreatoDisplayExtraBold.variable} ${CreatoDisplayBold.variable} ${CreatoDisplayMedium.variable} ${CreatoDisplayRegular.variable} ${IBMPlex.variable} ${SofiaSansExtraCondensedBold.variable} ${SofiaSansRegular.variable} ${SofiaSansLight.variable} ${SofiaSansBold.variable} ${SofiaSansExtraCondensedExtraBold.variable} ${InstrumentSerif.variable} ${PlusJakarta.variable} ${PlusJakartaBold.variable} ${InterRegular.variable} ${InterMedium.variable} ${InterSemiBold.variable} ${InterExtraBold.variable} ${Inter.variable}`}
       >
         <script
           type='application/ld+json'

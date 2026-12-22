@@ -7,7 +7,6 @@ import { PUBLIC_VEHICLE_WHERE } from "@/lib/booking/partnerVehicles";
 import { db } from "@/lib/db";
 import { auth } from "../../../auth";
 import BookingWizard from "@/components/BookingPage/BookWizard/BookWizard";
-import BookingPageIntro from "@/components/BookingPage/BookingPageIntro/BookingPageIntro";
 import Nav from "@/components/shared/Nav/Nav";
 import { getCompanySettings } from "../../../actions/admin/companySettings";
 import DirtyFormProvider from "@/components/shared/DirtyFormProvider/DirtyFormProvider";
@@ -16,7 +15,10 @@ import { SITE } from "@/config/site";
 import { getDesign } from "@/lib/design";
 import RoseBookIntro from "@/designs/rose/RoseBookPage/RoseBookIntro";
 import roseBook from "@/designs/rose/RoseBookPage/RoseBook.module.css";
-import classic from "@/components/shared/ClassicTheme/ClassicTheme.module.css";
+import nier from "@/designs/nier/NierTheme.module.css";
+import NierBookingIntro from "@/designs/nier/NierBooking/BookingPageIntro/BookingPageIntro";
+import NierBookingWizard from "@/designs/nier/NierBooking/BookWizard/BookWizard";
+import { getBrand } from "@/lib/brand";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -217,13 +219,25 @@ export default async function BookPage({
     );
   }
 
+  // Classic: Nier Transportation's booking page (src/designs/nier), its
+  // photo card and its booking tool, in its own colours and type.
+  const brand = await getBrand();
   return (
     <DirtyFormProvider>
-      {/* The booking tool in the site's Classic look (ClassicTheme) */}
-      <main className={classic.tokens}>
+      <main>
         <Nav variant='dark' />
-        <BookingPageIntro phone={phone} phoneTel={phoneTel} />
-        {wizard}
+        <div className={nier.theme}>
+          <NierBookingIntro business={brand.name} />
+          <NierBookingWizard
+            serviceTypes={serviceTypes as any}
+            vehicles={vehicles as any}
+            userPhone={userPhone}
+            companyTimezone={companySettings.timezone}
+            companyTimezoneLabel={companyTimezoneLabel}
+            initialDiscountCode={initialDiscountCode}
+            initialPrefill={initialPrefill}
+          />
+        </div>
       </main>
     </DirtyFormProvider>
   );

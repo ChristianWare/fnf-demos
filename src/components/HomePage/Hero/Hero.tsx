@@ -121,6 +121,7 @@ export default function Hero({
                 source='home:hero'
                 glass
                 showAuthLinks={false}
+                addresses={false}
               />
             </div>
           </div>
