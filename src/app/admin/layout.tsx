@@ -7,8 +7,6 @@ import AdminSideNav from "@/components/admin/AdminSideNav/AdminSideNav";
 import Nav from "@/components/shared/Nav/Nav";
 import LayoutWrapper from "@/components/shared/LayoutWrapper";
 import { db } from "@/lib/db";
-import { getOnboardingStatus } from "../../../actions/admin/onboarding";
-import OnboardingChecklist from "@/components/admin/OnboardingChecklist/OnboardingChecklist";
 import { getDesign } from "@/lib/design";
 import RoseNav from "@/designs/rose/RoseNav/RoseNav";
 import roseBook from "@/designs/rose/RoseBookPage/RoseBook.module.css";
@@ -35,9 +33,10 @@ export default async function AdminLayout({
   const isAdmin = roles.includes("ADMIN");
   if (!isAdmin) redirect("/");
 
-  const [pendingReview, onboarding, design] = await Promise.all([
+  // No "Complete your setup" checklist: every site here is a demo, set up
+  // when it's made.
+  const [pendingReview, design] = await Promise.all([
     db.booking.count({ where: { status: "PENDING_REVIEW" } }),
-    getOnboardingStatus(),
     getDesign(),
   ]);
   // Rosé: the Rosé nav (its menu carries the admin's sections at 1068px
@@ -71,12 +70,6 @@ export default async function AdminLayout({
           </div>
         </section>
       </LayoutWrapper>
-      <OnboardingChecklist
-        steps={onboarding.steps}
-        allComplete={onboarding.allComplete}
-        completedCount={onboarding.completedCount}
-        totalCount={onboarding.totalCount}
-      />
     </main>
   );
 }
