@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import LayoutWrapper from "@/components/shared/LayoutWrapper";
 import Button from "@/components/shared/Button/Button";
-import { getAllPosts } from "@/lib/blog";
+import { getLocalPosts } from "@/lib/blogLocal";
 import styles from "./BlogSection.module.css";
 
 // Used when a post has no coverImage in its frontmatter.
@@ -20,9 +20,10 @@ const formatDate = (iso: string) =>
     timeZone: "UTC",
   });
 
-/** Latest three posts from content/blog. Hidden when there are none. */
-export default function BlogSection() {
-  const posts = getAllPosts().slice(0, 3);
+/** Latest three posts from content/blog, worded for the demo's market.
+ *  Hidden when there are none. */
+export default async function BlogSection() {
+  const posts = (await getLocalPosts()).slice(0, 3);
   if (posts.length === 0) return null;
 
   return (
@@ -48,7 +49,7 @@ export default function BlogSection() {
                 <span className={styles.imageWrap}>
                   <Image
                     src={
-                      // post.coverImage?.src ??
+                      post.coverImage?.src ??
                       FALLBACK_IMAGES[i % FALLBACK_IMAGES.length]
                     }
                     alt={post.coverImage?.alt ?? ""}

@@ -1,0 +1,435 @@
+/* ================================
+   Blog index: topic chips and search, then the posts (newest wide on top).
+   Classic by default; Rosé under :global([data-design="rose"]).
+   ================================ */
+
+.section {
+  padding: 4rem 0 12rem;
+  background-color: var(--white);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem 3.2rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: 9px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 3px;
+  background-color: var(--white);
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.chip:hover {
+  border-color: var(--black);
+}
+
+.chipOn {
+  border-color: var(--black);
+  background-color: var(--black);
+  color: var(--white);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: min(100%, 340px);
+  padding: 0 14px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 3px;
+  background-color: var(--white);
+}
+
+.search:focus-within {
+  border-color: var(--black);
+}
+
+.search svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--black400);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.search input {
+  width: 100%;
+  height: 44px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 15px;
+  color: var(--black);
+}
+
+.status {
+  margin-top: 2.4rem;
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black400);
+}
+
+/* ── Posts ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4.8rem 1.6rem;
+  margin: 4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card,
+.card:link,
+.card:visited {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--black);
+}
+
+.imageWrap {
+  position: relative;
+  display: block;
+  aspect-ratio: 424 / 300;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #e6e6e6;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.tag {
+  padding: 6px 8px;
+  border-radius: 3px;
+  background-color: #efefef;
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.date {
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.title {
+  margin-top: 1.5rem;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--black);
+}
+
+.excerpt {
+  margin-top: 1rem;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 15px;
+  line-height: 1.5;
+  color: #7f7f7f;
+}
+
+.read {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: auto;
+  padding-top: 2rem;
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.read svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s ease;
+}
+
+.twoUp {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* The newest post: wide, photo left and words right */
+.featured {
+  grid-column: 1 / -1;
+}
+
+.featured .card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 4rem;
+}
+
+.featured .imageWrap {
+  aspect-ratio: 16 / 10;
+}
+
+.featured .body {
+  justify-content: center;
+}
+
+.featured .meta {
+  margin-top: 0;
+}
+
+.featured .title {
+  font-size: 36px;
+  line-height: 1.1;
+}
+
+.featured .excerpt {
+  font-size: 17px;
+}
+
+.featured .read {
+  margin-top: 0;
+  padding-top: 3.2rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .image {
+    transform: scale(1.04);
+  }
+
+  .card:hover .title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  .card:hover .read svg {
+    transform: translateX(4px);
+  }
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media screen and (max-width: 968px) {
+  .section {
+    padding: 2rem 0 8rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .featured .card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .featured .meta {
+    margin-top: 2rem;
+  }
+
+  .featured .title {
+    font-size: 28px;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .search {
+    width: 100%;
+  }
+
+  .grid,
+  .twoUp {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featured .title {
+    font-size: 24px;
+  }
+}
+
+/* ================================
+   Rosé
+   ================================ */
+:global([data-design="rose"]) .section {
+  background-color: var(--rose-cream);
+}
+
+:global([data-design="rose"]) .chip {
+  padding: 1rem 1.6rem;
+  border-color: rgba(59, 15, 46, 0.18);
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-white);
+  font-family: var(--rose-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--rose-plum-deep);
+}
+
+:global([data-design="rose"]) .chip:hover {
+  border-color: var(--rose-plum);
+}
+
+:global([data-design="rose"]) .chipOn {
+  border-color: var(--rose-plum);
+  background-color: var(--rose-plum);
+  color: var(--rose-pink);
+}
+
+:global([data-design="rose"]) .search {
+  border-color: rgba(59, 15, 46, 0.18);
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-white);
+}
+
+:global([data-design="rose"]) .search:focus-within {
+  border-color: var(--rose-plum);
+}
+
+:global([data-design="rose"]) .search input,
+:global([data-design="rose"]) .excerpt,
+:global([data-design="rose"]) .status {
+  font-family: var(--rose-sans);
+}
+
+:global([data-design="rose"]) .card {
+  padding: 1.2rem 1.2rem 2.4rem;
+  border-radius: var(--rose-radius);
+  background-color: var(--rose-white);
+}
+
+:global([data-design="rose"]) .imageWrap {
+  border-radius: var(--rose-radius-sm);
+}
+
+:global([data-design="rose"]) .body {
+  padding: 0 1.2rem;
+}
+
+:global([data-design="rose"]) .featured .card {
+  padding: 1.2rem;
+}
+
+:global([data-design="rose"]) .featured .body {
+  padding: 2.4rem 2.4rem 2.4rem 0;
+}
+
+:global([data-design="rose"]) .tag {
+  padding: 0.6rem 1rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-pink);
+  font-family: var(--rose-sans);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--rose-plum-deep);
+}
+
+:global([data-design="rose"]) .date,
+:global([data-design="rose"]) .read {
+  font-family: var(--rose-sans);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 13px;
+  color: var(--rose-ink-soft);
+}
+
+:global([data-design="rose"]) .read {
+  font-weight: 700;
+  color: var(--rose-plum-deep);
+}
+
+:global([data-design="rose"]) .title {
+  font-family: var(--rose-serif);
+  font-size: 28px;
+  line-height: 1.05;
+  color: var(--rose-plum-deep);
+}
+
+:global([data-design="rose"]) .featured .title {
+  font-size: 48px;
+}
+
+:global([data-design="rose"]) .excerpt {
+  color: var(--rose-ink-soft);
+}
+
+@media screen and (max-width: 968px) {
+  :global([data-design="rose"]) .featured .body {
+    padding: 0 1.2rem 1.2rem;
+  }
+
+  :global([data-design="rose"]) .featured .title {
+    font-size: 36px;
+  }
+}

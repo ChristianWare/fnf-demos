@@ -50,7 +50,9 @@ function cleanHeadingText(raw: string): string {
     .trim();
 }
 
-function extractHeadings(content: string): { text: string; id: string }[] {
+export function extractHeadings(
+  content: string,
+): { text: string; id: string }[] {
   return content
     .split("\n")
     .filter((line) => /^##\s+/.test(line)) // H2s only, same as before

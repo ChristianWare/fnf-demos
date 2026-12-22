@@ -1,0 +1,118 @@
+/* ================================
+   Classic: plain white, dark nav on top (as the services hero)
+   ================================ */
+.section {
+  background-color: var(--white);
+}
+
+.content {
+  padding: 10rem 0 6rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.tag {
+  display: inline-block;
+  padding: 6px 8px;
+  border-radius: 3px;
+  background-color: #efefef;
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+/* Big headline left, short intro bottom-right */
+.row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4rem;
+  margin-top: 2.4rem;
+}
+
+.heading {
+  max-width: 720px;
+  color: var(--black);
+}
+
+.intro {
+  flex-shrink: 0;
+  max-width: 320px;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 16px;
+  line-height: 1.3;
+  color: #7f7f7f;
+}
+
+/* ================================
+   Rosé: cream, centered, serif
+   ================================ */
+.rose {
+  padding: 14rem 2rem 6rem;
+  background-color: var(--rose-cream);
+  font-family: var(--rose-sans);
+  color: var(--rose-ink);
+}
+
+.roseInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.roseHeading {
+  max-width: 16ch;
+  margin: 2.4rem 0 0;
+  font-family: var(--rose-serif);
+  font-size: 72px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--rose-plum-deep);
+}
+
+.roseIntro {
+  max-width: 52ch;
+  margin: 2rem 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--rose-ink-soft);
+}
+
+/* ================================
+   968px
+   ================================ */
+@media screen and (max-width: 968px) {
+  .content {
+    padding: 6rem 0 4rem;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.4rem;
+  }
+
+  .intro {
+    max-width: 440px;
+  }
+
+  .rose {
+    padding-top: 12rem;
+  }
+
+  .roseHeading {
+    font-size: 56px;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .roseHeading {
+    font-size: 44px;
+  }
+}

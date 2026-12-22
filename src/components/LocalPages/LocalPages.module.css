@@ -1,0 +1,592 @@
+/* ================================
+   Shared by the locations, routes and corporate accounts pages.
+   Classic by default; Rosé under :global([data-design="rose"]).
+   ================================ */
+
+.section {
+  padding: 8rem 0;
+  background-color: var(--white);
+}
+
+.alt {
+  background-color: #f6f6f5;
+}
+
+/* Tag, then the heading and intro side by side */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  align-items: end;
+  gap: 2.4rem 4rem;
+  margin-bottom: 4rem;
+}
+
+.tag {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 6px 8px;
+  border-radius: 3px;
+  background-color: #efefef;
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.alt .tag {
+  background-color: var(--white);
+}
+
+.heading {
+  max-width: 640px;
+  color: var(--black);
+}
+
+.intro {
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 16px;
+  line-height: 1.45;
+  color: #7f7f7f;
+}
+
+/* ── Cards ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 2.4rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  background-color: var(--white);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.num {
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--black400);
+}
+
+.chip {
+  padding: 5px 7px;
+  border-radius: 3px;
+  background-color: var(--black);
+  font-family: var(--IBMPlex);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.cardTitle {
+  margin-top: 3.2rem;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 24px;
+  line-height: 1.15;
+  color: var(--black);
+}
+
+.cardCopy {
+  margin-top: 1rem;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 15px;
+  line-height: 1.5;
+  color: #7f7f7f;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-top: auto;
+  padding-top: 2.4rem;
+}
+
+.stat {
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.statLabel {
+  display: block;
+  font-family: var(--IBMPlex);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black400);
+}
+
+.statValue {
+  display: block;
+  margin-top: 0.6rem;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 18px;
+  color: var(--black);
+}
+
+.cardLink,
+.cardLink:link,
+.cardLink:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 2.4rem;
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.cardLink svg,
+.rowLink svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s ease;
+}
+
+.cardLink:hover svg,
+.rowLink:hover svg {
+  transform: translateX(4px);
+}
+
+/* A card with only a title and copy (benefits, day trips) */
+.plain .cardTitle {
+  margin-top: 2.4rem;
+  font-size: 20px;
+}
+
+/* ── Rows (airports, routes) ── */
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 160px 180px;
+  align-items: center;
+  gap: 2.4rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.code {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 48px;
+  border-radius: 4px;
+  background-color: var(--black);
+  font-family: var(--IBMPlex);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--white);
+}
+
+.rowTitle {
+  display: block;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--black);
+}
+
+.rowMeta {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 14px;
+  color: #7f7f7f;
+}
+
+.rowTime {
+  font-family: var(--IBMPlex);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.rowLink,
+.rowLink:link,
+.rowLink:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 0.8rem;
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── A note above a list: "Airport transfers from $85" ── */
+.note {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.6rem;
+  margin-bottom: 2.4rem;
+  padding: 1.2rem 1.6rem;
+  border-radius: 4px;
+  background-color: #efefef;
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 15px;
+  color: var(--black);
+}
+
+.alt .note {
+  background-color: var(--white);
+}
+
+/* ── A wide photo ── */
+.photo {
+  position: relative;
+  aspect-ratio: 21 / 8;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: #e6e6e6;
+}
+
+.photoImg {
+  object-fit: cover;
+}
+
+.caption {
+  position: absolute;
+  left: 2rem;
+  bottom: 2rem;
+  padding: 8px 10px;
+  border-radius: 3px;
+  background-color: rgba(0, 0, 0, 0.55);
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+/* ── Steps ── */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step {
+  padding: 2.4rem;
+  border-top: 2px solid var(--black);
+  background-color: var(--white);
+}
+
+.stepNum {
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--black400);
+}
+
+/* ── Corporate form ── */
+.formGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 6rem;
+}
+
+.formText .intro {
+  margin-top: 2rem;
+  max-width: 440px;
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  margin: 3.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contactLink,
+.contactLink:link,
+.contactLink:visited {
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 20px;
+  color: var(--black);
+}
+
+.formBox {
+  padding: 3.2rem;
+  border-radius: 6px;
+  background-color: #efefef;
+}
+
+/* ================================
+   968px
+   ================================ */
+@media screen and (max-width: 968px) {
+  .section {
+    padding: 6rem 0;
+  }
+
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid,
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .row {
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    gap: 1.2rem 1.6rem;
+  }
+
+  .code {
+    width: 56px;
+  }
+
+  .rowLink {
+    grid-column: 2 / -1;
+    justify-self: start;
+  }
+
+  .photo {
+    aspect-ratio: 16 / 9;
+  }
+
+  .formGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.2rem;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .grid,
+  .grid4,
+  .grid2,
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  .code {
+    width: 48px;
+    height: 40px;
+    font-size: 12px;
+  }
+
+  .rowTime {
+    grid-column: 2;
+  }
+
+  .formBox {
+    padding: 2.4rem 1.6rem;
+  }
+}
+
+/* ================================
+   Rosé: cream sections, white cards, plum ink, pills
+   ================================ */
+:global([data-design="rose"]) .section {
+  background-color: var(--rose-cream);
+}
+
+:global([data-design="rose"]) .alt {
+  background-color: var(--rose-cream-deep);
+}
+
+:global([data-design="rose"]) .tag,
+:global([data-design="rose"]) .alt .tag {
+  padding: 0.7rem 1.2rem;
+  border: 1px solid rgba(59, 15, 46, 0.18);
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-white);
+  font-family: var(--rose-sans);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--rose-plum-deep);
+}
+
+:global([data-design="rose"]) .heading,
+:global([data-design="rose"]) .cardTitle,
+:global([data-design="rose"]) .rowTitle,
+:global([data-design="rose"]) .statValue,
+:global([data-design="rose"]) .contactLink {
+  color: var(--rose-plum-deep);
+}
+
+:global([data-design="rose"]) .cardTitle,
+:global([data-design="rose"]) .rowTitle {
+  font-family: var(--rose-serif);
+  font-size: 32px;
+  line-height: 1;
+}
+
+:global([data-design="rose"]) .plain .cardTitle {
+  font-size: 28px;
+}
+
+:global([data-design="rose"]) .intro,
+:global([data-design="rose"]) .cardCopy,
+:global([data-design="rose"]) .rowMeta,
+:global([data-design="rose"]) .note,
+:global([data-design="rose"]) .statValue,
+:global([data-design="rose"]) .contactLink {
+  font-family: var(--rose-sans);
+}
+
+:global([data-design="rose"]) .intro,
+:global([data-design="rose"]) .cardCopy,
+:global([data-design="rose"]) .rowMeta {
+  color: var(--rose-ink-soft);
+}
+
+:global([data-design="rose"]) .card,
+:global([data-design="rose"]) .step {
+  border: 0;
+  border-radius: var(--rose-radius);
+  background-color: var(--rose-white);
+}
+
+:global([data-design="rose"]) .step {
+  border-top: 6px solid var(--rose-pink);
+}
+
+:global([data-design="rose"]) .num,
+:global([data-design="rose"]) .stepNum,
+:global([data-design="rose"]) .statLabel,
+:global([data-design="rose"]) .rowTime,
+:global([data-design="rose"]) .caption {
+  font-family: var(--rose-sans);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--rose-ink-soft);
+}
+
+:global([data-design="rose"]) .rowTime {
+  color: var(--rose-plum-deep);
+}
+
+:global([data-design="rose"]) .caption {
+  border-radius: var(--rose-pill);
+  background-color: rgba(42, 10, 33, 0.6);
+  color: var(--rose-white);
+}
+
+:global([data-design="rose"]) .chip {
+  padding: 0.6rem 1rem;
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-pink);
+  font-family: var(--rose-sans);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--rose-plum-deep);
+}
+
+:global([data-design="rose"]) .stat {
+  border-top-color: rgba(59, 15, 46, 0.1);
+}
+
+:global([data-design="rose"]) .cardLink,
+:global([data-design="rose"]) .rowLink {
+  font-family: var(--rose-sans);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #8e2160;
+}
+
+:global([data-design="rose"]) .rows,
+:global([data-design="rose"]) .row {
+  border-color: rgba(59, 15, 46, 0.14);
+}
+
+:global([data-design="rose"]) .code {
+  border-radius: var(--rose-radius-sm);
+  background-color: var(--rose-plum);
+  font-family: var(--rose-sans);
+  font-weight: 700;
+  color: var(--rose-pink);
+}
+
+:global([data-design="rose"]) .note,
+:global([data-design="rose"]) .alt .note {
+  border-radius: var(--rose-pill);
+  background-color: var(--rose-pink);
+  color: var(--rose-plum-deep);
+}
+
+:global([data-design="rose"]) .photo {
+  border-radius: var(--rose-radius);
+}
+
+:global([data-design="rose"]) .formBox {
+  border-radius: var(--rose-radius);
+  background-color: var(--rose-white);
+}
+
+:global([data-design="rose"]) .heading {
+  font-family: var(--rose-serif);
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+@media screen and (max-width: 568px) {
+  :global([data-design="rose"]) .heading {
+    font-size: 40px;
+  }
+}
