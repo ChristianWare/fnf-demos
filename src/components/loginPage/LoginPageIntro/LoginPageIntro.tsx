@@ -1,7 +1,9 @@
 // /login: the sign-in form, with what an account is for beside it.
 
 import AuthPage from "@/components/auth/AuthPage/AuthPage";
-import LoginForm from "@/components/auth/LoginForm/LoginForm";
+import LoginForm, {
+  type DemoLoginSet,
+} from "@/components/auth/LoginForm/LoginForm";
 
 const STEPS = [
   {
@@ -18,7 +20,12 @@ const STEPS = [
   },
 ];
 
-export default function LoginPageIntro() {
+export default function LoginPageIntro({
+  demo = null,
+}: {
+  /** On a demo: the shared logins, shown and filled in. */
+  demo?: DemoLoginSet | null;
+}) {
   return (
     <AuthPage
       eyebrow='Log in'
@@ -34,7 +41,7 @@ export default function LoginPageIntro() {
       steps={STEPS}
       panelNote='Booked without an account? Your confirmation email has a link to track your ride.'
     >
-      <LoginForm />
+      <LoginForm demo={demo} />
     </AuthPage>
   );
 }

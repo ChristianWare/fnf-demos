@@ -4,6 +4,10 @@
 // when it's a path on this site (the track page sends them back to their
 // ride), otherwise to their account. An address that isn't confirmed yet
 // gets a new confirmation link instead, and stays on the page.
+//
+// On a demo, the shared demo logins (src/lib/platform/demoLogins.ts) sit
+// above the fields, the admin's already filled in, and a tap on Admin,
+// Driver or Rider fills that one in instead.
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
@@ -16,16 +20,51 @@ import Arrow from "@/components/shared/icons/Arrow/Arrow";
 import { login } from "../../../../actions/auth/login";
 import styles from "../AuthPage/AuthForm.module.css";
 
-export default function LoginForm() {
+export type DemoLoginSet = {
+  admin: string;
+  driver: string;
+  rider: string;
+  password: string;
+};
+
+const ROLES = [
+  ["admin", "Admin"],
+  ["driver", "Driver"],
+  ["rider", "Rider"],
+] as const;
+
+export default function LoginForm({
+  demo = null,
+}: {
+  /** On a demo: its logins, shown and filled in. */
+  demo?: DemoLoginSet | null;
+}) {
   const {
     register,
     handleSubmit,
+    setValue,
+    clearErrors,
     formState: { errors },
-  } = useForm<LoginSchemaType>({ resolver: zodResolver(LoginSchema) });
-
+  } = useForm<LoginSchemaType>({
+    resolver: zodResolver(LoginSchema),
+    defaultValues: demo
+      ? { email: demo.admin, password: demo.password }
+      : undefined,
+  });
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | undefined>("");
   const [success, setSuccess] = useState<string | undefined>("");
+
+  const [role, setRole] = useState<(typeof ROLES)[number][0]>("admin");
+
+  const pickRole = (r: (typeof ROLES)[number][0]) => {
+    if (!demo) return;
+    setRole(r);
+    setValue("email", demo[r]);
+    setValue("password", demo.password);
+    clearErrors();
+    setError("");
+  };
 
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -89,6 +128,44 @@ export default function LoginForm() {
           tabIndex={-1}
           aria-hidden='true'
         />
+
+        {demo ? (
+          <div className={styles.demo}>
+            <p className={styles.demoTitle}>Demo logins</p>
+            <p className={styles.demoCopy}>
+              The admin is filled in: just press Log in. Or pick another view.
+            </p>
+            <div
+              className={styles.demoRoles}
+              role='group'
+              aria-label='Log in as'
+            >
+              {ROLES.map(([r, label]) => (
+                <button
+                  key={r}
+                  type='button'
+                  className={`${styles.demoRole} ${role === r ? styles.demoRoleOn : ""}`}
+                  aria-pressed={role === r}
+                  onClick={() => pickRole(r)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <dl className={styles.demoList}>
+              {ROLES.map(([r, label]) => (
+                <div key={r} className={styles.demoRow}>
+                  <dt>{label}</dt>
+                  <dd>{demo[r]}</dd>
+                </div>
+              ))}
+              <div className={styles.demoRow}>
+                <dt>Password</dt>
+                <dd>{demo.password}</dd>
+              </div>
+            </dl>
+          </div>
+        ) : null}
 
         <FormField
           id='email'

@@ -176,6 +176,102 @@
   color: var(--bronze);
 }
 
+/* ── On a demo: the shared logins above the fields ── */
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 2rem;
+  border-left: 3px solid var(--gold);
+  border-radius: var(--bk-r, 4px);
+  background-color: var(--ivory);
+}
+
+.demoTitle {
+  font-family: var(--auth-label-font, var(--SofiaSansBold));
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: var(--auth-label-spacing, 0.08em);
+  text-transform: uppercase;
+  color: var(--midnight);
+}
+
+.demoCopy {
+  font-family: var(--SofiaSansRegular);
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: var(--slate);
+}
+
+.demoRoles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.demoRole {
+  height: 34px;
+  padding: 0 1.4rem;
+  border: 1px solid var(--stroke);
+  border-radius: var(--bk-r, 4px);
+  background-color: var(--white);
+  font-family: var(--auth-btn-font, var(--SofiaSansBold));
+  font-size: 1.3rem;
+  line-height: 1;
+  text-transform: var(--auth-btn-caps, none);
+  color: var(--midnight);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.demoRole:hover {
+  border-color: var(--midnight);
+}
+
+.demoRoleOn,
+.demoRoleOn:hover {
+  border-color: var(--midnight);
+  background-color: var(--midnight);
+  color: var(--ivory);
+}
+
+.demoRole:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.demoList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0.4rem 0 0;
+}
+
+.demoRow {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1.2rem;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.demoRow dt {
+  font-family: var(--SofiaSansRegular);
+  color: var(--slate);
+}
+
+.demoRow dd {
+  margin: 0;
+  font-family: var(--SofiaSansBold);
+  color: var(--midnight);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
 /* Honeypot inputs, hidden from people. */
 .honeypot {
   position: absolute;

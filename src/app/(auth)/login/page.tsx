@@ -5,6 +5,8 @@ import LoginPageIntro from "@/components/loginPage/LoginPageIntro/LoginPageIntro
 import Nav from "@/components/shared/Nav/Nav";
 import RoseNav from "@/designs/rose/RoseNav/RoseNav";
 import { getDesign } from "@/lib/design";
+import { getLiveDemo } from "@/lib/platform/context";
+import { DEMO_LOGINS } from "@/lib/platform/demoLogins";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -61,7 +63,8 @@ export default async function LoginPage({
   return (
     <main>
       {(await getDesign()) === "rose" ? <RoseNav solid /> : <Nav />}
-      <LoginPageIntro />
+      {/* A demo shows its logins, the admin's filled in */}
+      <LoginPageIntro demo={(await getLiveDemo()) ? DEMO_LOGINS : null} />
     </main>
   );
 }
