@@ -5,7 +5,8 @@ import LoginPageIntro from "@/components/loginPage/LoginPageIntro/LoginPageIntro
 import Nav from "@/components/shared/Nav/Nav";
 import RoseNav from "@/designs/rose/RoseNav/RoseNav";
 import { getDesign } from "@/lib/design";
-import { getLiveDemo } from "@/lib/platform/context";
+import { getDemoContext } from "@/lib/platform/context";
+import { ensureMainDemoLogins } from "@/lib/platform/mainLogins";
 import { DEMO_LOGINS } from "@/lib/platform/demoLogins";
 
 export const runtime = "nodejs";
@@ -60,11 +61,15 @@ export default async function LoginPage({
     redirect(useNext ? next : roleBasedHome);
   }
 
+  // The main site gets the same logins as the demos (each demo's are
+  // made with it, or switched over in schemaUpgrades.ts).
+  if ((await getDemoContext()).kind === "main") await ensureMainDemoLogins();
+
   return (
     <main>
       {(await getDesign()) === "rose" ? <RoseNav solid /> : <Nav />}
-      {/* A demo shows its logins, the admin's filled in */}
-      <LoginPageIntro demo={(await getLiveDemo()) ? DEMO_LOGINS : null} />
+      {/* The demo logins, the admin's filled in */}
+      <LoginPageIntro demo={DEMO_LOGINS} />
     </main>
   );
 }

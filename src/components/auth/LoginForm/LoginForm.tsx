@@ -5,9 +5,9 @@
 // ride), otherwise to their account. An address that isn't confirmed yet
 // gets a new confirmation link instead, and stays on the page.
 //
-// On a demo, the shared demo logins (src/lib/platform/demoLogins.ts) sit
-// above the fields, the admin's already filled in, and a tap on Admin,
-// Driver or Rider fills that one in instead.
+// The shared demo logins (src/lib/platform/demoLogins.ts) sit above the
+// fields, the admin's already filled in, and a tap on Admin, Driver or
+// Rider fills that one in instead.
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
@@ -36,7 +36,7 @@ const ROLES = [
 export default function LoginForm({
   demo = null,
 }: {
-  /** On a demo: its logins, shown and filled in. */
+  /** The demo logins, shown and filled in. */
   demo?: DemoLoginSet | null;
 }) {
   const {

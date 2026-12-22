@@ -23,7 +23,7 @@ const STEPS = [
 export default function LoginPageIntro({
   demo = null,
 }: {
-  /** On a demo: the shared logins, shown and filled in. */
+  /** The demo logins, shown and filled in. */
   demo?: DemoLoginSet | null;
 }) {
   return (
