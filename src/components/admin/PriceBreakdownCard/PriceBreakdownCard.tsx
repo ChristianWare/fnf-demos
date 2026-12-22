@@ -329,16 +329,16 @@ export default function PriceBreakdownCard(props: Props) {
           }}
         >
           <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            <span style={{ fontSize: "1.4rem", fontWeight: 600 }}>
+            <span style={{ fontSize: 16, fontWeight: 600 }}>
               Price manually adjusted
             </span>
-            <span style={{ fontSize: "1.2rem", color: "#666" }}>
+            <span style={{ fontSize: 16, color: "#666" }}>
               Calculated {fmt(calculatedTotal, currency)} → overridden by admin
             </span>
           </div>
           <span
             style={{
-              fontSize: "1.4rem",
+              fontSize: 16,
               fontWeight: 700,
               whiteSpace: "nowrap",
             }}

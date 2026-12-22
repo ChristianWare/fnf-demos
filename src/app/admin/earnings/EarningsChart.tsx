@@ -124,14 +124,14 @@ export default function EarningsChart({
               dataKey='tick'
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 12 }}
+              tick={{ fontSize: 16 }}
               interval='preserveStartEnd'
               minTickGap={16}
             />
             <YAxis
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 12 }}
+              tick={{ fontSize: 16 }}
               width={56}
               tickFormatter={(v) => formatMoney(Number(v || 0), currency)}
             />

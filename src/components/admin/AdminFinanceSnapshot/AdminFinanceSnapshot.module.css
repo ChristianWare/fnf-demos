@@ -39,7 +39,7 @@
   padding: 0.25rem 0.55rem;
   border-radius: 999px;
   border: 1px solid var(--stroke);
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
 }
 
@@ -75,7 +75,7 @@
 
 .card :global(.emptyTitle) {
   font-family: var(--SofiaSansBold);
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -101,7 +101,7 @@
 .cardValue {
   font-size: 1.8rem;
   font-weight: 800;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 
 .tone_neutral {
@@ -164,7 +164,7 @@
 }
 
 .summaryLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -202,7 +202,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
 }
 
@@ -260,7 +260,7 @@
 
 .tooltipTitle {
   font-weight: 700;
-  font-size: 1.4rem;
+  font-size: 16px;
   margin-bottom: 10px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--stroke);
@@ -288,7 +288,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
 }
 
@@ -301,7 +301,7 @@
 
 .tooltipVal {
   font-weight: 700;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .tooltipGood {
@@ -343,12 +343,12 @@
   }
 
   .summaryLabel {
-    font-size: 1rem;
+    font-size: 16px;
     text-align: center;
   }
 
   .summaryValue {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 
   .chartLegend {
@@ -357,7 +357,7 @@
   }
 
   .legendItem {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 
   .chartCanvas {
@@ -375,11 +375,11 @@
   }
 
   .summaryLabel {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 
   .summaryValue {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 
   .chartCanvas {
@@ -387,7 +387,7 @@
   }
 
   .legendItem {
-    font-size: 1rem;
+    font-size: 16px;
   }
 
   .legendColor {

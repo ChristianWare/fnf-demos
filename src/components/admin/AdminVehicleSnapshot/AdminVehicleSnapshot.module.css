@@ -18,7 +18,7 @@
 }
 
 .meta {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.85;
 }
 
@@ -43,13 +43,13 @@
 }
 
 .metricLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.75;
   font-weight: 700;
 }
 
 .metricValue {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 800;
 }
 
@@ -63,7 +63,7 @@
 }
 
 .breakdownTitle {
-  /* font-size: 1.4rem; */
+  /* font-size: 16px; */
   font-weight: 800;
   opacity: 0.9;
   width: 100%;
@@ -88,7 +88,7 @@
 
 .catName {
   font-weight: 800;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .catNums {
@@ -105,7 +105,7 @@
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
   border: 1px solid var(--stroke);
-  font-size: 1.4rem;
+  font-size: 16px;
   background: var(--cream);
 }
 

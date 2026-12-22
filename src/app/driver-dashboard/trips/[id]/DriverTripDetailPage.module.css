@@ -39,7 +39,7 @@
   border-radius: 999px;
   background-color: var(--midnight);
   font-family: var(--SofiaSansBold);
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -110,7 +110,7 @@
 }
 
 .muted {
-  font-size: 1.5rem;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--slate);
 }
@@ -134,7 +134,7 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 1.5rem;
+  font-size: 16px;
   line-height: 1.4;
   color: var(--slate);
 }
@@ -151,7 +151,7 @@
 }
 
 .noPhone {
-  font-size: 1.5rem;
+  font-size: 16px;
   font-style: italic;
   color: var(--steel);
 }
@@ -164,7 +164,7 @@
   border-left: 3px solid var(--steel);
   border-radius: var(--bk-r, 4px);
   background: var(--ivory);
-  font-size: 1.5rem;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--slate);
 }
@@ -297,13 +297,13 @@
 
 .routeSummary {
   font-family: var(--SofiaSansBold);
-  font-size: 1.5rem;
+  font-size: 16px;
   color: var(--slate);
 }
 
 .privacyNote {
   margin-top: 0.6rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--steel);
 }
@@ -342,7 +342,7 @@
   height: 32px;
   border-radius: 50%;
   font-family: var(--SofiaSansBold);
-  font-size: 14px;
+  font-size: 16px;
   color: var(--white);
 }
 
@@ -372,7 +372,7 @@
 .routeLabel {
   margin-bottom: 0.4rem;
   font-family: var(--SofiaSansBold);
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1.4;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -408,7 +408,7 @@
 
 .infoLabel {
   font-family: var(--SofiaSansBold);
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1;
   letter-spacing: 0.08em;
   text-transform: uppercase;

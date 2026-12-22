@@ -108,14 +108,14 @@ export default function RevenueChart({
               dataKey='tick'
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 11, fill: "#6b7280" }}
+              tick={{ fontSize: 16, fill: "#6b7280" }}
               interval='preserveStartEnd'
               minTickGap={20}
             />
             <YAxis
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 11, fill: "#6b7280" }}
+              tick={{ fontSize: 16, fill: "#6b7280" }}
               width={60}
               tickFormatter={(v) => formatMoney(Number(v || 0), currency)}
             />

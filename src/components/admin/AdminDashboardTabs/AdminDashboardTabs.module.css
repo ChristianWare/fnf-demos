@@ -27,7 +27,7 @@
   align-items: center;
   gap: 8px;
   padding: 14px 18px;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
@@ -59,7 +59,7 @@
 }
 
 .tabLabel {
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 
 /* ── Dropdown — hidden above 1268px ── */
@@ -81,7 +81,7 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   color: var(--black);
   gap: 1rem;
@@ -106,7 +106,7 @@
 }
 
 .dropdownTriggerLabel {
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   font-size: 2rem;
 }
 
@@ -150,7 +150,7 @@
   border: none;
   border-radius: var(--bk-r, 6px);
   cursor: pointer;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   color: var(--black400);
   transition:
@@ -171,7 +171,7 @@
 }
 
 .dropdownItemLabel {
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 
 /* ── Count badges ── */

@@ -23,7 +23,7 @@
 }
 
 .kpi {
-  font-size: 1.3rem;
+  font-size: 16px;
   font-weight: 700;
   padding: 0.4rem 0.9rem;
   border-radius: 999px;
@@ -81,7 +81,7 @@
 }
 
 .statLabel {
-  font-size: 1.2rem;
+  font-size: 16px;
   opacity: 0.6;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -105,7 +105,7 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .trHead {
@@ -114,7 +114,7 @@
 
 .th {
   text-align: left;
-  font-size: 1.15rem;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -175,14 +175,14 @@
 }
 
 .cellSub {
-  font-size: 1.25rem;
+  font-size: 16px;
   opacity: 0.6;
 }
 
 .guestTag {
   display: inline-block;
   margin-left: 0.6rem;
-  font-size: 1rem;
+  font-size: 16px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -211,7 +211,7 @@
 }
 
 .overduePill {
-  font-size: 1rem;
+  font-size: 16px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -237,7 +237,7 @@
 }
 
 .emptyText {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.65;
 }
 
@@ -248,7 +248,7 @@
 }
 
 .footerLink {
-  font-size: 1.35rem;
+  font-size: 16px;
   font-weight: 700;
   color: var(--black);
   text-decoration: none;

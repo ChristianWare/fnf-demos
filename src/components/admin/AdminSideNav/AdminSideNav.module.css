@@ -102,7 +102,7 @@
 .groupLabel {
   padding: 0 1.2rem 0.6rem;
   font-family: var(--SofiaSansBold);
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -180,7 +180,7 @@
   padding: 6px 10px;
   border-radius: var(--bk-r, 4px);
   background-color: var(--midnight);
-  font-size: 1.3rem;
+  font-size: 16px;
   color: var(--white);
   white-space: nowrap;
   opacity: 0;
@@ -470,7 +470,7 @@
 
   .container:not(.containerCollapsed) .title {
     display: block;
-    font-size: 1.5rem;
+    font-size: 16px;
     line-height: 1.2;
     text-align: center;
   }

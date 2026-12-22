@@ -35,7 +35,7 @@
 }
 
 .meta {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.75;
 }
 
@@ -54,7 +54,7 @@
 }
 
 .filterTitle {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   opacity: 0.6;
   letter-spacing: 0.08em;
@@ -89,7 +89,7 @@
 }
 
 .paginationMeta {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.8;
 }
 
@@ -165,7 +165,7 @@
   padding: 10px 12px;
   border-bottom: 1px solid var(--stroke);
   white-space: nowrap;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   opacity: 0.7;
 }
@@ -196,7 +196,7 @@
 .rowLink {
   text-decoration: none;
   display: inline-block;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   font-weight: 600;
 }
 
@@ -216,12 +216,12 @@
 }
 
 .cellStrong {
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   font-weight: 600;
 }
 
 .cellSub {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
 }
 
@@ -240,7 +240,7 @@
 }
 
 .pill {
-  font-size: 1.4rem;
+  font-size: 16px;
   padding: 4px 8px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.05);
@@ -330,7 +330,7 @@
   .td::before {
     content: attr(data-label);
     display: block;
-    font-size: 1.4rem;
+    font-size: 16px;
     font-weight: 900;
     opacity: 0.6;
     margin-bottom: 6px;
@@ -343,7 +343,7 @@
 
 @media screen and (max-width: 568px) {
   .meta {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 
   .tabRow {
@@ -367,15 +367,15 @@
   }
 
   .td::before {
-    font-size: 1rem;
+    font-size: 16px;
   }
 
   .cellSub {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 
   .pill {
-    font-size: 1.4rem;
+    font-size: 16px;
     padding: 0.5rem 1rem;
   }
 }

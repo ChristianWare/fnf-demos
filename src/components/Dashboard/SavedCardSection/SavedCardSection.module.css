@@ -26,7 +26,7 @@
 }
 
 .sectionSubtitle {
-  font-size: 1.3rem;
+  font-size: 16px;
   color: var(--paragraph);
   opacity: 0.75;
   margin: 0;
@@ -70,7 +70,7 @@
 
 .cardLabel {
   font-family: var(--interTight);
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--black);
   white-space: nowrap;
@@ -78,7 +78,7 @@
 
 .cardExpiry {
   font-family: var(--interTight);
-  font-size: 1.3rem;
+  font-size: 16px;
   color: var(--paragraph);
   opacity: 0.7;
 }
@@ -128,14 +128,14 @@
 
 .emptyTitle {
   font-family: var(--interTight);
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--black);
 }
 
 .emptySub {
   font-family: var(--interTight);
-  font-size: 1.3rem;
+  font-size: 16px;
   color: var(--paragraph);
   opacity: 0.7;
 }
@@ -150,7 +150,7 @@
 
 .addFormLabel {
   font-family: var(--interTight);
-  font-size: 1.3rem;
+  font-size: 16px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -189,7 +189,7 @@
   border: 1px solid #fecaca;
   border-radius: var(--bk-r, 4px);
   font-family: var(--interTight);
-  font-size: 1.3rem;
+  font-size: 16px;
   color: #dc2626;
 }
 
@@ -206,7 +206,7 @@
   align-items: flex-start;
   gap: 0.7rem;
   font-family: var(--interTight);
-  font-size: 1.2rem;
+  font-size: 16px;
   color: var(--paragraph);
   opacity: 0.6;
   margin: 0;
@@ -228,7 +228,7 @@
   padding: 1rem 1.4rem;
   border-radius: var(--bk-r, 4px);
   font-family: var(--interTight);
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   animation: fadeIn 0.2s ease;
 }

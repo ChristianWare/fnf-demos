@@ -32,14 +32,14 @@
 }
 
 .meta {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph, #676767);
   margin-top: 0.4rem;
 }
 
 .meta strong {
   color: var(--black, #000);
-  font-size: 1.4rem;
+  font-size: 16px;
   letter-spacing: normal;
 }
 
@@ -67,7 +67,7 @@
 }
 
 .filterTitle {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: normal;
   color: var(--black, #000);
@@ -93,7 +93,7 @@
   border: 1px solid var(--stroke);
   background: var(--black);
   color: var(--white);
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -134,7 +134,7 @@
   gap: 0.55rem;
   padding: 0.5rem 1rem;
   border-radius: var(--bk-r, 4px);
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--black, #000);
   background: var(--white, #fff);
@@ -179,7 +179,7 @@
 }
 
 .checkmark {
-  font-size: 1.2rem;
+  font-size: 16px;
   font-weight: 700;
   color: var(--black, #000);
   line-height: 1;
@@ -231,7 +231,7 @@
 .th {
   padding: 1rem 1.4rem;
   text-align: left;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: normal;
   color: var(--black, #000);
@@ -271,7 +271,7 @@
 
 .td {
   padding: 1rem 1.4rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--black, #000);
   vertical-align: middle;
 }
@@ -291,7 +291,7 @@
   color: var(--black, #000);
   text-decoration: none;
   font-weight: 600;
-  font-size: 1.4rem;
+  font-size: 16px;
   position: relative;
   z-index: 6;
 }
@@ -316,7 +316,7 @@
   display: inline-block;
   padding: 0.2rem 0.6rem;
   border-radius: 50px;
-  font-size: 1.2rem;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: normal;
   background: var(--cream, #eae9e6);
@@ -324,7 +324,7 @@
 }
 
 .confirmationCode {
-  font-size: 1.2rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--paragraph, #676767);
   font-family: monospace;
@@ -341,7 +341,7 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .routeIcon {
@@ -356,26 +356,26 @@
 }
 
 .cellStrong {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: normal;
   color: var(--black, #000);
 }
 
 .cellSub {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph, #676767);
 }
 
 .cellSubPending {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph, #676767);
   font-style: italic;
 }
 
 .totalCell {
   font-weight: 700;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--black, #000);
 }
 
@@ -405,7 +405,7 @@
 }
 
 .emptyCopy {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph, #676767);
   margin: 0;
   max-width: 400px;
@@ -433,7 +433,7 @@
 }
 
 .paginationMeta {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph, #676767);
 }
 

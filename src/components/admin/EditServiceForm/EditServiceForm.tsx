@@ -339,7 +339,7 @@ export default function EditServiceForm({
                   Reset to auto
                 </button>
 
-                <span style={{ fontSize: 12, opacity: 0.7 }}>
+                <span style={{ fontSize: 16, opacity: 0.7 }}>
                   Preview:{" "}
                   <span style={{ fontFamily: "monospace" }}>
                     {slug || suggestedSlug || ""}

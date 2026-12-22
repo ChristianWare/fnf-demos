@@ -194,7 +194,7 @@
 }
 
 .addStopFeeWizard {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
   font-weight: 400;
 }
@@ -207,7 +207,7 @@
   background: #fef3c7;
   border: 1px solid #fcd34d;
   border-radius: var(--bk-r, 5px);
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #92400e;
 }
 

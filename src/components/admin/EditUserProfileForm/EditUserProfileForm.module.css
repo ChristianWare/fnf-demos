@@ -32,7 +32,7 @@
 }
 
 .lockedLabel {
-  font-size: 1.2rem;
+  font-size: 16px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -40,7 +40,7 @@
 }
 
 .lockedValue {
-  font-size: 1.5rem;
+  font-size: 16px;
   font-weight: 500;
   color: var(--black);
 }
@@ -57,7 +57,7 @@
 }
 
 .label {
-  font-size: 1.2rem;
+  font-size: 16px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -66,7 +66,7 @@
 
 .input {
   width: 100%;
-  font-size: 1.5rem;
+  font-size: 16px;
   font-weight: 500;
 }
 

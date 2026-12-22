@@ -26,7 +26,7 @@
   flex-wrap: wrap;
   gap: 10px;
   opacity: 0.8;
-  font-size: 1.4rem;
+  font-size: 16px;
   border-bottom: 2px solid var(--stroke);
   padding-bottom: 1rem;
 }
@@ -74,7 +74,7 @@
   border-radius: 999px;
   padding: 8px 12px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 800;
   letter-spacing: normal;
   transition: all 0.15s ease;
@@ -135,14 +135,14 @@
 }
 
 .tripTime {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: normal;
   color: var(--midnight);
 }
 
 .tripEarnings {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--darkGreen);
   background: rgba(34, 197, 94, 0.1);
@@ -197,7 +197,7 @@
   }
 
   .tab {
-    font-size: 13px;
+    font-size: 16px;
     padding: 7px 10px;
   }
 

@@ -687,7 +687,7 @@ export function TogglePassengerBtn({
       <button
         className={active ? "warningBtn" : "goodBtn"}
         onClick={() => setModalOpen(true)}
-        style={{ fontSize: "1.1rem", padding: "0.5rem 0.8rem" }}
+        style={{ fontSize: 16, padding: "0.5rem 0.8rem" }}
       >
         {active ? "Deactivate" : "Reactivate"}
       </button>

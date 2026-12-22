@@ -44,7 +44,7 @@
 }
 
 .tableHeader span {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   opacity: 0.7;
   text-transform: uppercase;
@@ -90,7 +90,7 @@
 }
 
 .fileName {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -98,7 +98,7 @@
 }
 
 .colSize {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 500;
   opacity: 0.55;
 }
@@ -119,7 +119,7 @@
   background: var(--black);
   color: var(--white);
   border-radius: var(--bk-r, 6px);
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   text-align: center;
   text-decoration: none;

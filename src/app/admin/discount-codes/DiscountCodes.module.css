@@ -7,7 +7,7 @@
 
 .fieldError {
   color: var(--darkRed, #991b1b);
-  font-size: 1.3rem;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -70,7 +70,7 @@
 }
 
 .page :global(.miniNote) {
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .subcopy {

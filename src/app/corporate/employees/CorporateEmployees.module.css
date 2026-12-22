@@ -16,14 +16,14 @@
 }
 
 .meta {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph, #676767);
   margin-top: 1rem;
 }
 
 .meta strong {
   color: var(--black, #000);
-  font-size: 1.4rem;
+  font-size: 16px;
   letter-spacing: normal;
 }
 
@@ -38,7 +38,7 @@
 .searchInput {
   flex: 1;
   min-width: 220px;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .filterGroup {
@@ -48,7 +48,7 @@
 }
 
 .selectInput {
-  font-size: 1.4rem;
+  font-size: 16px;
   min-width: 160px;
 }
 
@@ -80,7 +80,7 @@
 .th {
   padding: 1rem 1.4rem;
   text-align: left;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: normal;
   color: var(--black, #000);
@@ -102,7 +102,7 @@
 
 .td {
   padding: 1rem 1.4rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--black, #000);
   vertical-align: middle;
   position: relative;
@@ -110,7 +110,7 @@
 
 .cellStrong {
   display: block;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: normal;
   color: var(--black, #000);
@@ -118,7 +118,7 @@
 
 .cellSub {
   display: block;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph, #676767);
   margin-top: 1rem;
 }
@@ -160,7 +160,7 @@
 /* ─── Table Footer ─── */
 .tableFooter {
   padding: 1rem 1.4rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph, #676767);
   border-top: 1px solid var(--cream, #eae9e6);
 }
@@ -187,7 +187,7 @@
 }
 
 .emptySub {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph, #676767);
   margin: 0;
   max-width: 360px;
@@ -201,7 +201,7 @@
 }
 
 .modalSub {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph, #676767);
   margin: 0;
   line-height: 1.5;
@@ -224,7 +224,7 @@
 }
 
 .formLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: normal;
   color: var(--black, #000);

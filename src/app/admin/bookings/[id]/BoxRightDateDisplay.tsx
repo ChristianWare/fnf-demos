@@ -78,7 +78,7 @@ export default function BoxRightDateDisplay({
         <span
           style={{
             marginLeft: 6,
-            fontSize: 11,
+            fontSize: 16,
             color: "var(--warning600, #d97706)",
             fontWeight: 600,
           }}

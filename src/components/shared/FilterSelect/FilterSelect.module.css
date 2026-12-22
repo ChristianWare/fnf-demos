@@ -37,7 +37,7 @@
 
 .label {
   color: var(--paragraph);
-  font-size: 1.3rem;
+  font-size: 16px;
 }
 
 .value {
@@ -92,7 +92,7 @@
   padding: 0.9rem 1rem;
   border-radius: var(--bk-r, 0.6rem);
   color: var(--black);
-  font-size: 1.4rem;
+  font-size: 16px;
   line-height: 1.2;
   letter-spacing: normal;
   white-space: nowrap;

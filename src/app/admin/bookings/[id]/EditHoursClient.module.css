@@ -31,7 +31,7 @@
 }
 
 .label {
-  font-size: 1.2rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--black400, #555);
   text-transform: uppercase;
@@ -48,7 +48,7 @@
 .input {
   width: 9rem;
   padding: 0.7rem 1rem;
-  font-size: 1.5rem;
+  font-size: 16px;
   font-weight: 600;
   border: 1.5px solid #d1d5db;
   border-radius: var(--bk-r, 6px);
@@ -63,7 +63,7 @@
 }
 
 .unit {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--black400, #555);
 }
 
@@ -105,7 +105,7 @@
 }
 
 .hint {
-  font-size: 1.2rem;
+  font-size: 16px;
   color: #9ca3af;
   margin: 0;
 }

@@ -27,11 +27,11 @@
 
 .date {
   font-weight: 900;
-  font-size: 1.45rem;
+  font-size: 16px;
 }
 
 .route {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
   word-break: break-word;
 }
@@ -40,7 +40,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
 }
 
@@ -86,7 +86,7 @@
 
 .total {
   font-weight: 900;
-  font-size: 1.45rem;
+  font-size: 16px;
 }
 
 .actionsRow {
@@ -144,7 +144,7 @@
 
 .emptyCopy {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
 }
 

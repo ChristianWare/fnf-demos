@@ -11,7 +11,7 @@ export default function TripGroupBadge({
         display: "inline-flex",
         alignItems: "center",
         gap: 4,
-        fontSize: "1.1rem",
+        fontSize: 16,
         fontWeight: 600,
         padding: "2px 8px",
         borderRadius: 4,

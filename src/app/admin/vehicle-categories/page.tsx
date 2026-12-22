@@ -110,8 +110,7 @@ export default async function AdminVehicleCategoriesPage({
           </div>
 
           <div className={styles.meta}>
-            <strong style={{ fontSize: "1.4rem" }}>{filteredCount}</strong>{" "}
-            total
+            <strong style={{ fontSize: 16 }}>{filteredCount}</strong> total
             {filteredCount > 0 ? (
               <span className={styles.metaSep}>
                 • Page <strong className='emptyTitleSmall'>{safePage}</strong>{" "}

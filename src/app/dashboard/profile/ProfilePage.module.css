@@ -44,13 +44,13 @@
 }
 
 .key {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.75;
 }
 
 .helpText {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
 }
 
@@ -66,7 +66,7 @@
 
 .warningNote {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #92400e;
   padding: 10px 14px;
   background: rgba(245, 158, 11, 0.08);
@@ -80,7 +80,7 @@
   background: var(--white);
   border-radius: var(--bk-r, 4px);
   padding: 0.9rem 1rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--black);
   letter-spacing: normal;
   outline: none;
@@ -112,7 +112,7 @@
 
 .muted {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
 }
 

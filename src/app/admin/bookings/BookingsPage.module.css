@@ -32,7 +32,7 @@
 }
 
 .meta {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.75;
   /* margin-top: -1rem; */
 }
@@ -52,7 +52,7 @@
 }
 
 .filterTitle {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: normal;
   opacity: 0.6;
@@ -83,7 +83,7 @@
   background: var(--white);
   border-radius: var(--bk-r-lg, 10px);
   padding: 0.6rem 0.75rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: normal;
 }
@@ -93,7 +93,7 @@
   background: rgba(0, 0, 0, 0.04);
   border-radius: var(--bk-r-lg, 10px);
   padding: 0.65rem 0.95rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: normal;
   cursor: pointer;
@@ -118,7 +118,7 @@
 }
 
 .paginationMeta {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.8;
 }
 
@@ -251,7 +251,7 @@
 }
 
 .pill {
-  font-size: 1.4rem;
+  font-size: 16px;
   padding: 4px 8px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.05);
@@ -274,7 +274,7 @@
 }
 
 .cellSub {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
 }
 
@@ -335,7 +335,7 @@
 /* ✅ Confirmation code in table row */
 .confirmationCode {
   font-family: monospace;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--paragraph);
   background: rgba(0, 0, 0, 0.05);
@@ -406,7 +406,7 @@
   border: 1px solid var(--stroke);
   border-radius: var(--bk-r, 8px);
   padding: 0.65rem 2.4rem 0.65rem 0.85rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--black);
   cursor: pointer;
@@ -462,7 +462,7 @@
   gap: 8px;
   text-decoration: none;
   color: var(--black);
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   padding: 4px 0;
@@ -495,7 +495,7 @@
 
 .checkmark {
   color: var(--white);
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: normal;
   line-height: 1;
@@ -590,7 +590,7 @@
   .td::before {
     content: attr(data-label);
     display: block;
-    font-size: 1.4rem;
+    font-size: 16px;
     font-weight: 900;
     letter-spacing: normal;
     opacity: 0.6;
@@ -602,7 +602,7 @@
   }
 
   .totalCell {
-    font-size: 1.4rem;
+    font-size: 16px;
     white-space: normal;
   }
 
@@ -634,7 +634,7 @@
 
 @media screen and (max-width: 568px) {
   .meta {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 
   .tabRow {
@@ -658,23 +658,23 @@
   }
 
   .td::before {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 
   .cellSub {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 
   .pill {
-    font-size: 1.4rem;
+    font-size: 16px;
     padding: 4px 7px;
   }
 
   .rangeInput {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 
   .rangeSubmit {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 }

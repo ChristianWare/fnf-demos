@@ -642,7 +642,7 @@ export default function AnalyticsClient({
                       dataKey='date'
                       tickLine={false}
                       axisLine={false}
-                      tick={{ fontSize: 12 }}
+                      tick={{ fontSize: 16 }}
                       interval='preserveStartEnd'
                       minTickGap={40}
                       tickFormatter={formatChartTick}
@@ -650,7 +650,7 @@ export default function AnalyticsClient({
                     <YAxis
                       tickLine={false}
                       axisLine={false}
-                      tick={{ fontSize: 12 }}
+                      tick={{ fontSize: 16 }}
                       width={48}
                       tickFormatter={(v) => formatNumber(v)}
                     />

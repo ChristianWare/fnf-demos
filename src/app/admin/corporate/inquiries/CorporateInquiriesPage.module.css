@@ -28,7 +28,7 @@
 }
 
 .meta {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.75;
 }
 
@@ -47,7 +47,7 @@
 }
 
 .filterTitle {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   opacity: 0.6;
   letter-spacing: 0.08em;
@@ -138,7 +138,7 @@
 .th {
   text-align: left;
   padding: 12px 14px;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: 0.02em;
   opacity: 0.85;
@@ -147,7 +147,7 @@
 
 .td {
   padding: 12px 14px;
-  font-size: 1.4rem;
+  font-size: 16px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   vertical-align: middle;
 }
@@ -190,11 +190,11 @@
 
 .cellStrong {
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 
 .cellSub {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
 }
 
@@ -210,7 +210,7 @@
 }
 
 .modalBody {
-  font-size: 1.4rem;
+  font-size: 16px;
   margin: 0;
   line-height: 1.6;
 }
@@ -238,12 +238,12 @@
 }
 
 .deleteListCompany {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
 }
 
 .deleteListMeta {
-  font-size: 1.3rem;
+  font-size: 16px;
   opacity: 0.7;
   display: flex;
   align-items: center;
@@ -278,7 +278,7 @@
 }
 
 .paginationMeta {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.8;
 }
 

@@ -83,7 +83,7 @@
 
 .pill {
   margin-left: 10px;
-  font-size: 12px;
+  font-size: 16px;
   padding: 4px 8px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.05);
@@ -132,7 +132,7 @@
 
 .addonTitle {
   font-weight: 900;
-  font-size: 1.4rem;
+  font-size: 16px;
   word-break: break-word;
 }
 
@@ -142,14 +142,14 @@
 }
 
 .addonNotes {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
   word-break: break-word;
 }
 
 .addonPrice {
   font-weight: 900;
-  font-size: 1.4rem;
+  font-size: 16px;
   white-space: nowrap;
 }
 
@@ -175,7 +175,7 @@
 }
 
 .timelineMeta {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.75;
 }
 

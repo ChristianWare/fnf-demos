@@ -31,7 +31,7 @@
 }
 
 .headerTitle {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   color: #1e293b;
 }
@@ -58,7 +58,7 @@
   padding: 0.875rem 1rem;
   border-radius: var(--bk-r, 8px);
   margin-bottom: 1rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -98,7 +98,7 @@
   gap: 1rem;
   padding: 1rem;
   color: #64748b;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .spinner {
@@ -122,7 +122,7 @@
   border: 1px solid #fecaca;
   border-radius: var(--bk-r, 6px);
   color: #dc2626;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .emptyState {
@@ -134,7 +134,7 @@
   border: 1px solid #bbf7d0;
   border-radius: var(--bk-r, 8px);
   color: #166534;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .emptyIcon {
@@ -182,18 +182,18 @@
 }
 
 .timeStart {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   color: #1e293b;
 }
 
 .timeSeparator {
-  font-size: 1rem;
+  font-size: 16px;
   color: #94a3b8;
 }
 
 .timeEnd {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #64748b;
 }
 
@@ -209,7 +209,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #1e293b;
   flex-wrap: wrap;
 }
@@ -235,7 +235,7 @@
 }
 
 .tripStatus {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -268,18 +268,18 @@
 }
 
 .tripDuration {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #64748b;
 }
 
 .tripPay {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   color: #059669;
 }
 
 .tripVehicle {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #64748b;
 }
 
@@ -326,7 +326,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   color: #1d4ed8;
 }
@@ -336,7 +336,7 @@
 }
 
 .currentBookingLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #3b82f6;
   font-weight: 500;
 }

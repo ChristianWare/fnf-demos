@@ -13,7 +13,7 @@
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: var(--bk-r, 6px);
-  font-size: 1.3rem;
+  font-size: 16px;
   margin-bottom: 0.4rem;
 }
 
@@ -49,7 +49,7 @@
 }
 
 .linkSectionTitle {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   color: #1a1a1a;
 }
@@ -69,7 +69,7 @@
 }
 
 .amountSub {
-  font-size: 1.3rem;
+  font-size: 16px;
   color: #64748b;
 }
 
@@ -96,7 +96,7 @@
 }
 
 .orText {
-  font-size: 1.2rem;
+  font-size: 16px;
   color: #94a3b8;
   white-space: nowrap;
   text-transform: uppercase;
@@ -129,7 +129,7 @@
   background: #fef3c7;
   border: 1px solid #f59e0b;
   border-radius: var(--bk-r, 8px);
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #92400e;
 }
 
@@ -139,7 +139,7 @@
   background: var(--warning50, #fffbeb);
   border: 1px solid var(--warning200, #fde68a);
   border-radius: var(--bk-r, 8px);
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--warning800, #92400e);
 }
 
@@ -167,7 +167,7 @@
 }
 
 .sentHistoryTitle {
-  font-size: 1.2rem;
+  font-size: 16px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -180,7 +180,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  font-size: 1.3rem;
+  font-size: 16px;
 }
 
 .sentHistoryLeft {
@@ -203,14 +203,14 @@
 
 .sentHistoryAmount {
   color: #888;
-  font-size: 1.2rem;
+  font-size: 16px;
 }
 
 .sentHistoryDate {
   color: #888;
   white-space: nowrap;
   flex-shrink: 0;
-  font-size: 1.2rem;
+  font-size: 16px;
 }
 
 @media (max-width: 568px) {

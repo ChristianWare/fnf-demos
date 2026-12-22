@@ -86,8 +86,7 @@ export default async function AdminAirportsPage({
         </div>
 
         <div className={styles.meta}>
-          <strong style={{ fontSize: "1.4rem" }}>{airports.length}</strong>{" "}
-          total
+          <strong style={{ fontSize: 16 }}>{airports.length}</strong> total
         </div>
 
         <div className={styles.filters}>

@@ -120,14 +120,14 @@
 
 .paymentAmount {
   font-weight: 700;
-  font-size: 1.4rem;
+  font-size: 16px;
   text-align: right;
   width: 100%;
 }
 
 .discountDisplay {
   margin-top: 8px;
-  font-size: 1.4rem;
+  font-size: 16px;
   text-align: right;
 }
 
@@ -140,7 +140,7 @@
   border-left: 3px solid var(--danger);
   border-radius: var(--bk-r, 4px);
   background: var(--ivory);
-  font-size: 1.5rem;
+  font-size: 16px;
   color: var(--midnight);
   line-height: 1.5;
 }
@@ -194,7 +194,7 @@
   align-items: center;
   justify-content: center;
   color: white;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   z-index: 1;
 }
@@ -221,7 +221,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.5rem 0;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .stopChargeRow:not(:last-child) {
@@ -422,7 +422,7 @@
   border-radius: 999px;
   background-color: var(--midnight);
   font-family: var(--SofiaSansBold);
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -456,7 +456,7 @@
   gap: 0.8rem;
   margin-top: 0.4rem;
   font-family: var(--SofiaSansBold);
-  font-size: 12px;
+  font-size: 16px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--steel);

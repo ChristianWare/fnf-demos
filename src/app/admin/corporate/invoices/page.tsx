@@ -172,7 +172,7 @@ export default async function AdminCorporateInvoicesPage({
           </div>
 
           <div className={styles.meta}>
-            <strong style={{ fontSize: "1.4rem" }}>{totalCount}</strong> invoice
+            <strong style={{ fontSize: 16 }}>{totalCount}</strong> invoice
             {totalCount !== 1 ? "s" : ""}
             {totalCount > 0 && (
               <span className={styles.metaSep}>

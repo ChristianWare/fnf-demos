@@ -72,7 +72,7 @@
 }
 
 .cardSubtitle {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
   margin: 4px 0 0;
 }
@@ -170,10 +170,10 @@
 }
 
 .stepLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--black);
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 
 .stepComplete .stepLabel {
@@ -183,7 +183,7 @@
 }
 
 .stepDescription {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
   line-height: 1.4;
 }
@@ -238,7 +238,7 @@
   transition:
     transform 0.15s,
     box-shadow 0.15s;
-  font-size: 1.4rem;
+  font-size: 16px;
   animation: pillIn 0.3s ease;
 }
 

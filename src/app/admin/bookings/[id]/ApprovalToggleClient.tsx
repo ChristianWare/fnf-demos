@@ -35,7 +35,7 @@ function CardIndicator({ status }: { status: IndicatorStatus }) {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        fontSize: 12,
+        fontSize: 16,
         fontWeight: 700,
         zIndex: 10,
         boxShadow: "0 2px 4px rgba(0, 0, 0, 0.15)",

@@ -21,7 +21,7 @@
   flex-wrap: wrap;
   gap: 10px;
   opacity: 0.8;
-  font-size: 14px;
+  font-size: 16px;
   border-bottom: 2px solid var(--stroke);
   padding-bottom: 1rem;
 }
@@ -88,7 +88,7 @@
 }
 
 .statLabel {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--paragraph);
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -116,7 +116,7 @@
 }
 
 .emptyText {
-  font-size: 15px;
+  font-size: 16px;
   color: var(--paragraph);
 }
 
@@ -156,7 +156,7 @@
 .th {
   text-align: left;
   padding: 12px 14px;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: 0.02em;
   opacity: 0.85;
@@ -194,10 +194,10 @@
 }
 
 .dayHeaderText {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 800;
   color: var(--white);
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 
 .dayHeaderCount {
@@ -250,7 +250,7 @@
 .rowLink {
   font-size: 16px;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 
 .rowLink:hover {
@@ -263,13 +263,13 @@
 }
 
 .cellSub {
-  font-size: 14px;
+  font-size: 16px;
   opacity: 0.7;
   line-height: 1.3;
 }
 
 .phoneLink {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #2563eb;
   text-decoration: none;
   position: relative;
@@ -277,14 +277,14 @@
 }
 
 .timeValue {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--black);
   white-space: nowrap;
 }
 
 .pill {
-  font-size: 14px;
+  font-size: 16px;
   border-radius: 999px;
   padding: 3px 8px;
   border: 1px solid rgba(0, 0, 0, 0.1);
@@ -314,7 +314,7 @@
 }
 
 .routeAddr {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.35;
   color: var(--black);
@@ -331,7 +331,7 @@
 
 /* ── Amount ── */
 .amount {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   white-space: nowrap;
   color: var(--blue);
@@ -450,7 +450,7 @@
   .td::before {
     content: attr(data-label);
     display: block;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 900;
     opacity: 0.6;
     margin-bottom: 6px;
@@ -478,7 +478,7 @@
     font-size: 1.6rem;
   }
   .statLabel {
-    font-size: 14px;
+    font-size: 16px;
   }
   .kpis {
     gap: 8px;

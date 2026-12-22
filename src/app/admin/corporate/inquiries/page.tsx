@@ -119,7 +119,7 @@ export default async function AdminCorporateInquiriesPage({
           </Link>
 
           <div className={styles.meta}>
-            <strong style={{ fontSize: "1.4rem" }}>{totalCount}</strong> inquir
+            <strong style={{ fontSize: 16 }}>{totalCount}</strong> inquir
             {totalCount !== 1 ? "ies" : "y"}
             {totalCount > 0 && (
               <span className={styles.metaSep}>

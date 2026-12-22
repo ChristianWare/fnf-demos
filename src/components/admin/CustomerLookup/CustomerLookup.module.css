@@ -41,11 +41,11 @@
   align-items: center;
   gap: 8px;
   font-weight: 700;
-  font-size: 1.5rem;
+  font-size: 16px;
 }
 
 .tag {
-  font-size: 1.1rem;
+  font-size: 16px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -56,12 +56,12 @@
 }
 
 .meta {
-  font-size: 1.3rem;
+  font-size: 16px;
   color: var(--paragraph, #555);
 }
 
 .history {
-  font-size: 1.2rem;
+  font-size: 16px;
   color: var(--paragraph, #777);
 }
 
@@ -88,7 +88,7 @@
   border-radius: var(--bk-r, 8px);
   background: rgba(22, 163, 74, 0.1);
   color: var(--darkGreen, #166534);
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .noteBtn,

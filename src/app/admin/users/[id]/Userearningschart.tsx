@@ -60,7 +60,7 @@ export default function UserEarningsChart({
           alignItems: "center",
           justifyContent: "center",
           color: "var(--paragraph)",
-          fontSize: "1.4rem",
+          fontSize: 16,
         }}
       >
         No earnings data available for this period
@@ -104,14 +104,14 @@ export default function UserEarningsChart({
               dataKey='tick'
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 12 }}
+              tick={{ fontSize: 16 }}
               interval='preserveStartEnd'
               minTickGap={16}
             />
             <YAxis
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 12 }}
+              tick={{ fontSize: 16 }}
               width={56}
               tickFormatter={(v) => formatMoney(Number(v || 0), currency)}
             />
@@ -134,7 +134,7 @@ export default function UserEarningsChart({
                       style={{
                         fontWeight: 700,
                         marginBottom: "0.5rem",
-                        fontSize: "1.3rem",
+                        fontSize: 16,
                       }}
                     >
                       {row.label}
@@ -144,7 +144,7 @@ export default function UserEarningsChart({
                         display: "flex",
                         justifyContent: "space-between",
                         gap: "1rem",
-                        fontSize: "1.2rem",
+                        fontSize: 16,
                       }}
                     >
                       <span className='miniNote'>Earnings</span>
@@ -157,7 +157,7 @@ export default function UserEarningsChart({
                         display: "flex",
                         justifyContent: "space-between",
                         gap: "1rem",
-                        fontSize: "1.2rem",
+                        fontSize: 16,
                         marginTop: "0.25rem",
                       }}
                     >

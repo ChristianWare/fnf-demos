@@ -14,7 +14,7 @@
 }
 
 .meta {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph, #676767);
 }
 
@@ -52,13 +52,13 @@
 }
 
 .cardSub {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph, #676767);
   margin: 0;
 }
 
 .cardNote {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph, #676767);
   margin: 0;
   padding-top: 1rem;
@@ -104,12 +104,12 @@
 }
 
 .keyLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph, #676767);
 }
 
 .keyValue {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: normal;
   color: var(--black, #000);
@@ -139,7 +139,7 @@
 }
 
 .formLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: normal;
   color: var(--black, #000);
@@ -168,12 +168,12 @@
 }
 
 .cardBrandLine {
-  font-size: 1.5rem;
+  font-size: 16px;
   font-weight: 500;
 }
 
 .cardExpiry {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.6;
 }
 
@@ -206,7 +206,7 @@
 .removeCardWarning {
   padding: 16px 20px;
   border-radius: var(--bk-r-lg, 10px);
-  font-size: 1.4rem;
+  font-size: 16px;
   line-height: 1.5;
   width: 100%;
   background: rgba(245, 158, 11, 0.08);

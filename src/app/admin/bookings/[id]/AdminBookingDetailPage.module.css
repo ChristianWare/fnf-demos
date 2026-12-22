@@ -79,12 +79,12 @@
 }
 
 .key {
-  font-size: 14px;
+  font-size: 16px;
   opacity: 0.65;
 }
 
 .val {
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .muted {
@@ -103,11 +103,11 @@
 
 .paymentStatus {
   opacity: 0.8;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .checkoutUrl {
-  font-size: 14px;
+  font-size: 16px;
   opacity: 0.75;
   word-break: break-all;
 }
@@ -147,7 +147,7 @@
 }
 
 .eventRaw {
-  font-size: 14px;
+  font-size: 16px;
   opacity: 0.7;
   white-space: nowrap;
 }
@@ -207,7 +207,7 @@
 }
 
 .dangerNote {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.75;
 }
 
@@ -229,7 +229,7 @@
   letter-spacing: normal;
   opacity: 0.7;
   text-transform: uppercase;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .confirmInput {
@@ -238,7 +238,7 @@
   background: var(--white);
   border-radius: var(--bk-r, 5px);
   padding: 0.85rem 1rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: normal;
 }
@@ -247,7 +247,7 @@
   display: flex;
   gap: 1rem;
   align-items: center;
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.9;
 }
 
@@ -292,7 +292,7 @@
 }
 
 .disabledNote {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.8;
   margin: 0;
   font-style: italic;
@@ -326,7 +326,7 @@
   background: var(--white);
   border-radius: var(--bk-r-lg, 10px);
   padding: 0.85rem 1rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-family: inherit;
   resize: vertical;
   min-height: 80px;
@@ -368,18 +368,18 @@
 
 .noteAuthor {
   font-weight: 700;
-  font-size: 1.4rem;
+  font-size: 16px;
   letter-spacing: normal;
 }
 
 .noteTime {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.6;
 }
 
 .noteContent {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 16px;
   line-height: 1.5;
   white-space: pre-wrap;
 }
@@ -422,7 +422,7 @@
 
 .editFormTitle {
   font-weight: 800;
-  font-size: 1.4rem;
+  font-size: 16px;
   margin-bottom: 1rem;
 }
 
@@ -442,7 +442,7 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   letter-spacing: normal;
   font-weight: 600;
   opacity: 0.8;
@@ -455,7 +455,7 @@
   background: var(--white);
   border-radius: var(--bk-r, 5px);
   padding: 0.7rem 1rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-family: inherit;
 }
 
@@ -470,7 +470,7 @@
   background: var(--white);
   border-radius: var(--bk-r, 5px);
   padding: 0.7rem 1rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-family: inherit;
   resize: vertical;
   min-height: 60px;
@@ -532,7 +532,7 @@
 }
 
 .pricingLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   color: #64748b;
   text-transform: uppercase;
@@ -540,18 +540,18 @@
 }
 
 .pricingValue {
-  font-size: 1.5rem;
+  font-size: 16px;
   font-weight: 700;
   color: #1e293b;
 }
 
 .pricingDetail {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #94a3b8;
 }
 
 .priceDiff {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: normal;
   margin-top: 4px;
@@ -588,7 +588,7 @@
 }
 
 .pricingNote {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #475569;
   margin-bottom: 1rem;
 }
@@ -601,18 +601,18 @@
 }
 
 .pricingOr {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #94a3b8;
   font-style: italic;
 }
 
 .pricingHint {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #64748b;
 }
 
 .refundNote {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 400;
   opacity: 0.85;
 }
@@ -620,7 +620,7 @@
 .historyLink {
   display: inline-block;
   margin-top: 1rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--primary, #0066cc);
   text-decoration: none;
   opacity: 0.85;
@@ -639,13 +639,13 @@
 
 .errorText {
   color: #c00;
-  font-size: 1.4rem;
+  font-size: 16px;
   margin: 1rem 0 0;
 }
 
 .successText {
   color: #080;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .paymentInfo {
@@ -659,12 +659,12 @@
 
 .paymentAmount {
   font-weight: 700;
-  font-size: 1.4rem;
+  font-size: 16px;
   letter-spacing: normal;
 }
 
 .paymentDate {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
 }
 
@@ -674,7 +674,7 @@
   background: #fef3c7;
   border: 1px solid #f59e0b;
   border-radius: var(--bk-r, 5px);
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #92400e;
 }
 
@@ -685,7 +685,7 @@
 .balanceDetail {
   display: block;
   margin-top: 4px;
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.85;
 }
 
@@ -695,7 +695,7 @@
   background: #ecfdf5;
   border: 1px solid #10b981;
   border-radius: var(--bk-r, 5px);
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #065f46;
 }
 
@@ -706,7 +706,7 @@
 .refundDetail {
   display: block;
   margin-top: 4px;
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.85;
 }
 
@@ -716,7 +716,7 @@
   background: #fef2f2;
   border: 1px solid #fecaca;
   border-radius: var(--bk-r, 5px);
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #991b1b;
   line-height: 1.5;
 }
@@ -744,13 +744,13 @@
 }
 
 .tipLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 500;
   color: #92400e;
 }
 
 .tipAmount {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   color: #78350f;
 }
@@ -775,7 +775,7 @@
 }
 
 .tipBreakdownTitle {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   color: #065f46;
 }
@@ -788,7 +788,7 @@
 }
 
 .tipBreakdownNote {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #065f46;
   opacity: 0.85;
   line-height: 1.4;
@@ -866,7 +866,7 @@
   align-items: center;
   justify-content: center;
   color: white;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   z-index: 1;
 }
@@ -893,7 +893,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.5rem 0;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .stopChargeRow:not(:last-child) {
@@ -924,7 +924,7 @@
 }
 
 .feeLabel {
-  font-size: 14px;
+  font-size: 16px;
   color: #374151;
 }
 
@@ -1120,7 +1120,7 @@
 }
 
 .driverNameplateName {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: normal;
 }
@@ -1179,7 +1179,7 @@
   }
 
   .balanceDueAlert {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 
   .pricingGrid {
@@ -1196,11 +1196,11 @@
   }
 
   .eventDetails {
-    font-size: 1.4rem;
+    font-size: 16px;
     padding: 6px 10px;
   }
 
   .declineReasonBox {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 }

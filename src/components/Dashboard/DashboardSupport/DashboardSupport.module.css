@@ -24,7 +24,7 @@
 }
 
 .metaRight {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
   opacity: 0.9;
   margin-top: 1rem;
@@ -49,7 +49,7 @@
 
 .formTitle {
   font-weight: 900;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .select,
@@ -58,7 +58,7 @@
   /* background: var(--cream); */
   border-radius: var(--bk-r, 4px);
   padding: 0.9rem 1rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--black);
   outline: none;
 }
@@ -99,12 +99,12 @@
 }
 
 .tripMetaKey {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
 }
 
 .tripMetaVal {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   color: var(--black);
   word-break: break-word;
@@ -122,13 +122,13 @@
 
 .muted {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
 }
 
 .miniNote {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
   opacity: 0.85;
 }
@@ -148,14 +148,14 @@
 
 .faqSummary {
   font-weight: 700;
-  font-size: 1.4rem;
+  font-size: 16px;
   letter-spacing: normal;
   cursor: pointer;
 }
 
 .faqBody {
   padding-top: 2rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
   line-height: 1.4;
 }
@@ -168,7 +168,7 @@
 
 .adminNote {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
   opacity: 0.9;
 }
@@ -204,7 +204,7 @@
 }
 
 .contactLabel {
-  font-size: 12px;
+  font-size: 16px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--steel);

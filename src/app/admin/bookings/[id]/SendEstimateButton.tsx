@@ -286,7 +286,7 @@ export default function SendEstimateButton({
               }}
             />
             {overrideError && (
-              <p style={{ color: "#c00", fontSize: "1.4rem", margin: 0 }}>
+              <p style={{ color: "#c00", fontSize: 16, margin: 0 }}>
                 {overrideError}
               </p>
             )}

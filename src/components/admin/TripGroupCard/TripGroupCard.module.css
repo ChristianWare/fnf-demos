@@ -30,14 +30,14 @@
 }
 
 .title {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: normal;
   color: var(--black);
 }
 
 .label {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
   font-style: italic;
 }
@@ -102,19 +102,19 @@
 }
 
 .legService {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--black);
 }
 
 .legDate {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
   white-space: nowrap;
 }
 
 .legRoute {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
   line-height: 1.4;
   overflow: hidden;
@@ -131,19 +131,19 @@
 }
 
 .priceApproved {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #065f46;
   font-weight: 600;
 }
 
 .pricePending {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #92400e;
   font-weight: 600;
 }
 
 .driver {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
 }
 
@@ -163,7 +163,7 @@
 }
 
 .viewLink {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--black);
   text-decoration: none;
@@ -195,7 +195,7 @@
 }
 
 .footerLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
   font-weight: 600;
 }

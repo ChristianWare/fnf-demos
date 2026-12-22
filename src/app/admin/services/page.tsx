@@ -73,8 +73,7 @@ export default async function AdminServicesPage({
           </div>
 
           <div className={styles.meta}>
-            <strong style={{ fontSize: "1.4rem" }}>{services.length}</strong>{" "}
-            total
+            <strong style={{ fontSize: 16 }}>{services.length}</strong> total
           </div>
         </div>
 

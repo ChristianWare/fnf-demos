@@ -45,20 +45,20 @@
   background: rgba(255, 255, 255, 0.2);
   padding: 0.2rem 0.7rem;
   border-radius: var(--bk-r, 4px);
-  font-size: 1.3rem;
+  font-size: 16px;
   font-weight: 800;
   letter-spacing: 0.5px;
 }
 
 .airlineName {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   opacity: 0.9;
   color: var(--white);
 }
 
 .flightNum {
-  font-size: 1.3rem;
+  font-size: 16px;
   opacity: 0.7;
   font-weight: 500;
   color: var(--cream);
@@ -119,7 +119,7 @@
 }
 
 .delayText {
-  font-size: 1.2rem;
+  font-size: 16px;
   opacity: 0.8;
   font-weight: 500;
 }
@@ -154,7 +154,7 @@
 }
 
 .airportName {
-  font-size: 1.2rem;
+  font-size: 16px;
   opacity: 0.7;
   margin-top: 0.2rem;
   max-width: 110px;
@@ -220,7 +220,7 @@
 }
 
 .timeLabel {
-  font-size: 1.1rem;
+  font-size: 16px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.8px;
@@ -231,12 +231,12 @@
 .timeValue {
   font-size: 2rem;
   font-weight: 800;
-  letter-spacing: -0.5px;
+  letter-spacing: normal;
   line-height: 1;
 }
 
 .terminal {
-  font-size: 1.2rem;
+  font-size: 16px;
   opacity: 0.7;
   margin-top: 0.3rem;
   font-weight: 500;
@@ -253,7 +253,7 @@
 .dateStrip {
   text-align: center;
   margin-top: 1.4rem;
-  font-size: 1.3rem;
+  font-size: 16px;
   font-weight: 600;
   opacity: 0.6;
   letter-spacing: 0.3px;
@@ -266,7 +266,7 @@
   padding: 1rem 1.4rem;
   background: rgba(0, 0, 0, 0.2);
   border-radius: var(--bk-r, 8px);
-  font-size: 1.3rem;
+  font-size: 16px;
   opacity: 0.85;
 }
 
@@ -308,7 +308,7 @@
 }
 
 .lastChecked {
-  font-size: 1.3rem;
+  font-size: 16px;
   color: var(--black300);
 }
 

@@ -91,7 +91,7 @@
 /* Small caps labels: the site's IBM Plex labels */
 .dash.dash :global(.label) {
   font-family: var(--IBMPlex);
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 400;
   letter-spacing: 0.02em;
 }
@@ -116,9 +116,9 @@
 /* Column heads: bold small caps in grey, spaced out */
 .dash.dash th {
   font-family: var(--CreatoDisplayBold);
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 400;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: #6b6b6b;
   opacity: 1;

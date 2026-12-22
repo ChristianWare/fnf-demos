@@ -269,7 +269,7 @@ export default function RouteMapDisplay({
           background: "#fef2f2",
           borderRadius: 8,
           color: "#b91c1c",
-          fontSize: "0.9rem",
+          fontSize: 16,
         }}
       >
         {error}
@@ -290,7 +290,7 @@ export default function RouteMapDisplay({
             background: "rgba(255,255,255,0.9)",
             padding: "8px 16px",
             borderRadius: 6,
-            fontSize: "0.9rem",
+            fontSize: 16,
           }}
         >
           Loading map…
@@ -315,7 +315,7 @@ export default function RouteMapDisplay({
             display: "flex",
             gap: 16,
             marginTop: 8,
-            fontSize: "0.8rem",
+            fontSize: 16,
             color: "#64748b",
           }}
         >
@@ -324,7 +324,7 @@ export default function RouteMapDisplay({
               display: "flex",
               alignItems: "center",
               gap: 4,
-              fontSize: "1.4rem",
+              fontSize: 16,
               fontWeight: "700",
               marginTop: "1rem",
             }}
@@ -345,7 +345,7 @@ export default function RouteMapDisplay({
               display: "flex",
               alignItems: "center",
               gap: 4,
-              fontSize: "1.4rem",
+              fontSize: 16,
               marginTop: "1rem",
               fontWeight: "700",
             }}
@@ -366,7 +366,7 @@ export default function RouteMapDisplay({
               display: "flex",
               alignItems: "center",
               gap: 4,
-              fontSize: "1.4rem",
+              fontSize: 16,
               marginTop: "1rem",
               fontWeight: "700",
             }}

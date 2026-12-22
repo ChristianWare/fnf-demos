@@ -51,7 +51,7 @@
 }
 
 .emergencyTitle {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: normal;
   color: #b91c1c;
@@ -59,7 +59,7 @@
 }
 
 .emergencyText {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #7f1d1d;
   margin: 0;
   opacity: 0.9;
@@ -145,18 +145,18 @@
 
 .contactTitle {
   font-weight: 700;
-  font-size: 1.4rem;
+  font-size: 16px;
   letter-spacing: normal;
 }
 
 .contactDetail {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--midnight);
 }
 
 .contactHours {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
 }
 
@@ -215,7 +215,7 @@
 
 .faqAnswer {
   padding: 0 1.25rem 1.25rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   letter-spacing: normal;
   line-height: 1.6;
   color: var(--paragraph);
@@ -275,13 +275,13 @@
 
 .resourceTitle {
   font-weight: 700;
-  font-size: 1.4rem;
+  font-size: 16px;
   letter-spacing: normal;
   margin-bottom: 1rem;
 }
 
 .resourceDesc {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
   line-height: 1.4;
 }
@@ -335,11 +335,11 @@
 
 .officeDay {
   font-weight: 600;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .officeTime {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.8;
 }
 
@@ -365,13 +365,13 @@
 
 .officeName {
   font-weight: 700;
-  font-size: 1.4rem;
+  font-size: 16px;
   margin-bottom: 0.25rem;
 }
 
 .officeStreet,
 .officeCity {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.8;
   line-height: 1.4;
 }

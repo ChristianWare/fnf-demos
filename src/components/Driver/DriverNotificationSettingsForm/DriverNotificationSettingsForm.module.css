@@ -59,13 +59,13 @@
 }
 
 .toggleLabel {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--black);
   font-weight: 500;
 }
 
 .toggleNote {
-  font-size: 12px;
+  font-size: 16px;
   color: var(--paragraph);
 }
 
@@ -79,7 +79,7 @@
 }
 
 .label {
-  font-size: 1.2rem;
+  font-size: 16px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -95,7 +95,7 @@
 }
 
 .emailDisplay {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--black);
   font-weight: 500;
 }
@@ -137,7 +137,7 @@
 
 .input {
   width: 100%;
-  font-size: 1.5rem;
+  font-size: 16px;
   font-weight: 500;
   padding: 10px 14px;
   border: 1px solid var(--stroke);

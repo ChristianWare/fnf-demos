@@ -174,7 +174,7 @@ export default function SendPaymentLinkButton({
           target='_blank'
           rel='noopener noreferrer'
           className='backBtn'
-          style={{ display: "inline-block", fontSize: "1.4rem" }}
+          style={{ display: "inline-block", fontSize: 16 }}
         >
           View payment success page →
         </a>
@@ -218,7 +218,7 @@ export default function SendPaymentLinkButton({
           <div className={styles.linkSectionHeader}>
             <span className={styles.linkSectionTitle}>Deposit required</span>
             {depositDueDate && (
-              <span className='badge badge_warn' style={{ fontSize: "1.2rem" }}>
+              <span className='badge badge_warn' style={{ fontSize: 16 }}>
                 Due {formatDate(depositDueDate)}
               </span>
             )}
@@ -283,7 +283,7 @@ export default function SendPaymentLinkButton({
           <div className={styles.linkSectionHeader}>
             <span className={styles.linkSectionTitle}>Balance due</span>
             {balanceDueDate && (
-              <span className='badge badge_warn' style={{ fontSize: "1.2rem" }}>
+              <span className='badge badge_warn' style={{ fontSize: 16 }}>
                 Due {formatDate(balanceDueDate)}
               </span>
             )}
@@ -437,7 +437,7 @@ export default function SendPaymentLinkButton({
               }}
             />
             {overrideError && (
-              <p style={{ color: "#c00", fontSize: "1.4rem", margin: 0 }}>
+              <p style={{ color: "#c00", fontSize: 16, margin: 0 }}>
                 {overrideError}
               </p>
             )}

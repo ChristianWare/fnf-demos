@@ -14,7 +14,7 @@
 }
 
 .meta {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph, #676767);
 }
 
@@ -28,7 +28,7 @@
 }
 
 .selectInput {
-  font-size: 1.4rem;
+  font-size: 16px;
   min-width: 180px;
 }
 
@@ -39,12 +39,12 @@
 }
 
 .dateInput {
-  font-size: 1.4rem;
+  font-size: 16px;
   min-width: 140px;
 }
 
 .dateSep {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph, #676767);
 }
 
@@ -66,7 +66,7 @@
 }
 
 .kpiLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--paragraph, #676767);
   text-transform: uppercase;
@@ -106,7 +106,7 @@
 }
 
 .cardEmpty {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph, #676767);
   margin: 0;
 }
@@ -132,7 +132,7 @@
 }
 
 .breakdownLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: normal;
   color: var(--black, #000);
@@ -143,7 +143,7 @@
 }
 
 .breakdownStats {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--black, #000);
   display: flex;
   align-items: baseline;
@@ -156,7 +156,7 @@
 }
 
 .breakdownRides {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph, #676767);
 }
 
@@ -198,7 +198,7 @@
 }
 
 .emptySub {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph, #676767);
   margin: 0;
   max-width: 400px;

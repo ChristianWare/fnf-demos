@@ -26,7 +26,7 @@
 .backLink {
   display: inline-block;
   color: var(--paragraph);
-  font-size: 14px;
+  font-size: 16px;
   text-decoration: none;
   margin-bottom: 12px;
   transition: color 0.2s;
@@ -41,7 +41,7 @@
 }
 
 .meta {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.75;
 }
 
@@ -60,7 +60,7 @@
 }
 
 .filterTitle {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   opacity: 0.6;
   letter-spacing: 0.08em;
@@ -88,7 +88,7 @@
   border: 1px solid var(--stroke);
   border-radius: var(--bk-r, 4px);
   padding: 0.65rem 2.4rem 0.65rem 0.85rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--black);
   cursor: pointer;
@@ -132,7 +132,7 @@
   background: rgba(0, 0, 0, 0.04);
   border-radius: var(--bk-r-lg, 10px);
   padding: 0.65rem 0.95rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: normal;
   cursor: pointer;
@@ -176,7 +176,7 @@
   gap: 8px;
   text-decoration: none;
   color: var(--black);
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   padding: 4px 0;
@@ -209,7 +209,7 @@
 
 .checkmark {
   color: var(--white);
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: normal;
   line-height: 1;
@@ -236,7 +236,7 @@
 }
 
 .filteringIndicator {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.6;
   font-weight: 600;
 }
@@ -256,7 +256,7 @@
 }
 
 .paginationMeta {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.8;
 }
 
@@ -333,7 +333,7 @@
   padding: 12px 14px;
   border-bottom: 1px solid var(--stroke);
   white-space: nowrap;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: 0.02em;
   opacity: 0.85;
@@ -410,9 +410,9 @@
 .rowLink {
   text-decoration: none;
   display: inline-block;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   font-weight: 600;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .rowLink:hover {
@@ -432,7 +432,7 @@
 }
 
 .pill {
-  font-size: 12px;
+  font-size: 16px;
   padding: 4px 8px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.05);
@@ -446,7 +446,7 @@
 
 .confirmationCode {
   font-family: monospace;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--paragraph);
   background: rgba(0, 0, 0, 0.05);
@@ -461,17 +461,17 @@
 }
 
 .cellStrong {
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   font-weight: 600;
 }
 
 .cellSub {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
 }
 
 .cellSubPending {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.5;
   font-style: italic;
 }
@@ -480,7 +480,7 @@
 .routeCell {
   display: grid;
   gap: 6px;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .routeFrom,
@@ -501,7 +501,7 @@
 .totalCell {
   font-weight: 900;
   white-space: nowrap;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 /* Pay Now button */
@@ -549,7 +549,7 @@
 .emptyCopy {
   margin: 0;
   opacity: 0.75;
-  font-size: 14px;
+  font-size: 16px;
   max-width: 300px;
 }
 
@@ -638,7 +638,7 @@
   .td::before {
     content: attr(data-label);
     display: block;
-    font-size: 1.4rem;
+    font-size: 16px;
     font-weight: 900;
     opacity: 0.6;
     margin-bottom: 6px;
@@ -653,7 +653,7 @@
   }
 
   .totalCell {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 
   .pickupMeta {
@@ -682,7 +682,7 @@
   }
 
   .meta {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 
   .tabRow {
@@ -706,15 +706,15 @@
   }
 
   .td::before {
-    font-size: 1rem;
+    font-size: 16px;
   }
 
   .cellSub {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 
   .pill {
-    font-size: 11px;
+    font-size: 16px;
     padding: 4px 7px;
   }
 

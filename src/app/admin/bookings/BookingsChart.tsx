@@ -152,14 +152,14 @@ export default function BookingsChart({
                     tickFormatter={(k: string) => ticks[k] ?? k}
                     tickLine={false}
                     axisLine={false}
-                    tick={{ fontSize: 12 }}
+                    tick={{ fontSize: 16 }}
                     interval='preserveStartEnd'
                     minTickGap={16}
                   />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
-                    tick={{ fontSize: 12 }}
+                    tick={{ fontSize: 16 }}
                     width={36}
                     allowDecimals={false}
                   />
@@ -204,7 +204,7 @@ export default function BookingsChart({
                       x={todayKey}
                       stroke='rgba(0,0,0,0.35)'
                       strokeDasharray='4 4'
-                      label={{ value: "Today", position: "top", fontSize: 11 }}
+                      label={{ value: "Today", position: "top", fontSize: 16 }}
                     />
                   ) : null}
                   {series.map((s) => (

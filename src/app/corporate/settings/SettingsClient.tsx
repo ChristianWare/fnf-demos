@@ -308,7 +308,7 @@ export default function SettingsClient({
                   className='dangerBtn'
                   onClick={() => setRemoveModalOpen(true)}
                   disabled={isPending}
-                  style={{ fontSize: "1.3rem" }}
+                  style={{ fontSize: 16 }}
                 >
                   Remove Card
                 </button> */}
@@ -549,7 +549,7 @@ function CardBrandIcon({ brand }: { brand: string }) {
         alignItems: "center",
         justifyContent: "center",
         color: "#fff",
-        fontSize: "1.2rem",
+        fontSize: 16,
         fontWeight: 800,
         letterSpacing: "0.05em",
       }}

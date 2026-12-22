@@ -73,14 +73,14 @@ export default function AdminFinanceMiniChart({
             dataKey='tick'
             tickLine={false}
             axisLine={false}
-            tick={{ fontSize: 12 }}
+            tick={{ fontSize: 16 }}
             interval='preserveStartEnd'
             minTickGap={14}
           />
           <YAxis
             tickLine={false}
             axisLine={false}
-            tick={{ fontSize: 12 }}
+            tick={{ fontSize: 16 }}
             width={56}
             tickFormatter={(v) => formatMoney(Number(v || 0), currency)}
           />

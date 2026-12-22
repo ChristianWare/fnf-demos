@@ -36,7 +36,7 @@
 
 .groupHeading {
   padding: 1rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: normal;
@@ -95,7 +95,7 @@
   justify-content: center;
   font-weight: 800;
   border: 2px solid var(--stroke);
-  letter-spacing: -0.5px;
+  letter-spacing: normal;
   user-select: none;
   flex-shrink: 0;
 }
@@ -120,7 +120,7 @@
 }
 
 .driverRowName {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: normal;
   white-space: nowrap;
@@ -129,7 +129,7 @@
 }
 
 .driverRowSub {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.5;
   font-weight: 500;
   white-space: nowrap;
@@ -156,7 +156,7 @@
 }
 
 .nameplateName {
-  font-size: 1.5rem;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: normal;
   flex: 1;
@@ -167,7 +167,7 @@
 }
 
 .nameplateStats {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.5;
   white-space: nowrap;
   font-weight: 500;
@@ -209,7 +209,7 @@
 }
 
 .loadingPill {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   opacity: 0.45;
   align-self: center;
@@ -371,7 +371,7 @@
 .dayNum {
   font-weight: 700;
   color: #222;
-  font-size: 14px;
+  font-size: 16px;
   position: relative;
   z-index: 2;
 }
@@ -412,7 +412,7 @@
   padding-left: 6px;
   padding-bottom: 4px;
   font-weight: 900;
-  font-size: 1.4rem;
+  font-size: 16px;
   line-height: 1;
   z-index: 3;
 }
@@ -439,7 +439,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #333;
 }
 
@@ -523,7 +523,7 @@
 }
 
 .agendaDow {
-  font-size: 1.1rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--paragraph);
   text-transform: uppercase;
@@ -539,7 +539,7 @@
 }
 
 .agendaMon {
-  font-size: 1.1rem;
+  font-size: 16px;
   font-weight: 500;
   color: var(--paragraph);
   line-height: 1;
@@ -572,7 +572,7 @@
 }
 
 .agendaRideLabel {
-  font-size: 1.3rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--darkGreen);
   line-height: 1;
@@ -604,7 +604,7 @@
 
 .agendaEmptyText {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--paragraph);
 }
@@ -637,7 +637,7 @@
 }
 
 .agendaStatLabel {
-  font-size: 1.2rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--paragraph);
   text-transform: uppercase;
@@ -700,7 +700,7 @@
   }
 
   .driverRowName {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 
   .driverRowSub {

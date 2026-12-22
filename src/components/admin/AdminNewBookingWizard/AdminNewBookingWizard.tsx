@@ -1936,7 +1936,7 @@ export default function AdminNewBookingWizard({
                       borderRadius: 8,
                       padding: "10px 14px",
                       marginBottom: 12,
-                      fontSize: "1.4rem",
+                      fontSize: 16,
                     }}
                   >
                     <strong>
@@ -3107,7 +3107,7 @@ export default function AdminNewBookingWizard({
                         </div>
 
                         {v.description ? (
-                          <div style={{ fontSize: 12, opacity: 0.75 }}>
+                          <div style={{ fontSize: 16, opacity: 0.75 }}>
                             {v.description}
                           </div>
                         ) : null}

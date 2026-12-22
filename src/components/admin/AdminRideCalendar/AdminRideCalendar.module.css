@@ -166,7 +166,7 @@
   font-family: var(--interTight);
   font-weight: 800;
   color: #222;
-  font-size: 14px;
+  font-size: 16px;
   position: relative;
   z-index: 2;
 }
@@ -206,7 +206,7 @@
   padding-bottom: 4px;
   font-family: var(--interTight);
   font-weight: 900;
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1;
   z-index: 3;
 }
@@ -314,7 +314,7 @@
 
 .agendaDow {
   font-family: var(--interTight);
-  font-size: 1.1rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--paragraph);
   text-transform: uppercase;
@@ -332,7 +332,7 @@
 
 .agendaMon {
   font-family: var(--interTight);
-  font-size: 1.1rem;
+  font-size: 16px;
   font-weight: 500;
   color: var(--paragraph);
   line-height: 1;
@@ -368,7 +368,7 @@
 
 .agendaBookingLabel {
   font-family: var(--interTight);
-  font-size: 1.3rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--darkGreen);
   line-height: 1;
@@ -384,7 +384,7 @@
   padding: 6px 12px;
   width: fit-content;
   font-family: var(--interTight);
-  font-size: 1.3rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--paragraph);
 }
@@ -418,7 +418,7 @@
 .agendaEmptyText {
   margin: 0;
   font-family: var(--interTight);
-  font-size: 1.5rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--paragraph);
 }
@@ -456,7 +456,7 @@
 
 .agendaStatLabel {
   font-family: var(--interTight);
-  font-size: 1.2rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--paragraph);
   text-transform: uppercase;

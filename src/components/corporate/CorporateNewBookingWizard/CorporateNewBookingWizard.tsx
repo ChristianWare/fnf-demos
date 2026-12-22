@@ -1223,7 +1223,7 @@ export default function CorporateNewBookingWizard({
                       borderRadius: 8,
                       padding: "10px 14px",
                       marginBottom: 12,
-                      fontSize: "1.4rem",
+                      fontSize: 16,
                     }}
                   >
                     <strong>
@@ -2051,7 +2051,7 @@ export default function CorporateNewBookingWizard({
                             : ""}
                         </div>
                         {v.description && (
-                          <div style={{ fontSize: 12, opacity: 0.75 }}>
+                          <div style={{ fontSize: 16, opacity: 0.75 }}>
                             {v.description}
                           </div>
                         )}
@@ -2354,12 +2354,12 @@ export default function CorporateNewBookingWizard({
                         }}
                       >
                         <div style={{ flex: 1, minWidth: 0 }}>
-                          <div style={{ fontWeight: 600, fontSize: "1.4rem" }}>
+                          <div style={{ fontWeight: 600, fontSize: 16 }}>
                             Ride {idx + 1}: {leg.serviceName}
                           </div>
                           <div
                             style={{
-                              fontSize: "1.3rem",
+                              fontSize: 16,
                               opacity: 0.7,
                               marginTop: 2,
                             }}
@@ -2369,7 +2369,7 @@ export default function CorporateNewBookingWizard({
                           </div>
                           <div
                             style={{
-                              fontSize: "1.2rem",
+                              fontSize: 16,
                               opacity: 0.6,
                               marginTop: 2,
                             }}
@@ -2386,7 +2386,7 @@ export default function CorporateNewBookingWizard({
                             flexShrink: 0,
                           }}
                         >
-                          <span style={{ fontWeight: 700, fontSize: "1.4rem" }}>
+                          <span style={{ fontWeight: 700, fontSize: 16 }}>
                             {leg.callForPricing
                               ? "TBD"
                               : `$${centsToUsd(leg.estimateCents)}`}
@@ -2413,7 +2413,7 @@ export default function CorporateNewBookingWizard({
                       style={{
                         padding: "10px 0",
                         fontWeight: 600,
-                        fontSize: "1.4rem",
+                        fontSize: 16,
                       }}
                     >
                       Ride {savedLegs.length + 1}:{" "}

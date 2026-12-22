@@ -210,7 +210,7 @@ function AddCardForm({
           options={{
             style: {
               base: {
-                fontSize: "15px",
+                fontSize: "16px",
                 color: "#1a1a1a",
                 fontFamily: "system-ui, sans-serif",
                 "::placeholder": { color: "#9ca3af" },

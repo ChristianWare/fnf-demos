@@ -1389,7 +1389,7 @@ export default async function AdminBookingDetailPage({
                   background: "#fffbeb",
                   border: "1px solid #f59e0b",
                   borderRadius: 8,
-                  fontSize: "1.4rem",
+                  fontSize: 16,
                 }}
               >
                 <span>⚠️</span>{" "}
@@ -1876,7 +1876,7 @@ export default async function AdminBookingDetailPage({
                       background: "#f9fafb",
                       border: "1px solid #e5e7eb",
                       borderRadius: 6,
-                      fontSize: "1.3rem",
+                      fontSize: 16,
                       color: "#6b7280",
                     }}
                   >

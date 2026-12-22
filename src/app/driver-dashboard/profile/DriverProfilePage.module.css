@@ -109,7 +109,7 @@
 }
 
 .infoLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   opacity: 0.7;
   text-transform: uppercase;
@@ -117,7 +117,7 @@
 }
 
 .infoValue {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   text-align: right;
   word-break: break-word;
@@ -145,7 +145,7 @@
 }
 
 .statLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
   margin-top: 0.25rem;
 }
@@ -166,7 +166,7 @@
   border-radius: var(--bk-r, 8px);
   text-decoration: none;
   font-weight: 600;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--black);
   transition: all 0.2s ease;
 }
@@ -255,7 +255,7 @@
 .th {
   text-align: left;
   padding: 10px 12px;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   opacity: 0.7;
   white-space: nowrap;
@@ -314,7 +314,7 @@
 }
 
 .pill {
-  font-size: 11px;
+  font-size: 16px;
   padding: 3px 7px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.05);
@@ -329,18 +329,18 @@
 
 .cellStrong {
   font-weight: 600;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .cellSub {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
 }
 
 .earningsValue {
   font-weight: 900;
   color: var(--green);
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 /* Support Card */
@@ -438,7 +438,7 @@
   .td::before {
     content: attr(data-label);
     display: block;
-    font-size: 1rem;
+    font-size: 16px;
     font-weight: 900;
     opacity: 0.6;
     margin-bottom: 4px;
@@ -450,7 +450,7 @@
 
   .infoValue {
     text-align: right;
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 }
 
@@ -464,7 +464,7 @@
   }
 
   .quickLink {
-    font-size: 1.4rem;
+    font-size: 16px;
     padding: 0.75rem;
   }
 }

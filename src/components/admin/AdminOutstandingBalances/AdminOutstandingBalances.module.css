@@ -21,7 +21,7 @@
   flex-wrap: wrap;
   gap: 10px;
   opacity: 0.8;
-  font-size: 12px;
+  font-size: 16px;
   border-bottom: 2px solid var(--stroke);
   padding-bottom: 1rem;
 }
@@ -92,7 +92,7 @@
 }
 
 .statLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -120,7 +120,7 @@
 }
 
 .emptyText {
-  font-size: 1.5rem;
+  font-size: 16px;
   color: var(--paragraph);
 }
 
@@ -160,7 +160,7 @@
 .th {
   text-align: left;
   padding: 12px 14px;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: 0.02em;
   opacity: 0.85;
@@ -224,7 +224,7 @@
 }
 
 .rowLink {
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   font-weight: 600;
 }
 
@@ -238,7 +238,7 @@
 }
 
 .cellSub {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
   line-height: 1.25;
 }
@@ -252,21 +252,21 @@
 
 /* Amount columns */
 .amountNeutral {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
   color: var(--paragraph);
 }
 
 .amountPaid {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
   color: #16a34a;
 }
 
 .amountDue {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 800;
   white-space: nowrap;
   color: #dc2626;
@@ -302,7 +302,7 @@
 }
 
 .pill {
-  font-size: 12px;
+  font-size: 16px;
   border-radius: 999px;
   padding: 4px 8px;
   border: 1px solid rgba(0, 0, 0, 0.1);
@@ -383,7 +383,7 @@
   .td::before {
     content: attr(data-label);
     display: block;
-    font-size: 1.4rem;
+    font-size: 16px;
     font-weight: 900;
     opacity: 0.6;
     margin-bottom: 6px;
@@ -408,6 +408,6 @@
   }
 
   .statLabel {
-    font-size: 1rem;
+    font-size: 16px;
   }
 }

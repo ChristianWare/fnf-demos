@@ -17,7 +17,7 @@
 }
 
 .backLink {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--black400);
   text-decoration: none;
 }
@@ -34,7 +34,7 @@
 }
 
 .createdMeta {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.6;
   margin-top: 0.4rem;
 }
@@ -46,7 +46,7 @@
 }
 
 .amountLabel {
-  font-size: 1.3rem;
+  font-size: 16px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   opacity: 0.6;
@@ -88,7 +88,7 @@
 }
 
 .cardTitle {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -99,12 +99,12 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 1.5rem;
+  font-size: 16px;
 }
 
 .table thead th {
   text-align: left;
-  font-size: 1.2rem;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -136,7 +136,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 1.5rem;
+  font-size: 16px;
   opacity: 0.85;
 }
 
@@ -156,7 +156,7 @@
   padding: 1.2rem 1.4rem;
   border-radius: var(--bk-r, 8px);
   background: var(--cream);
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .internalNote {
@@ -164,7 +164,7 @@
 }
 
 .memoLabel {
-  font-size: 1.2rem;
+  font-size: 16px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -201,12 +201,12 @@
 }
 
 .activityLabel {
-  font-size: 1.5rem;
+  font-size: 16px;
   font-weight: 600;
 }
 
 .activityMeta {
-  font-size: 1.3rem;
+  font-size: 16px;
   opacity: 0.6;
 }
 
@@ -225,7 +225,7 @@
 }
 
 .guestTag {
-  font-size: 1.1rem;
+  font-size: 16px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -236,7 +236,7 @@
 }
 
 .addressLabel {
-  font-size: 1.2rem;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -244,7 +244,7 @@
 }
 
 .customerLine {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
 }
 
@@ -270,7 +270,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .metaRow span:first-child {
@@ -284,7 +284,7 @@
 }
 
 .emailChip {
-  font-size: 1.3rem;
+  font-size: 16px;
   opacity: 0.7;
   padding: 0.8rem 1rem;
   background: var(--cream);
@@ -350,7 +350,7 @@
   background: var(--lighterGreen);
   color: var(--darkGreen);
   font-weight: 800;
-  font-size: 1.5rem;
+  font-size: 16px;
 }
 
 .voidBanner {
@@ -360,7 +360,7 @@
   background: var(--lightGray);
   color: var(--black400);
   font-weight: 700;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 /* ── Mobile ── */

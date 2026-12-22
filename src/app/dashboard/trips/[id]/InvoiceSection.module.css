@@ -13,7 +13,7 @@
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: var(--bk-r, 4px);
-  font-size: 1.3rem;
+  font-size: 16px;
   margin-bottom: 0.4rem;
 }
 
@@ -47,7 +47,7 @@
 }
 
 .sentHistoryTitle {
-  font-size: 1.2rem;
+  font-size: 16px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -60,7 +60,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  font-size: 1.3rem;
+  font-size: 16px;
 }
 
 .sentHistoryEmail {

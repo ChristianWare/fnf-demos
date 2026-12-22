@@ -40,7 +40,7 @@
   border-radius: 999px;
   background-color: var(--midnight);
   font-family: var(--SofiaSansBold);
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -122,7 +122,7 @@
 
 .stopLabel {
   font-family: var(--SofiaSansBold);
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1.4;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -162,7 +162,7 @@
 
 .detail dt {
   font-family: var(--SofiaSansBold);
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -200,7 +200,7 @@
 }
 
 .muted {
-  font-size: 1.5rem;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--slate);
   hyphens: none;
@@ -244,7 +244,7 @@
 
 .chauffeurLabel {
   font-family: var(--SofiaSansBold);
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -259,7 +259,7 @@
 }
 
 .chauffeurCar {
-  font-size: 1.5rem;
+  font-size: 16px;
   line-height: 1.3;
   color: var(--slate);
 }
@@ -275,7 +275,7 @@
   border-radius: var(--bk-r, 4px);
   background-color: var(--white);
   font-family: var(--SofiaSansBold);
-  font-size: 1.5rem;
+  font-size: 16px;
   color: var(--midnight);
   white-space: nowrap;
 }
@@ -297,7 +297,7 @@
   border-radius: 999px;
   background-color: var(--lightGreen, #dcfce7);
   font-family: var(--SofiaSansBold);
-  font-size: 11px;
+  font-size: 16px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--darkGreen);
@@ -319,7 +319,7 @@
   min-height: 44px;
   padding: 0 0.4rem;
   font-family: var(--SofiaSansBold);
-  font-size: 1.5rem;
+  font-size: 16px;
   color: var(--midnight);
   border-bottom: 1px solid var(--gold);
   white-space: nowrap;

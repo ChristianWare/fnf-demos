@@ -89,7 +89,7 @@
 }
 
 .infoLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   opacity: 0.7;
   text-transform: uppercase;
@@ -97,13 +97,13 @@
 }
 
 .infoValue {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
 }
 
 .mono {
   font-family: monospace;
-  font-size: 1.4rem;
+  font-size: 16px;
   word-break: break-all;
 }
 
@@ -128,7 +128,7 @@
 }
 
 .statLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
   margin-top: 1rem;
 }
@@ -217,7 +217,7 @@
 .th {
   text-align: left;
   padding: 10px 12px;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   opacity: 0.7;
   white-space: nowrap;
@@ -266,7 +266,7 @@
 }
 
 .pill {
-  font-size: 1.4rem;
+  font-size: 16px;
   padding: 3px 7px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.05);
@@ -281,11 +281,11 @@
 
 .cellStrong {
   font-weight: 600;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .cellSub {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
 }
 
@@ -334,7 +334,7 @@
   background: var(--white);
   border-radius: var(--bk-r-lg, 10px);
   padding: 1rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: normal;
 }
@@ -344,7 +344,7 @@
   background: rgba(0, 0, 0, 0.04);
   border-radius: var(--bk-r-lg, 10px);
   padding: 1rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: normal;
   cursor: pointer;
@@ -418,7 +418,7 @@
   .td::before {
     content: attr(data-label);
     display: block;
-    font-size: 1.4rem;
+    font-size: 16px;
     font-weight: 900;
     letter-spacing: normal;
     opacity: 0.6;
@@ -546,14 +546,14 @@
   opacity: 0.7;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .confirmCheckboxRow {
   display: flex;
   gap: 1rem;
   align-items: center;
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.9;
 }
 

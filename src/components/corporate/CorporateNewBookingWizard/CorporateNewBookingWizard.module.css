@@ -91,7 +91,7 @@
 }
 
 .accountName {
-  font-size: 1.5rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--heading, #1a1a1a);
 }
@@ -221,7 +221,7 @@
 }
 
 .addStopFee {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
   font-weight: 400;
 }
@@ -234,7 +234,7 @@
   background: #fef3c7;
   border: 1px solid #fcd34d;
   border-radius: var(--bk-r, 4px);
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #92400e;
 }
 
@@ -264,7 +264,7 @@
   background: #f0fdf4;
   border: 1px solid #bbf7d0;
   border-radius: var(--bk-r, 4px);
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #166534;
   line-height: 1.5;
 }

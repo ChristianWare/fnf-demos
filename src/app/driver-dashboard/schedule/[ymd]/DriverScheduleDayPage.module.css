@@ -31,7 +31,7 @@
 }
 
 .meta {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.75;
 }
 
@@ -62,7 +62,7 @@
 .emptyCopy {
   margin: 0;
   opacity: 0.75;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 /* Trips List */
@@ -118,7 +118,7 @@
 }
 
 .routeLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   text-transform: uppercase;
   opacity: 0.6;
@@ -126,7 +126,7 @@
 }
 
 .routeAddress {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 500;
 }
 
@@ -146,19 +146,19 @@
 }
 
 .detailLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   text-transform: uppercase;
   opacity: 0.6;
 }
 
 .detailValue {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 500;
 }
 
 .detailValueLink {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 500;
   color: var(--midnight);
   text-decoration: none;
@@ -169,7 +169,7 @@
 }
 
 .detailValueMuted {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 500;
   opacity: 0.5;
   font-style: italic;
@@ -190,7 +190,7 @@
 }
 
 .extraPill {
-  font-size: 1.4rem;
+  font-size: 16px;
   padding: 0.5rem 1rem;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.05);
@@ -199,7 +199,7 @@
 
 .specialRequests {
   width: 100%;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-style: italic;
   opacity: 0.85;
 }

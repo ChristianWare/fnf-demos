@@ -133,7 +133,7 @@ export default function StatusPieChart({
             verticalAlign='middle'
             iconType='circle'
             iconSize={10}
-            wrapperStyle={{ fontSize: "12px", paddingLeft: "20px" }}
+            wrapperStyle={{ fontSize: 16, paddingLeft: "20px" }}
             formatter={(value) => {
               const item = data.find((d) => d.name === value);
               const val = Number(item?.[dataKey]) || 0;

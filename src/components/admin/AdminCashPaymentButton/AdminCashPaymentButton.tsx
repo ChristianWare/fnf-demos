@@ -69,7 +69,7 @@ export default function AdminCashPaymentButton({
       <p
         style={{
           margin: 0,
-          fontSize: "1.4rem",
+          fontSize: 16,
           fontWeight: 600,
           color: "#166534",
         }}
@@ -79,7 +79,7 @@ export default function AdminCashPaymentButton({
       <p
         style={{
           margin: 0,
-          fontSize: "1.4rem",
+          fontSize: 16,
           color: "#166534",
           opacity: 0.85,
         }}

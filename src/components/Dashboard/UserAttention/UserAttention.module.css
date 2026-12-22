@@ -78,7 +78,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
-  font-size: 1.5rem;
+  font-size: 16px;
   line-height: 1.4;
   color: var(--midnight);
 }
@@ -91,7 +91,7 @@
 }
 
 .note {
-  font-size: 1.4rem;
+  font-size: 16px;
   line-height: 1.4;
   color: var(--slate);
 }

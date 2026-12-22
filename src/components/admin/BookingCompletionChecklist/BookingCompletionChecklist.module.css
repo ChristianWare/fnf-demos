@@ -63,7 +63,7 @@
 }
 
 .subtitle {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #6b7280;
 }
 
@@ -137,7 +137,7 @@
 }
 
 .checkLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   color: #111827;
   display: flex;
@@ -158,13 +158,13 @@
 }
 
 .checkValue {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #22c55e;
   font-weight: 500;
 }
 
 .checkDescription {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #6b7280;
   line-height: 1.4;
 }
@@ -175,7 +175,7 @@
   background: rgba(59, 130, 246, 0.08);
   border: 1px solid rgba(59, 130, 246, 0.2);
   border-radius: var(--bk-r, 5px);
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #1e40af;
   line-height: 1.4;
 }
@@ -256,12 +256,12 @@
   }
 
   .checkLabel {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 
   .checkDescription,
   .checkValue {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 }
 

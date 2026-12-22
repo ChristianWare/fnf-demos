@@ -601,13 +601,12 @@ export default async function CorporateBookingsPage({
           </div>
 
           <div className={styles.meta}>
-            <strong style={{ fontSize: "1.4rem" }}>{totalCount}</strong>{" "}
-            bookings
+            <strong style={{ fontSize: 16 }}>{totalCount}</strong> bookings
             {spendThisMonthCents > 0 && (
               <>
                 {" "}
                 ·{" "}
-                <strong style={{ fontSize: "1.4rem" }}>
+                <strong style={{ fontSize: 16 }}>
                   {formatMoney(spendThisMonthCents)}
                 </strong>{" "}
                 this month

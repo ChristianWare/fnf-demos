@@ -82,14 +82,14 @@ export default function DriverEarningsMiniChart({
           />
           <XAxis
             dataKey='tick'
-            tick={{ fontSize: 11, fill: "#6b7280" }}
+            tick={{ fontSize: 16, fill: "#6b7280" }}
             tickLine={false}
             axisLine={{ stroke: "rgba(0,0,0,0.1)" }}
             interval='preserveStartEnd'
           />
           <YAxis
             tickFormatter={(v) => `$${Math.round(v / 100)}`}
-            tick={{ fontSize: 11, fill: "#6b7280" }}
+            tick={{ fontSize: 16, fill: "#6b7280" }}
             tickLine={false}
             axisLine={false}
             width={45}

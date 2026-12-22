@@ -103,7 +103,7 @@
   border-left: 3px solid var(--danger);
   border-radius: var(--bk-r, 4px);
   background-color: var(--ivory);
-  font-size: 1.5rem;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--midnight);
   hyphens: none;

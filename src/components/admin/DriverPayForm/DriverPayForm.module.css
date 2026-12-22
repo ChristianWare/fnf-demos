@@ -30,13 +30,13 @@
 }
 
 .noDriverText strong {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--black);
 }
 
 .noDriverText p {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
   opacity: 0.8;
 }
@@ -103,7 +103,7 @@
   border: none;
   border-radius: var(--bk-r, 6px);
   cursor: pointer;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   color: #6b7280;
   transition: all 0.15s ease;
@@ -137,7 +137,7 @@
 }
 
 .methodTabLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   line-height: 1;
 }
 
@@ -193,7 +193,7 @@
   background: #f3f4f6;
   color: #6b7280;
   font-weight: 600;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .unitLabel {
@@ -201,7 +201,7 @@
   background: #f3f4f6;
   color: #6b7280;
   font-weight: 600;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 /* =============================================================================
@@ -260,7 +260,7 @@
 }
 
 .percentAmount {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: normal;
 }
@@ -337,19 +337,19 @@
 
 .tipOptionLabel {
   font-weight: 600;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #1f2937;
 }
 
 .tipOptionAmount {
   font-weight: 700;
   letter-spacing: normal;
-  font-size: 1.5rem;
+  font-size: 16px;
   color: #059669;
 }
 
 .tipOptionDesc {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #6b7280;
 }
 
@@ -361,7 +361,7 @@
 }
 
 .tipMaxNote {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #6b7280;
   font-style: italic;
 }
@@ -392,7 +392,7 @@
 }
 
 .earningsTitle {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -413,7 +413,7 @@
 }
 
 .earningsLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
   display: flex;
   align-items: center;
@@ -421,7 +421,7 @@
 }
 
 .earningsValue {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--black);
 }
@@ -467,14 +467,14 @@
 }
 
 .earningsTotalLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: normal;
   color: var(--black);
 }
 
 .earningsTotalValue {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: normal;
   color: var(--black);
@@ -490,7 +490,7 @@
   background: rgba(22, 163, 74, 0.08);
   border: 1px solid rgba(22, 163, 74, 0.2);
   border-radius: var(--bk-r, 5px);
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--darkGreen);
   line-height: 1.5;
 }
@@ -501,7 +501,7 @@
   background: #fef3c7;
   border: 1px solid #fcd34d;
   border-radius: var(--bk-r, 5px);
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #92400e;
   line-height: 1.5;
 }
@@ -512,14 +512,14 @@
   background: #fef2f2;
   border: 1px solid #fecaca;
   border-radius: var(--bk-r, 5px);
-  font-size: 1.4rem;
+  font-size: 16px;
   color: #991b1b;
   line-height: 1.5;
 }
 
 .noTipNote {
   margin-top: 1rem;
-  font-size: 1.4rem;
+  font-size: 16px;
   color: var(--paragraph);
   opacity: 0.8;
   font-style: italic;
@@ -630,7 +630,7 @@
 
   .methodTab {
     padding: 0.55rem 0.35rem;
-    font-size: 1.4rem;
+    font-size: 16px;
     gap: 1rem;
   }
 

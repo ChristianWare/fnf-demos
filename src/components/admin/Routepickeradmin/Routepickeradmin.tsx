@@ -461,7 +461,7 @@ export default function RoutePickerAdmin({
             flexDirection: "column",
             gap: 6,
             fontWeight: 600,
-            fontSize: "0.95rem",
+            fontSize: 16,
           }}
         >
           <span className='emptyTitle'>Pickup Address</span>
@@ -484,7 +484,7 @@ export default function RoutePickerAdmin({
             flexDirection: "column",
             gap: 6,
             fontWeight: 600,
-            fontSize: "0.95rem",
+            fontSize: 16,
           }}
         >
           <span className='emptyTitle'>Dropoff Address</span>
@@ -504,13 +504,11 @@ export default function RoutePickerAdmin({
 
       {/* Status messages */}
       {/* {loadingRoute && (
-        <div style={{ opacity: 0.7, fontSize: "0.9rem" }}>
+        <div style={{ opacity: 0.7, fontSize: 16 }}>
           Calculating route…
         </div>
       )} */}
-      {error && (
-        <div style={{ color: "crimson", fontSize: "0.9rem" }}>{error}</div>
-      )}
+      {error && <div style={{ color: "crimson", fontSize: 16 }}>{error}</div>}
 
       {/* Route info */}
       <div
@@ -552,7 +550,7 @@ export default function RoutePickerAdmin({
       {!internalPickup.location && internalPickup.address && (
         <div
           style={{
-            fontSize: "0.85rem",
+            fontSize: 16,
             color: "#b45309",
             background: "#fef3c7",
             padding: "8px 12px",
@@ -567,7 +565,7 @@ export default function RoutePickerAdmin({
       {!internalDropoff.location && internalDropoff.address && (
         <div
           style={{
-            fontSize: "0.85rem",
+            fontSize: 16,
             color: "#b45309",
             background: "#fef3c7",
             padding: "8px 12px",

@@ -94,7 +94,7 @@
 }
 
 .infoLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   opacity: 0.7;
   text-transform: uppercase;
@@ -102,19 +102,19 @@
 }
 
 .infoValue {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
 }
 
 .mono {
   font-family: monospace;
-  font-size: 1.4rem;
+  font-size: 16px;
   word-break: break-all;
 }
 
 .plateCell {
   font-family: monospace;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 2px;
   color: var(--black);
@@ -146,7 +146,7 @@
 }
 
 .statLabel {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
   margin-top: 0.25rem;
 }
@@ -211,7 +211,7 @@
 .th {
   text-align: left;
   padding: 10px 12px;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   opacity: 0.7;
   white-space: nowrap;
@@ -267,7 +267,7 @@
 }
 
 .pill {
-  font-size: 1.4rem;
+  font-size: 16px;
   padding: 4px 8px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.05);
@@ -282,11 +282,11 @@
 
 .cellStrong {
   font-weight: 600;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .cellSub {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
 }
 
@@ -356,7 +356,7 @@
   .td::before {
     content: attr(data-label);
     display: block;
-    font-size: 1.4rem;
+    font-size: 16px;
     font-weight: 900;
     letter-spacing: normal;
     opacity: 0.6;
@@ -387,15 +387,15 @@
   }
 
   .statLabel {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 
   .infoLabel {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 
   .infoValue {
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 }
 
@@ -415,7 +415,7 @@
 }
 
 .dangerDesc {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.75;
   margin: 0;
 }
@@ -423,7 +423,7 @@
 .dangerImpactBox {
   padding: 16px 20px;
   border-radius: var(--bk-r-lg, 10px);
-  font-size: 1.4rem;
+  font-size: 16px;
   background: rgba(239, 68, 68, 0.06);
   border: 1px solid rgba(239, 68, 68, 0.2);
   color: #7f1d1d;
@@ -448,7 +448,7 @@
 }
 
 .modalBody {
-  font-size: 1.4rem;
+  font-size: 16px;
   margin: 0;
   line-height: 1.6;
 }
@@ -464,7 +464,7 @@
   opacity: 0.7;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .modalActions {

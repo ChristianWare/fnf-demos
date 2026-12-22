@@ -45,7 +45,7 @@
 }
 
 .tab {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 600;
   padding: 0.6rem 1.4rem;
   border-radius: 999px;
@@ -66,7 +66,7 @@
 }
 
 .meta {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
 }
 
@@ -81,7 +81,7 @@
 }
 
 .emptyHint {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
 }
 
@@ -95,12 +95,12 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 1.5rem;
+  font-size: 16px;
 }
 
 .table thead th {
   text-align: left;
-  font-size: 1.2rem;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -148,7 +148,7 @@
 }
 
 .guestTag {
-  font-size: 1.1rem;
+  font-size: 16px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -159,13 +159,13 @@
 }
 
 .customerEmail {
-  font-size: 1.3rem;
+  font-size: 16px;
   opacity: 0.65;
 }
 
 .paidHint {
   display: block;
-  font-size: 1.2rem;
+  font-size: 16px;
   opacity: 0.65;
 }
 

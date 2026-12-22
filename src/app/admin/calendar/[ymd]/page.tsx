@@ -297,7 +297,7 @@ export default async function AdminCalendarDayPage(props: {
           </div>
 
           <div className={styles.meta}>
-            <strong style={{ fontSize: "1.4rem" }}>{totalCount}</strong> ride
+            <strong style={{ fontSize: 16 }}>{totalCount}</strong> ride
             {totalCount !== 1 ? "s" : ""} scheduled
             {totalCount > 0 ? (
               <span className={styles.metaSep}>

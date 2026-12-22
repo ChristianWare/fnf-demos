@@ -35,12 +35,12 @@
 }
 
 .meta {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.75;
 }
 
 .meta strong {
-  font-size: 1.4rem;
+  font-size: 16px;
 }
 
 .metaSep {
@@ -58,7 +58,7 @@
 }
 
 .filterTitle {
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   opacity: 0.6;
   letter-spacing: normal;
@@ -113,7 +113,7 @@
 .th {
   text-align: left;
   padding: 12px 14px;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: normal;
   opacity: 0.85;
@@ -122,7 +122,7 @@
 
 .td {
   padding: 12px 14px;
-  font-size: 1.4rem;
+  font-size: 16px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   vertical-align: middle;
   position: relative;
@@ -156,11 +156,11 @@
 
 .cellStrong {
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 
 .cellSub {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.7;
 }
 
@@ -180,7 +180,7 @@
 }
 
 .paginationMeta {
-  font-size: 1.4rem;
+  font-size: 16px;
   opacity: 0.8;
 }
 

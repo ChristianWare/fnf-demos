@@ -21,7 +21,7 @@
 }
 
 .viewToggleLabel {
-  font-size: 1.3rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--black400);
 }
@@ -103,7 +103,7 @@
   justify-content: center; /* ← add */
   gap: 8px;
   padding: 14px 18px;
-  font-size: 1.4rem;
+  font-size: 16px;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
@@ -156,7 +156,7 @@
 }
 
 .tabLabel {
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 
 /* ── Panels ── */
@@ -193,7 +193,7 @@
   padding: 14px 20px;
   font-size: 1.6rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
   background: var(--cream);
   border-bottom: 1px solid var(--stroke);
   color: var(--black);
@@ -225,7 +225,7 @@
 @media screen and (max-width: 768px) {
   .tab {
     padding: 12px 14px;
-    font-size: 1.4rem;
+    font-size: 16px;
   }
 
   .panels > div,
@@ -237,7 +237,7 @@
 @media screen and (max-width: 568px) {
   .tab {
     padding: 10px 12px;
-    font-size: 1.3rem;
+    font-size: 16px;
   }
 
   .panels > div,

@@ -87,7 +87,7 @@ export default function DepositSetupClient({
           <div className='cardTitle h5' style={{ margin: 0 }}>
             Deposit
           </div>
-          <span className='badge badge_good' style={{ fontSize: "1.2rem" }}>
+          <span className='badge badge_good' style={{ fontSize: 16 }}>
             {initialDepositPercent}% deposit
           </span>
         </div>

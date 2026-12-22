@@ -72,7 +72,7 @@ function statusBadge(status: string) {
     <span
       style={{
         display: "inline-block",
-        fontSize: "1.4rem",
+        fontSize: 16,
         fontWeight: 600,
         padding: "4px 10px",
         borderRadius: 50,
@@ -184,17 +184,15 @@ export default function TripGroupCard({
         </div>
         <div className={styles.footerRight}>
           {tripGroup.paymentStatus === "PAID" ? (
-            <span
-              style={{ color: "#065f46", fontSize: "1.2rem", fontWeight: 700 }}
-            >
+            <span style={{ color: "#065f46", fontSize: 16, fontWeight: 700 }}>
               ✅ Paid in full
             </span>
           ) : allPricesApproved ? (
-            <span style={{ color: "#065f46", fontSize: "1.2rem" }}>
+            <span style={{ color: "#065f46", fontSize: 16 }}>
               ✅ All prices approved
             </span>
           ) : (
-            <span style={{ color: "#92400e", fontSize: "1.2rem" }}>
+            <span style={{ color: "#92400e", fontSize: 16 }}>
               ⚠️ {siblings.filter((s) => !s.priceApproved).length} price
               {siblings.filter((s) => !s.priceApproved).length > 1
                 ? "s"

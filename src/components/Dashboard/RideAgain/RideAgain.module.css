@@ -19,7 +19,7 @@
 }
 
 .copy {
-  font-size: 1.5rem;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--slate);
   hyphens: none;
@@ -101,7 +101,7 @@
 }
 
 .summary {
-  font-size: 1.4rem;
+  font-size: 16px;
   line-height: 1.4;
   color: var(--slate);
 }
@@ -118,7 +118,7 @@
 }
 
 .last {
-  font-size: 1.3rem;
+  font-size: 16px;
   color: var(--steel);
 }
 
@@ -127,7 +127,7 @@
   align-items: center;
   gap: 0.6rem;
   font-family: var(--SofiaSansBold);
-  font-size: 1.4rem;
+  font-size: 16px;
   border-bottom: 1px solid var(--gold);
 }
 

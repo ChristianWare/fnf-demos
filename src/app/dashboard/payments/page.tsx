@@ -286,7 +286,7 @@ export default async function DashboardPaymentsPage({
           <h2 className='cardTitle h4'>Payment history</h2>
 
           <div className={styles.meta}>
-            <strong style={{ fontSize: "1.4rem" }}>{filteredCount}</strong>{" "}
+            <strong style={{ fontSize: 16 }}>{filteredCount}</strong>{" "}
             {filteredCount === 1 ? "payment" : "payments"}
             {filteredCount > 0 ? (
               <span className={styles.metaSep}>

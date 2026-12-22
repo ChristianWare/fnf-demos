@@ -530,7 +530,7 @@ export default async function UserTripsPage({
           </div>
 
           <div className={styles.meta}>
-            <strong style={{ fontSize: "1.4rem" }}>{totalCount}</strong> trips
+            <strong style={{ fontSize: 16 }}>{totalCount}</strong> trips
             {totalCount > 0 ? (
               <span className={styles.metaSep}>
                 • Page <strong className='emptyTitleSmall'>{safePage}</strong>{" "}
