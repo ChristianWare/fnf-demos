@@ -1,16 +1,16 @@
-// The layout for /login, /register and /forgot-password, the same as the
-// booking page's intro: the eyebrow, a two-line heading, the intro and the
-// form on the left; an ivory panel on the right with what an account is
-// for, and a closing line under the steps. In Rosé: the same, in Rosé's
-// dress.
+// The layout for the account pages (/login, /register, /forgot-password,
+// /reset-password, /set-password, /email-verification): the label, a
+// two-line heading, the intro and the form on the left; a panel on the
+// right with how it works, and a closing line under the steps. Classic
+// dresses it like the booking page's intro; Rosé in its own look.
 
 import type { ReactNode } from "react";
 import LayoutWrapper from "@/components/shared/LayoutWrapper";
-import PulseEyeBrow from "@/components/shared/PulseEyeBrow/PulseEyeBrow";
 import { getDesign } from "@/lib/design";
 import RosePill from "@/designs/rose/RosePill/RosePill";
 import roseBook from "@/designs/rose/RoseBookPage/RoseBook.module.css";
 import rose from "@/designs/rose/RoseAuth/RoseAuth.module.css";
+import classic from "@/components/shared/ClassicTheme/ClassicTheme.module.css";
 import styles from "./AuthPage.module.css";
 
 export type AuthPanelStep = { title: string; copy: string };
@@ -69,12 +69,16 @@ export default async function AuthPage({
     );
   }
 
+  // Classic: laid out like the booking page's intro. The label chip, the
+  // heading and a grey intro beside the form; the panel as the booking
+  // page's step cards (a navy rule on top, light grey). The form takes the
+  // site's look through ClassicTheme's tokens.
   return (
-    <section className={styles.section}>
-      <LayoutWrapper>
+    <section className={`${classic.tokens} ${styles.section}`}>
+      <LayoutWrapper paddingNone='paddingNone'>
         <div className={styles.grid}>
           <div className={styles.content}>
-            <PulseEyeBrow text={eyebrow} />
+            <span className={styles.tag}>{eyebrow}</span>
             {/* Two lines, set by the break; they never wrap. */}
             <h1 className={styles.heading}>{heading}</h1>
             <p className={styles.intro}>{intro}</p>
@@ -89,10 +93,8 @@ export default async function AuthPage({
                   <span className={styles.stepNum}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className={styles.stepText}>
-                    <span className={styles.stepTitle}>{s.title}</span>
-                    <span className={styles.stepCopy}>{s.copy}</span>
-                  </span>
+                  <span className={styles.stepTitle}>{s.title}</span>
+                  <span className={styles.stepCopy}>{s.copy}</span>
                 </li>
               ))}
             </ol>

@@ -1,14 +1,15 @@
 "use client";
 
-import styles from "./EmailVerificationClient.module.css";
+// /email-verification: checks the link from the sign-up email, inside
+// AuthPage in the sign-in forms' style (AuthForm). A line while it checks,
+// then either "confirmed" with a way to log in, or what went wrong with a
+// way to try again.
+
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { verifyEmail } from "../../../../actions/auth/email-verification";
-import Alert from "@/components/shared/Alert/Alert";
-import Button from "@/components/shared/Button/Button";
-import LayoutWrapper from "@/components/shared/LayoutWrapper";
-import Image from "next/image";
-import Yay from "../../../../public/images/verify-1.jpg";
-import Angry from "../../../../public/images/verify-2.jpg";
+import Arrow from "@/components/shared/icons/Arrow/Arrow";
+import styles from "../AuthPage/AuthForm.module.css";
 
 type Props = { token?: string };
 
@@ -25,7 +26,9 @@ export default function EmailVerificationClient({ token }: Props) {
 
       if (!token) {
         if (!isMounted) return;
-        setError("Missing verification token");
+        setError(
+          "This link is missing its code. Use the link from your email.",
+        );
         setPending(false);
         return;
       }
@@ -38,7 +41,7 @@ export default function EmailVerificationClient({ token }: Props) {
       } catch {
         if (!isMounted) return;
         setError(
-          "Something went wrong verifying your email. Please try again.",
+          "Something went wrong confirming your email. Please try again.",
         );
       } finally {
         if (isMounted) setPending(false);
@@ -50,53 +53,51 @@ export default function EmailVerificationClient({ token }: Props) {
     };
   }, [token]);
 
+  if (pending) {
+    return (
+      <div className={styles.container}>
+        <p className={styles.message} role='status'>
+          Checking your link…
+        </p>
+      </div>
+    );
+  }
+
+  if (success) {
+    return (
+      <div className={styles.container}>
+        <p
+          className={`${styles.message} ${styles.messageSuccess}`}
+          role='status'
+        >
+          {success} You can now log in to book, pay and manage your rides.
+        </p>
+        <Link href='/login' className={styles.submit}>
+          Log in
+          <span className={styles.box} aria-hidden='true'>
+            <Arrow className={styles.arrow} />
+          </span>
+        </Link>
+      </div>
+    );
+  }
+
   return (
-    <section className={styles.container}>
-      <LayoutWrapper>
-        <div className={styles.content}>
-          <div className={styles.left}>
-            <div className={styles.imgContainer}>
-              <Image
-                src={Yay}
-                alt='happy face'
-                title='happy face'
-                fill
-                className={styles.img}
-              />
-            </div>
-          </div>
-          {pending && <div>Verifying email...</div>}
-          {/* {success && <Alert message={success} success />} */}
-          {error && (
-            <>
-              <div className={styles.imgContainer}>
-                <Image
-                  src={Angry}
-                  alt='angry face'
-                  title='angry face'
-                  fill
-                  className={styles.img}
-                />
-              </div>
-              <Alert message={error} error />
-            </>
-          )}
-          {success && (
-            <div className={styles.right}>
-              <h1 className='h2'>You’re all set</h1>
-              <p className={styles.copy}>
-                Thanks for verifying your email. You can now request, pay for,
-                and manage bookings online.
-              </p>
-              <Alert message={success} success />
-              <div className={styles.btnContainer}>
-                <Button text='Login' btnType='black' href='/login' arrow />
-              </div>
-            </div>
-          )}
-          <div className={styles.right}></div>
-        </div>
-      </LayoutWrapper>
-    </section>
+    <div className={styles.container}>
+      <p className={`${styles.message} ${styles.messageError}`} role='alert'>
+        {error || "This link didn't work."}
+      </p>
+      <p className={styles.switch}>
+        Already confirmed?{" "}
+        <Link href='/login' className={styles.link}>
+          Log in
+        </Link>
+        . New here?{" "}
+        <Link href='/register' className={styles.link}>
+          Create an account
+        </Link>
+        .
+      </p>
+    </div>
   );
 }

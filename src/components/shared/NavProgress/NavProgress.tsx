@@ -9,7 +9,7 @@ const SHOW_AFTER_MS = 120; // quick updates never flash the bar
 const GIVE_UP_MS = 15_000;
 
 /**
- * A thin red bar along the bottom of the nav while a page is loading. It
+ * A thin yellow bar along the bottom of the nav while a page is loading. It
  * grows from left to right: quickly at first, then slowing as it nears the
  * end, and fills the rest the moment the new page arrives. (A page load
  * doesn't report real progress, so this shows "working" and "done".)

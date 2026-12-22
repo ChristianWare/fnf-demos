@@ -1,29 +1,42 @@
 /* eslint-disable react-hooks/incompatible-library */
 "use client";
 
-import styles from "./PasswordResetFormClient.module.css";
-import { zodResolver } from "@hookform/resolvers/zod";
+// The /reset-password form, inside AuthPage in the sign-in forms' style
+// (AuthForm): the new password twice, then a line saying it's done and a
+// way to log in. A link that's expired or wrong gets a way to ask for a
+// new one.
+
+import Link from "next/link";
 import { useState, useTransition } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
-import FormField from "../FormField/FormField";
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
   PasswordResetSchema,
   PasswordResetSchemaType,
   passwordRequirements,
 } from "@/schemas/PasswordResetSchema";
 import { passwordReset } from "../../../../actions/auth/password-reset";
-import Button from "@/components/shared/Button/Button";
-import LayoutWrapper from "@/components/shared/LayoutWrapper";
+import FormField from "../FormField/FormField";
 import PasswordRequirements from "../PasswordRequirements/PasswordRequirements";
-import Link from "next/link";
 import Arrow from "@/components/shared/icons/Arrow/Arrow";
-import toast from "react-hot-toast";
+import styles from "../AuthPage/AuthForm.module.css";
 
 type Props = {
   token?: string;
   isValidToken?: boolean;
   email?: string;
 };
+
+function LinkButton({ href, text }: { href: string; text: string }) {
+  return (
+    <Link href={href} className={styles.submit}>
+      {text}
+      <span className={styles.box} aria-hidden='true'>
+        <Arrow className={styles.arrow} />
+      </span>
+    </Link>
+  );
+}
 
 export default function PasswordResetFormClient({
   token,
@@ -42,6 +55,7 @@ export default function PasswordResetFormClient({
 
   const [isPending, startTransition] = useTransition();
   const [isComplete, setIsComplete] = useState(false);
+  const [error, setError] = useState("");
 
   const password = watch("password", "");
   const confirmPassword = watch("confirmPassword", "");
@@ -55,151 +69,115 @@ export default function PasswordResetFormClient({
     confirmPassword.length > 0 && password === confirmPassword;
 
   const onSubmit: SubmitHandler<PasswordResetSchemaType> = (data) => {
+    setError("");
     if (!token) {
-      toast.error("Missing reset token. Please use the link from your email.", {
-        duration: 5000,
-        style: { padding: "16px", fontSize: "14px" },
-      });
+      setError("This link is missing its code. Use the link from your email.");
       return;
     }
-
     startTransition(() => {
       passwordReset(data, token).then((res) => {
-        if (res?.error) {
-          toast.error(res.error, {
-            duration: 5000,
-            style: { padding: "16px", fontSize: "14px" },
-          });
-          return;
-        }
-
-        if (res?.success) {
-          setIsComplete(true);
-          toast.success(res.success, {
-            duration: 5000,
-            style: { padding: "16px", fontSize: "14px" },
-          });
-        }
+        if (res?.error) setError(res.error);
+        else if (res?.success) setIsComplete(true);
       });
     });
   };
 
-  
-
-  // Invalid or expired token
+  // Expired or wrong link
   if (!isValidToken && !isComplete) {
     return (
-      <section className={styles.container}>
-        <LayoutWrapper>
-          <div className={styles.errorState}>
-            <div className={styles.errorIcon}>⚠️</div>
-            <h1 className={`${styles.heading} heading`}>
-              Invalid or Expired Link
-            </h1>
-            <p className={styles.copy}>
-              This password reset link is invalid or has expired. Reset links
-              are only valid for 1 hour.
-            </p>
-            <div className={styles.btnContainer}>
-              <Button
-                btnType='blackReg'
-                href='/forgot-password'
-                text='Request new link'
-              />
-              <Link href='/login' className='backBtn'>
-                <Arrow className={styles.arrow} />
-                Back to login
-              </Link>
-            </div>
-          </div>
-        </LayoutWrapper>
-      </section>
+      <div className={styles.container}>
+        <p className={`${styles.message} ${styles.messageError}`} role='alert'>
+          This reset link is invalid or has expired. Reset links work for one
+          hour.
+        </p>
+        <LinkButton href='/forgot-password' text='Send a new link' />
+        <p className={styles.switch}>
+          Remembered it?{" "}
+          <Link href='/login' className={styles.link}>
+            Back to log in
+          </Link>
+        </p>
+      </div>
     );
   }
 
-  // Password reset complete
+  // Done
   if (isComplete) {
     return (
-      <section className={styles.container}>
-        <LayoutWrapper>
-          <div className={styles.successState}>
-            <div className={styles.successIcon}>✓</div>
-            <h1 className={`${styles.heading} heading`}>Password Reset!</h1>
-            <p className={styles.copy}>
-              Your password has been successfully updated. You can now sign in
-              with your new password.
-            </p>
-            <div className={styles.btnContainer}>
-              <Button btnType='blackReg' href='/login' text='Sign in' />
-            </div>
-          </div>
-        </LayoutWrapper>
-      </section>
+      <div className={styles.container}>
+        <p
+          className={`${styles.message} ${styles.messageSuccess}`}
+          role='status'
+        >
+          Your password is updated. Log in with your new password.
+        </p>
+        <LinkButton href='/login' text='Log in' />
+      </div>
     );
   }
 
-  // Valid token - show reset form
   return (
-    <section className={styles.container}>
-      <LayoutWrapper>
-        <div className={styles.top}>
-          <h1 className={`${styles.heading} heading`}>Reset your password</h1>
-          <p className={styles.copy}>
-            {email ? (
-              <>
-                Enter a new password for <strong>{email}</strong>
-              </>
-            ) : (
-              "Enter your new password below."
-            )}
+    <div className={styles.container}>
+      <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
+        {email ? (
+          <p className={styles.secondary}>
+            New password for <strong>{email}</strong>
           </p>
-        </div>
+        ) : null}
 
-        <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
-          <FormField
-            id='password'
-            register={register}
-            errors={errors}
-            label='New Password'
-            placeholder='Enter new password'
-            disabled={isPending}
-            type='password'
-            eye
-            isValid={isPasswordValid && password.length > 0}
+        <FormField
+          id='password'
+          register={register}
+          errors={errors}
+          label='New password'
+          disabled={isPending}
+          type='password'
+          eye
+          isValid={isPasswordValid && password.length > 0}
+        >
+          {password.length > 0 && !errors.password && (
+            <PasswordRequirements password={password} />
+          )}
+        </FormField>
+
+        <FormField
+          id='confirmPassword'
+          register={register}
+          errors={errors}
+          label='Confirm password'
+          disabled={isPending}
+          type='password'
+          eye
+          isValid={isConfirmPasswordValid}
+        />
+
+        {error ? (
+          <p
+            className={`${styles.message} ${styles.messageError}`}
+            role='alert'
           >
-            {password.length > 0 && !errors.password && (
-              <PasswordRequirements password={password} />
-            )}
-          </FormField>
+            {error}
+          </p>
+        ) : null}
 
-          <FormField
-            id='confirmPassword'
-            register={register}
-            errors={errors}
-            label='Confirm Password'
-            placeholder='Confirm new password'
-            disabled={isPending}
-            type='password'
-            eye
-            isValid={isConfirmPasswordValid}
-          />
+        <button
+          type='submit'
+          className={styles.submit}
+          disabled={isPending || !isPasswordValid || !isConfirmPasswordValid}
+        >
+          {isPending ? "Updating…" : "Update password"}
+          <span className={styles.box} aria-hidden='true'>
+            <Arrow className={styles.arrow} />
+          </span>
+        </button>
+      </form>
 
-          <div className={styles.btnContainer}>
-            <Button
-              type='submit'
-              btnType='blackReg'
-              disabled={
-                isPending || !isPasswordValid || !isConfirmPasswordValid
-              }
-              text={isPending ? "Updating..." : "Update password"}
-            />
-            <Link href='/login' className='backBtn'>
-              <Arrow className={styles.arrow} />
-              Back to login
-            </Link>
-          </div>
-        </form>
-      </LayoutWrapper>
-    </section>
+      <p className={styles.switch}>
+        Remembered it?{" "}
+        <Link href='/login' className={styles.link}>
+          Back to log in
+        </Link>
+      </p>
+    </div>
   );
 }

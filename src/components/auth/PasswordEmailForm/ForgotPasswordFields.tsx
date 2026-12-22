@@ -1,9 +1,8 @@
 "use client";
 
 // The forgot-password form in the sign-in forms' style (AuthForm), for the
-// Rosé /forgot-password page inside AuthPage: the email field, the button,
-// then a success line and a way back to log in. The same action and
-// messages as PasswordEmailForm.
+// /forgot-password page inside AuthPage: the email field, the button,
+// then a success line and a way back to log in.
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
@@ -66,7 +65,7 @@ export default function ForgotPasswordFields() {
             register={register}
             errors={errors}
             placeholder='you@example.com'
-            label='email'
+            label='Email'
             disabled={isPending}
           />
           {error ? (

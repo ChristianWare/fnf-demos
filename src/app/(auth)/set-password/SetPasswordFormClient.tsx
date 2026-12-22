@@ -1,194 +1,167 @@
-// src/app/set-password/SetPasswordFormClient.tsx
 "use client";
 
+// /set-password: a new corporate account's first password, inside AuthPage
+// in the sign-in forms' style (AuthForm). The password twice, then a line
+// saying it's done and a way to log in. An expired link gets a way to ask
+// for a new one.
+
+import Link from "next/link";
 import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { setCorporatePassword } from "../../../../actions/corporate/setPassword";
-import styles from "./SetPasswordForm.module.css";
+import PasswordRequirements from "@/components/auth/PasswordRequirements/PasswordRequirements";
+import Arrow from "@/components/shared/icons/Arrow/Arrow";
 import { SITE } from "@/config/site";
+import styles from "@/components/auth/AuthPage/AuthForm.module.css";
+import field from "@/components/auth/FormField/FormField.module.css";
 
 type Props = {
   token: string;
   isValidToken: boolean;
   email?: string;
-  name?: string;
 };
+
+function Box() {
+  return (
+    <span className={styles.box} aria-hidden='true'>
+      <Arrow className={styles.arrow} />
+    </span>
+  );
+}
 
 export default function SetPasswordFormClient({
   token,
   isValidToken,
   email,
-  name,
 }: Props) {
-  const router = useRouter();
   const [isPending, startTransition] = useTransition();
-
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
 
-  const firstName = (name || "").split(" ")[0];
-
-  // ─── Password requirement checks ───
   const hasMinLength = password.length >= 8;
   const hasUppercase = /[A-Z]/.test(password);
   const hasNumber = /[0-9]/.test(password);
+  const passwordValid = hasMinLength && hasUppercase && hasNumber;
   const passwordsMatch = password === confirmPassword && password.length > 0;
-  const allValid = hasMinLength && hasUppercase && hasNumber && passwordsMatch;
+  const allValid = passwordValid && passwordsMatch;
+  const mismatch = confirmPassword.length > 0 && !passwordsMatch;
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!allValid) return;
-
     setError("");
-
     startTransition(async () => {
       const res = await setCorporatePassword(token, password);
-      if (res.ok) {
-        setSuccess(true);
-      } else {
-        setError(res.error ?? "Something went wrong.");
-      }
+      if (res.ok) setSuccess(true);
+      else setError(res.error ?? "Something went wrong.");
     });
   }
 
-  // ─── Token expired or invalid ───
+  // Expired or wrong link
   if (!isValidToken) {
     return (
-      <div className={styles.wrapper}>
-        <div className={styles.card}>
-          <div className={styles.iconCircle}>
-            <span className={styles.iconEmoji}>⚠️</span>
-          </div>
-          <h1 className={styles.title}>Link Expired</h1>
-          <p className={styles.subtitle}>
-            This password setup link is invalid or has expired. Please contact
-            {SITE.name} and we&apos;ll send you a new one.
-          </p>
-          <a href={`mailto:${SITE.email.info}`} className={styles.btn}>
-            Contact Us
-          </a>
-        </div>
+      <div className={styles.container}>
+        <p className={`${styles.message} ${styles.messageError}`} role='alert'>
+          This password link is invalid or has expired. Email us and we&apos;ll
+          send you a new one.
+        </p>
+        <a href={`mailto:${SITE.email.info}`} className={styles.submit}>
+          Email {SITE.name}
+          <Box />
+        </a>
       </div>
     );
   }
 
-  // ─── Success state ───
+  // Done
   if (success) {
     return (
-      <div className={styles.wrapper}>
-        <div className={styles.card}>
-          <div className={styles.iconCircle}>
-            <span className={styles.iconEmoji}>✅</span>
-          </div>
-          <h1 className={styles.title}>Password Set!</h1>
-          <p className={styles.subtitle}>
-            Your password has been created. You can now log in to access your
-            corporate dashboard.
-          </p>
-          <button className={styles.btn} onClick={() => router.push("/login")}>
-            Log In →
-          </button>
-        </div>
+      <div className={styles.container}>
+        <p
+          className={`${styles.message} ${styles.messageSuccess}`}
+          role='status'
+        >
+          Your password is set. Log in to open your corporate dashboard.
+        </p>
+        <Link href='/login' className={styles.submit}>
+          Log in
+          <Box />
+        </Link>
       </div>
     );
   }
 
-  // ─── Password form ───
   return (
-    <div className={styles.wrapper}>
-      <div className={styles.card}>
-        <div className={styles.iconCircle}>
-          <span className={styles.iconEmoji}>🔐</span>
+    <div className={styles.container}>
+      <form onSubmit={handleSubmit} className={styles.form} noValidate>
+        {email ? (
+          <p className={styles.secondary}>
+            Password for <strong>{email}</strong>
+          </p>
+        ) : null}
+
+        <div className={field.formGroup}>
+          <label htmlFor='password' className={field.label}>
+            Password
+          </label>
+          <input
+            id='password'
+            type='password'
+            autoComplete='new-password'
+            className={`${field.input} ${passwordValid ? field.inputValid : ""}`}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            disabled={isPending}
+            autoFocus
+          />
+          {password.length > 0 && <PasswordRequirements password={password} />}
         </div>
-        <h1 className={styles.title}>
-          {firstName ? `Welcome, ${firstName}!` : "Set Your Password"}
-        </h1>
-        <p className={styles.subtitle}>
-          {email ? (
-            <>
-              Create a password for <strong>{email}</strong> to access your
-              corporate dashboard.
-            </>
-          ) : (
-            "Create a password to access your corporate dashboard."
+
+        <div className={field.formGroup}>
+          <label htmlFor='confirmPassword' className={field.label}>
+            Confirm password
+          </label>
+          <input
+            id='confirmPassword'
+            type='password'
+            autoComplete='new-password'
+            className={`${field.input} ${
+              mismatch
+                ? field.inputError
+                : passwordsMatch
+                  ? field.inputValid
+                  : ""
+            }`}
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            disabled={isPending}
+          />
+          {mismatch && (
+            <span className={field.error} role='alert'>
+              The passwords don&apos;t match yet.
+            </span>
           )}
-        </p>
+        </div>
 
-        <form onSubmit={handleSubmit} className={styles.form}>
-          {error && <div className={styles.error}>{error}</div>}
-
-          <div className={styles.field}>
-            <label htmlFor='password' className={styles.label}>
-              Password
-            </label>
-            <input
-              id='password'
-              type='password'
-              className={styles.input}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder='Create a password'
-              disabled={isPending}
-              autoFocus
-            />
-          </div>
-
-          <div className={styles.field}>
-            <label htmlFor='confirmPassword' className={styles.label}>
-              Confirm Password
-            </label>
-            <input
-              id='confirmPassword'
-              type='password'
-              className={styles.input}
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder='Confirm your password'
-              disabled={isPending}
-            />
-          </div>
-
-          {/* Password requirements checklist */}
-          <div className={styles.requirements}>
-            <div
-              className={`${styles.req} ${password.length > 0 ? (hasMinLength ? styles.reqMet : styles.reqFail) : ""}`}
-            >
-              <span className={styles.reqIcon}>{hasMinLength ? "✓" : "○"}</span>
-              At least 8 characters
-            </div>
-            <div
-              className={`${styles.req} ${password.length > 0 ? (hasUppercase ? styles.reqMet : styles.reqFail) : ""}`}
-            >
-              <span className={styles.reqIcon}>{hasUppercase ? "✓" : "○"}</span>
-              One uppercase letter
-            </div>
-            <div
-              className={`${styles.req} ${password.length > 0 ? (hasNumber ? styles.reqMet : styles.reqFail) : ""}`}
-            >
-              <span className={styles.reqIcon}>{hasNumber ? "✓" : "○"}</span>
-              One number
-            </div>
-            <div
-              className={`${styles.req} ${confirmPassword.length > 0 ? (passwordsMatch ? styles.reqMet : styles.reqFail) : ""}`}
-            >
-              <span className={styles.reqIcon}>
-                {passwordsMatch ? "✓" : "○"}
-              </span>
-              Passwords match
-            </div>
-          </div>
-
-          <button
-            type='submit'
-            className={styles.btn}
-            disabled={!allValid || isPending}
+        {error ? (
+          <p
+            className={`${styles.message} ${styles.messageError}`}
+            role='alert'
           >
-            {isPending ? "Setting Password..." : "Set Password & Continue"}
-          </button>
-        </form>
-      </div>
+            {error}
+          </p>
+        ) : null}
+
+        <button
+          type='submit'
+          className={styles.submit}
+          disabled={!allValid || isPending}
+        >
+          {isPending ? "Setting your password…" : "Set password"}
+          <Box />
+        </button>
+      </form>
     </div>
   );
 }
