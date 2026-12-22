@@ -11,11 +11,19 @@
 // - The shared logins (src/lib/platform/demoLogins.ts): a demo's own
 //   admin@<address>.example, driver@… and rider@… become admin@email.com,
 //   driver@email.com and rider@email.com, all with the shared password.
+// - Five months of sample rides, drivers and riders (sampleHistory.ts), for
+//   demos made before they came in.
 
 import type { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { missingDefaultAddons } from "@/lib/booking/addonDefaults";
 import { DEMO_LOGINS } from "@/lib/platform/demoLogins";
+import { prismaBase } from "@/lib/platform/prismaBase";
+import {
+  addSampleHistory,
+  hasSampleHistory,
+} from "@/lib/platform/sampleHistory";
+import { marketById } from "@/markets";
 
 const upgraded = new Map<PrismaClient, Promise<void>>();
 
@@ -39,6 +47,7 @@ export function upgradeDemoSchema(
 async function run(client: PrismaClient, schema: string) {
   await addons(client, schema);
   await sharedLogins(client, schema);
+  await sampleMonths(client, schema);
 }
 
 async function addons(client: PrismaClient, schema: string) {
@@ -137,4 +146,34 @@ async function sharedLogins(client: PrismaClient, schema: string) {
       `${who}@%.example`,
     );
   }
+}
+
+async function sampleMonths(client: PrismaClient, schema: string) {
+  if (await hasSampleHistory(client)) return;
+
+  // The demo's own logins: none yet means it's still being made, and
+  // making it adds the months itself (provision.ts).
+  const users = await client.user.findMany({
+    where: {
+      email: { in: [DEMO_LOGINS.admin, DEMO_LOGINS.driver, DEMO_LOGINS.rider] },
+    },
+    select: { id: true, email: true },
+  });
+  const id = (email: string) => users.find((u) => u.email === email)?.id;
+  const adminId = id(DEMO_LOGINS.admin);
+  const driverId = id(DEMO_LOGINS.driver);
+  const riderId = id(DEMO_LOGINS.rider);
+  if (!adminId || !driverId || !riderId) return;
+
+  const [row] = await prismaBase.$queryRawUnsafe<{ market_id: string }[]>(
+    `SELECT market_id FROM platform.demos WHERE schema_name = $1 LIMIT 1`,
+    schema,
+  );
+  if (!row) return;
+
+  await addSampleHistory(client, schema, marketById(row.market_id), {
+    adminId,
+    driverId,
+    riderId,
+  });
 }

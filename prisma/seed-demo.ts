@@ -1,10 +1,11 @@
 /**
  * Demo data, so the admin, the dashboards and the reports have something to
  * show. Fictional customers, drivers, two corporate accounts, demo vehicles
- * and about three months of rides around Las Vegas: past rides (mostly
- * completed and paid, a few cancelled, refunded or no-shows), today's rides,
- * and the next two weeks (requests to review, payments due, confirmed and
- * assigned rides). Dates are worked out from the day you run it, so it
+ * and five months of rides around Las Vegas, from the 1st of the month three
+ * months back to the end of next month: past rides (mostly completed and
+ * paid, a few cancelled, refunded or no-shows, more each month), today's
+ * rides, and the weeks ahead (requests to review, payments due, confirmed
+ * and assigned rides). Dates are worked out from the day you run it, so it
  * always looks current.
  *
  *   npm run db:demo          add the demo data (replaces any earlier demo data)
@@ -892,9 +893,17 @@ async function main() {
   const pickupOn = (dayOffset: number) =>
     localTime(timeZone, dayOffset, between(5, 21), pick([0, 15, 30, 45]));
 
-  // The last 75 days: mostly completed and paid.
-  for (let day = -75; day <= -1; day++) {
-    const rides = day > -30 ? between(1, 3) : between(0, 2);
+  // The window: the 1st of the month three months back (day `firstDay`,
+  // counted from today) to the end of next month (`lastDay`).
+  const t = todayIn(timeZone);
+  const todayUtc = Date.UTC(t.y, t.m - 1, t.d);
+  const firstDay = Math.round((Date.UTC(t.y, t.m - 1 - 3, 1) - todayUtc) / DAY);
+  const lastDay = Math.round((Date.UTC(t.y, t.m + 1, 0) - todayUtc) / DAY);
+
+  // The past months: mostly completed and paid, busier each month.
+  for (let day = firstDay; day <= -1; day++) {
+    const rides =
+      day > -30 ? between(1, 3) : day > -60 ? between(1, 2) : between(0, 2);
     for (let r = 0; r < rides; r++) {
       const roll = rand();
       const status: BookingStatus =
@@ -926,9 +935,10 @@ async function main() {
   });
   await add(roundTo15(new Date(now.getTime() + 8 * HOUR)), "PENDING_PAYMENT");
 
-  // The next two weeks.
-  for (let day = 1; day <= 14; day++) {
-    const rides = between(1, 3);
+  // The rest of this month and next: the next two weeks busy, then the
+  // rides already booked further ahead.
+  for (let day = 1; day <= lastDay; day++) {
+    const rides = day <= 14 ? between(1, 3) : between(0, 1);
     for (let r = 0; r < rides; r++) {
       const roll = rand();
       const status: BookingStatus =

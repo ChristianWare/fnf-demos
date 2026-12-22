@@ -4,7 +4,7 @@ import { StatusTip } from "@/components/admin/RideBadges/RideBadges";
 import FilterSelect from "@/components/shared/FilterSelect/FilterSelect";
 import styles from "./Adminupcomingrides.module.css";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { formatPhone } from "@/lib/phone";
 
 export type UpcomingRideItem = {
@@ -335,12 +335,9 @@ export default function AdminUpcomingRides({
 
             <tbody>
               {groupedByDay.map((group) => (
-                <>
+                <Fragment key={`day-${group.dayKey}`}>
                   {/* Day heading row */}
-                  <tr
-                    key={`day-${group.dayKey}`}
-                    className={styles.dayHeaderRow}
-                  >
+                  <tr className={styles.dayHeaderRow}>
                     <td colSpan={8} className={styles.dayHeaderCell}>
                       <div className={styles.dayHeaderInner}>
                         <span className={styles.dayHeaderText}>
@@ -520,7 +517,7 @@ export default function AdminUpcomingRides({
                       </tr>
                     );
                   })}
-                </>
+                </Fragment>
               ))}
             </tbody>
           </table>

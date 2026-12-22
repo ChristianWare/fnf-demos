@@ -24,6 +24,8 @@ import { forgetSchema, isDemoSchema, prismaBase } from "./prismaBase";
 import { runInDemo } from "./context";
 import { missingDefaultAddons } from "@/lib/booking/addonDefaults";
 import { seedSampleBookings } from "./sampleBookings";
+import { addSampleHistory } from "./sampleHistory";
+import { prismaForSchema } from "./prismaBase";
 import {
   deleteDemoRow,
   demoById,
@@ -306,6 +308,17 @@ async function seed(
 
   const [adminId, driverId, riderId] = ids;
   await seedSampleBookings(market, { adminId, driverId, riderId });
+  // Five months of rides, drivers and riders behind it (sampleHistory.ts)
+  await addSampleHistory(
+    prismaForSchema(demo.schemaName),
+    demo.schemaName,
+    market,
+    {
+      adminId,
+      driverId,
+      riderId,
+    },
+  );
 }
 
 // ── Make, extend, remove ──
