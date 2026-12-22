@@ -91,19 +91,18 @@
 
 /* ── Lists (bookings, users, vehicles, balances, invoices…) ──
    Every list in the admin and the dashboards is a <table>. Inside one,
-   the text runs a step heavier, as on Nier's: the regular text in
-   Creato's medium face and the bold text in its bold face, so a row's
-   main details (dates, names, services) stand out and the lines under
-   them (emails, "in 2d") stay a step lighter. The font names are
-   repointed here, so each cell keeps the weight its own stylesheet
-   picked. */
+   all the text is in Creato Display Bold, the face of the nav bar's
+   links. The font names are repointed here, so it reaches every cell
+   whatever its own stylesheet picked; the lines under a row's main
+   details (emails, "in 2d") stay lighter by their grey colour. */
 .dash.dash table {
-  --CreatoDisplayRegular: var(--CreatoDisplayMedium);
-  --SofiaSansRegular: var(--CreatoDisplayMedium), system-ui, sans-serif;
-  --SofiaSansLight: var(--CreatoDisplayMedium), system-ui, sans-serif;
+  --CreatoDisplayRegular: var(--CreatoDisplayBold);
+  --CreatoDisplayMedium: var(--CreatoDisplayBold);
+  --SofiaSansRegular: var(--CreatoDisplayBold), system-ui, sans-serif;
+  --SofiaSansLight: var(--CreatoDisplayBold), system-ui, sans-serif;
   --SofiaSansBold: var(--CreatoDisplayBold), system-ui, sans-serif;
 
-  font-family: var(--CreatoDisplayMedium);
+  font-family: var(--CreatoDisplayBold);
   letter-spacing: normal;
 }
 
