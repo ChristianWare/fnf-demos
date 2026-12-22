@@ -74,6 +74,33 @@
   --bk-btn-box-r: 50%;
 }
 
+/* ── Inter in the dashboards ──
+   The admin and the rider, driver and corporate dashboards (.dash) set
+   in Inter, as Nier's are, keeping the site's colours. Every font name
+   their stylesheets use points at an Inter weight (one family per weight,
+   app/layout.tsx), on everything in the page but the site's nav (the
+   <header>), which stays in Creato. */
+.dash.dash > :not(header) {
+  --CreatoDisplayRegular: var(--InterRegular), system-ui, sans-serif;
+  --CreatoDisplayMedium: var(--InterMedium), system-ui, sans-serif;
+  --CreatoDisplayBold: var(--InterSemiBold), system-ui, sans-serif;
+  --CreatoDisplayExtraBold: var(--InterExtraBold), system-ui, sans-serif;
+  --interTight: var(--InterMedium), system-ui, sans-serif;
+  --IBMPlex: var(--InterSemiBold), system-ui, sans-serif;
+  --SofiaSansRegular: var(--InterRegular), system-ui, sans-serif;
+  --SofiaSansLight: var(--InterRegular), system-ui, sans-serif;
+  --SofiaSansBold: var(--InterSemiBold), system-ui, sans-serif;
+  --SofiaSansExtraCondensedBold: var(--InterSemiBold), system-ui, sans-serif;
+  --SofiaSansExtraCondensedExtraBold:
+    var(--InterSemiBold), system-ui, sans-serif;
+  --nav-font: var(--InterMedium), system-ui, sans-serif;
+  --nav-font-active: var(--InterSemiBold), system-ui, sans-serif;
+  --face-regular: var(--InterRegular), system-ui, sans-serif;
+  --face-medium: var(--InterMedium), system-ui, sans-serif;
+
+  font-family: var(--InterRegular), system-ui, sans-serif;
+}
+
 /* ── The admin's shared classes ──
    Doubled class names so these win over the dashboard theme whatever
    order the sheets load in. */
