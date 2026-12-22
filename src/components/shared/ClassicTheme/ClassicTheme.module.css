@@ -105,14 +105,25 @@
    Doubled class names so these win over the dashboard theme whatever
    order the sheets load in. */
 
-/* Card titles: the site's section headings, not condensed caps */
+/* Card titles: Nier's dashboard card titles (24px Inter, medium, -0.8px)
+   over the site's light rule */
 .dash.dash :global(.cardTitle) {
   border-bottom-width: 1px;
   border-bottom-color: rgba(0, 0, 0, 0.12);
   font-family: var(--CreatoDisplayMedium);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
   text-transform: none;
+}
+
+/* The small-label sizes of card titles (.h5, .h6) stay labels */
+.dash.dash :global(.cardTitle.h5),
+.dash.dash :global(.cardTitle.h6) {
+  font-family: var(--CreatoDisplayBold);
+  font-size: 16px;
+  letter-spacing: 0.06em;
 }
 
 /* Small caps labels: the site's IBM Plex labels */
@@ -151,18 +162,151 @@
   opacity: 1;
 }
 
-/* Page titles */
+/* ── Headings: Nier's dashboard sizes, weights and spacing ──
+   Inter at the medium weight (500) for every heading, h1 included, at
+   the sizes Nier's globals.css gives h1–h6 (in rem, like Nier's, so they
+   step down with the page at 968px and 568px). Tag and class weight only
+   (:where), so a heading a page styles itself keeps its own size, as on
+   Nier's. Not the site's nav (the <header>). */
+:where(.dash > :not(header)) :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--CreatoDisplayMedium);
+  font-weight: 500;
+}
+
+:where(.dash > :not(header))
+  :is(
+    :global(.h1),
+    :global(.h2),
+    :global(.h3),
+    :global(.h4),
+    :global(.h5),
+    :global(.h6)
+  ) {
+  font-family: var(--CreatoDisplayMedium);
+  font-weight: 500;
+}
+
+:where(.dash > :not(header)) h1,
+:where(.dash > :not(header)) :global(.h1) {
+  font-size: 5.4rem;
+  line-height: 1.1;
+  letter-spacing: -2.2px;
+}
+
+:where(.dash > :not(header)) h2,
+:where(.dash > :not(header)) :global(.h2) {
+  font-size: 4rem;
+  line-height: 1.2;
+  letter-spacing: -2.2px;
+}
+
+:where(.dash > :not(header)) h3,
+:where(.dash > :not(header)) :global(.h3) {
+  font-size: 3rem;
+  line-height: 1.2;
+  letter-spacing: -1.6px;
+}
+
+:where(.dash > :not(header)) h4,
+:where(.dash > :not(header)) :global(.h4) {
+  font-size: 2.4rem;
+  line-height: 1.2;
+  letter-spacing: -1.3px;
+}
+
+:where(.dash > :not(header)) h5 {
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+:where(.dash > :not(header)) h6 {
+  font-size: 1.8rem;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+/* Nier's dashboard theme: .h5 and .h6 a touch larger */
+.dash.dash :global(.h5) {
+  font-size: 2.2rem;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.dash.dash :global(.h6) {
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.8px;
+}
+
+/* Page titles ("Welcome back", "Bookings"): Nier's 40px */
 .dash.dash :global(h1.h2),
 .dash.dash :global(h2.h2) {
-  letter-spacing: -0.02em;
+  font-size: 4rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -1.6px;
 }
 
 /* The section headings inside the admin's booking tool (<h2 class=
-   "underline">): the h4 size, not the marketing h2 */
+   "underline">): an h2, as on Nier's */
 .dash.dash :global(h2.underline) {
-  font-size: 36px;
-  line-height: 1.1;
-  letter-spacing: -0.02em !important;
+  font-size: 4rem;
+  line-height: 1.2;
+  letter-spacing: -2.2px !important;
+}
+
+@media screen and (max-width: 1268px) {
+  :where(.dash > :not(header)) h1,
+  :where(.dash > :not(header)) :global(.h1) {
+    font-size: 4.8rem;
+  }
+
+  :where(.dash > :not(header)) h2,
+  :where(.dash > :not(header)) :global(.h2),
+  .dash.dash :global(h1.h2),
+  .dash.dash :global(h2.h2),
+  .dash.dash :global(h2.underline) {
+    font-size: 3.8rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  :where(.dash > :not(header)) h1,
+  :where(.dash > :not(header)) :global(.h1) {
+    font-size: 4.2rem;
+  }
+
+  :where(.dash > :not(header)) h2,
+  :where(.dash > :not(header)) :global(.h2),
+  .dash.dash :global(h1.h2),
+  .dash.dash :global(h2.h2),
+  .dash.dash :global(h2.underline) {
+    font-size: 3.4rem;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  :where(.dash > :not(header)) h1,
+  :where(.dash > :not(header)) :global(.h1) {
+    font-size: 42px;
+    letter-spacing: -1px;
+  }
+
+  :where(.dash > :not(header)) h2,
+  :where(.dash > :not(header)) :global(.h2),
+  .dash.dash :global(h1.h2),
+  .dash.dash :global(h2.h2),
+  .dash.dash :global(h2.underline) {
+    font-size: 30px;
+    letter-spacing: -1px !important;
+  }
+
+  :where(.dash > :not(header)) h3,
+  :where(.dash > :not(header)) :global(.h3) {
+    font-size: 2.8rem;
+    letter-spacing: -0.5px;
+  }
 }
 
 /* ── Detail pages (a booking, a trip, a user, a driver, a vehicle…) ──
